@@ -1,3 +1,4 @@
+import { admin } from "./admin.js";
 const id = () => crypto.randomUUID();
 async function hash(key) {
   const bytes = await crypto.subtle.digest(
@@ -191,6 +192,8 @@ async function handle(req, { DB }) {
 export default {
   async fetch(req, env) {
     try {
+      if (new URL(req.url).pathname.startsWith("/api/admin/"))
+        return await admin(req, env, hash);
       return await handle(req, env);
     } catch {
       return Response.json(

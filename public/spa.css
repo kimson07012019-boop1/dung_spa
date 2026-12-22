@@ -1,0 +1,385 @@
+:root {
+  --primary: #216452;
+  --primary-dark: #154a3b;
+  --muted: #61736e;
+  --border: #dbe5df;
+  --bg: #f5f7f3;
+  --text: #1c3831;
+  --primary-light: #edf5ee;
+}
+body {
+  padding: 0;
+  line-height: 1.5;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+a {
+  color: var(--primary);
+  font-size: 14px;
+}
+#gate label {
+  display: block;
+}
+#gate input {
+  margin: 0;
+  border-radius: 12px;
+}
+#gate #email {
+  border: 1px solid var(--border);
+  padding: 0 15px;
+  margin-bottom: 16px;
+}
+#gate #email:focus {
+  border-color: var(--primary);
+}
+#gate .primary {
+  color: white;
+  border-radius: 12px;
+  font-size: 16px;
+}
+#gate #eye {
+  background: none;
+}
+header {
+  position: static;
+  color: var(--text);
+  background: white;
+  box-shadow: none;
+  padding: 14px 24px;
+}
+.header-top,
+.container {
+  max-width: 1130px;
+  margin: auto;
+}
+.container {
+  padding: 30px 20px 80px;
+}
+.brand,
+.heading,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand span {
+  font: 29px Georgia;
+  max-width: 45vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.account button {
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 14px;
+}
+nav {
+  top: 0;
+  justify-content: center;
+  gap: 30px;
+}
+nav button {
+  flex: none;
+  font-size: 15px;
+  padding: 15px 18px;
+}
+nav button.active {
+  color: var(--primary);
+  border-bottom: 3px solid;
+  background: white;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.heading small {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.heading h1 {
+  font: 600 31px/1.4 system-ui;
+  letter-spacing: -1px;
+}
+.btn-quick-add,
+.btn-primary,
+.btn-session {
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+}
+.btn-quick-add {
+  padding: 14px 20px;
+  font-size: 15px;
+}
+button:hover,
+.chip:hover {
+  filter: brightness(0.93);
+}
+#metrics,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+#metrics > div,
+.stat-box,
+.card {
+  padding: 21px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e1e9e3;
+  box-shadow: 0 4px 12px #24453b04;
+  overflow-wrap: anywhere;
+}
+#metrics > div {
+  font-size: 14px;
+  color: var(--muted);
+}
+#metrics strong {
+  display: block;
+  font: 600 27px system-ui;
+  color: var(--text);
+  margin-top: 10px;
+}
+#metrics > div:first-child {
+  background:
+    linear-gradient(90deg, #154b40 20%, #17493d59),
+    url(lake.svg) center/cover;
+  color: white;
+}
+#metrics > div:first-child strong {
+  color: white;
+}
+#metrics > div:last-child {
+  background: #faeddf;
+  border-color: #f4deca;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.filters div,
+.filters input {
+  margin: 0 !important;
+}
+.filters select {
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  border-radius: 12px;
+  min-width: 0;
+  padding: 12px;
+  line-height: 1.4;
+}
+#apt-list-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#apt-list-container .card {
+  margin: 0;
+}
+#apt-list-container .card:not(.apt-item) {
+  grid-column: 1/-1;
+  padding: 48px 10px !important;
+}
+.empty {
+  font: 600 21px system-ui;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.empty ~ button {
+  margin-top: 20px;
+}
+.apt-name {
+  font-size: 19px;
+  margin: 14px 0 8px;
+}
+.apt-name a {
+  font-weight: 400;
+}
+.apt-detail {
+  font-size: 14px;
+}
+.apt-money,
+.course-top,
+.apt-header {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.apt-money {
+  background: white;
+  padding: 6px 0;
+  gap: 12px;
+}
+.apt-money b {
+  display: block;
+}
+.course-box {
+  background: #f0f6ed;
+  border: none;
+  padding: 14px;
+  margin: 16px 0;
+}
+.progress-track {
+  height: 6px;
+  background: #d4e4d5;
+}
+.btn-sm {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  width: auto;
+}
+.btn-msg,
+.btn-secondary,
+.btn-success,
+.chip {
+  background: #e4f1ea;
+  color: #205948;
+  border: 0;
+}
+.btn-del {
+  background: #fff0ea;
+  color: #9f432d;
+}
+.chip {
+  padding: 10px 15px;
+  font-size: 14px;
+}
+#tab-add,
+#tab-set {
+  max-width: 740px;
+  margin: auto;
+}
+#tab-add h3,
+#tab-set h3 {
+  font-size: 18px !important;
+}
+#tab-add label {
+  margin-top: 6px;
+  font-size: 14px;
+}
+#tab-cal.active {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px 24px;
+  align-items: start;
+  grid-template-rows: auto 1fr;
+}
+#tab-cal > .card {
+  grid-row: span 2;
+}
+.cal-day {
+  justify-content: center;
+  min-height: 66px;
+}
+.modal-box {
+  border-radius: 20px;
+}
+@media (max-width: 800px) {
+  #apt-list-container,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  #metrics,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #tab-cal.active {
+    display: block;
+  }
+  nav {
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  nav button {
+    padding: 12px 3px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  header {
+    padding: 10px 12px;
+  }
+  .brand {
+    gap: 4px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  .brand span {
+    font-size: 22px;
+    max-width: 31vw;
+  }
+  .account {
+    gap: 4px;
+  }
+  .account button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .container {
+    padding: 20px 12px 60px;
+  }
+  .heading h1 {
+    font-size: 22px;
+  }
+  .heading small {
+    font-size: 12px;
+  }
+  .btn-quick-add {
+    padding: 12px;
+    font-size: 13px;
+  }
+  #metrics > div,
+  .card,
+  .stat-box {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  #metrics strong {
+    font-size: 19px;
+  }
+  select {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+  input,
+  textarea {
+    font-size: 16px;
+  }
+  .cal-day {
+    min-height: 50px;
+  }
+  .cal-dot {
+    font-size: 9px;
+    padding: 1px;
+  }
+  .btn-sm {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .apt-actions {
+    gap: 5px;
+  }
+  .apt-actions .btn-sm {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+}

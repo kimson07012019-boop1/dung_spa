@@ -1,6 +1,24 @@
 # Dung Spa
 
-Ứng dụng quản lý spa và doanh nghiệp dịch vụ nhỏ bằng tiếng Việt. Giao diện hiện mang tên **Mộc**. Chủ cơ sở và nhân viên có thể sử dụng ứng dụng trên điện thoại hoặc máy tính qua trình duyệt.
+Trang chính quản lý lịch hẹn, các gói nhiều buổi và công nợ cho một spa. Trang Mộc cũ ở `/moc` có dữ liệu và đăng nhập riêng.
+
+## Bắt đầu
+
+1. Đăng nhập bằng tài khoản quản trị. Trong **Cài đặt**, lưu tên spa, thông tin chuyển khoản và các gói dịch vụ.
+2. Chọn **Đặt lịch**, nhập khách hàng, giờ hẹn và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
+3. Chọn **Xong buổi** sau khi làm dịch vụ để ghi lịch sử và đặt buổi tiếp theo. **Tin nhắn** tạo nội dung để bạn tự gửi. Nhắc lịch trong 8 giờ tới chỉ hiện khi mở trang.
+4. **Doanh thu** nhóm giá trị gói, tiền đã trả và nợ theo tháng hẹn ban đầu. Đây là số lũy kế theo gói, không phải sổ tiền mặt theo ngày thu.
+5. Trong **Cài đặt**, sao chép bản sao lưu trước khi nhập JSON từ file Quản lý lịch Spa. Khôi phục thay toàn bộ sổ hiện tại.
+
+## Vận hành
+
+Cấu hình Worker secret `ADMIN_PASSWORD` trên Cloudflare. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
+
+Để kiểm thử trên D1 cục bộ mới, đặt ADMIN_PASSWORD trong .dev.vars với mật khẩu thử riêng, chạy `npx wrangler@4 dev --port 8795` rồi `python test_admin.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
+
+## Mộc — phiên bản dùng mã đăng nhập
+
+Ở đường dẫn /moc, ứng dụng quản lý spa và doanh nghiệp dịch vụ nhỏ bằng tiếng Việt. Giao diện hiện mang tên **Mộc**. Chủ cơ sở và nhân viên có thể sử dụng ứng dụng trên điện thoại hoặc máy tính qua trình duyệt.
 
 ## Dùng thử
 
@@ -24,14 +42,14 @@ Bản cũ lưu trên trình duyệt. Nếu chưa sao lưu, mở bản cũ từ G
 
 | Tệp | Chức năng |
 | --- | --- |
-| [public/index.html](public/index.html) | Giao diện và chế độ dùng thử |
+| [public/moc.html](public/moc.html) | Giao diện và chế độ dùng thử |
 | [worker.js](worker.js) | API trên Cloudflare Workers, phân quyền và lưu dữ liệu vào D1 |
 | [wrangler.toml](wrangler.toml) | Cấu hình Worker và cơ sở dữ liệu |
 | [test.py](test.py) | Kiểm thử đăng nhập, đồng bộ và quyền truy cập |
 
 ## Phát triển và triển khai
 
-Chạy từ thư mục dự án với Node 22+ và `npx wrangler@4 dev --port 8790`. Mở http://localhost:8790. Dữ liệu thử ở D1 cục bộ. Chạy `python test.py` với Playwright và Chromium tại /usr/bin/chromium.
+Chạy từ thư mục dự án với Node 22+ và `npx wrangler@4 dev --port 8790`. Mở http://localhost:8790/moc. Dữ liệu thử ở D1 cục bộ. Chạy `python test.py` với Playwright và Chromium tại /usr/bin/chromium.
 
 Triển khai bằng `npx wrangler@4 login` và `npx wrangler@4 deploy`. Kiểm tra đúng tài khoản, Worker moc-spa và binding DB tới moc-spa-db trước khi dùng. Wrangler có thể tự tạo D1 trống trong tài khoản mới. Worker khởi tạo bảng khi API nhận yêu cầu đầu tiên.
 

@@ -12,7 +12,7 @@ with sync_playwright() as p:
     t.set_default_timeout(4000)
     t.on('pageerror',lambda e: print(e))
     t.on('dialog',lambda d:(print(d.message),d.dismiss()))
-    t.goto(url)
+    t.goto(url+'/moc')
     t.click('#change')
     t.fill('#business','Mộc');t.click('#register')
     key=t.locator('dialog input').input_value()
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     t.wait_for_selector('.row');t.reload();t.wait_for_selector('.row')
     assert '250.000' in t.inner_text('aside')
     assert t.evaluate('document.body.scrollWidth')<=375
-    u=b.new_page();u.goto(url);u.fill('#key',key);u.click('#login');u.wait_for_selector('.row')
+    u=b.new_page();u.goto(url+'/moc');u.fill('#key',key);u.click('#login');u.wait_for_selector('.row')
     print('two devices ok')
     call('branch',key,name='B')
     a,c=[s['id'] for s in call('account',key)['sites']]
