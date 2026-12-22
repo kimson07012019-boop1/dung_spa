@@ -1,0 +1,5 @@
+name = "moc-spa"
+compatibility_date = "2025-08-01"
+workers_dev = true
+[assets]
+directory = "./public"

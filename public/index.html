@@ -1,0 +1,62 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mộc • Quản lý spa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#233f37;font:15px/1.5 Arial,sans-serif}header,main{max-width:1130px;margin:auto;padding:24px}header,section,footer,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #dedfd6}strong,h1{font:36px Georgia;margin:0}strong{letter-spacing:-2px}button,input,select{font:inherit;color:inherit;padding:11px 15px;border:1px solid #ddd;border-radius:12px;background:white;max-width:100%}button{cursor:pointer;border:none;background:transparent}button:hover,.active{background:#e1ebdf}.primary{background:#235c49;color:white}.primary:hover{background:#39755f}nav{display:flex;overflow:auto;white-space:nowrap}section{margin:15px 0 26px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}aside,article,dialog{background:white;border:1px solid #e5e5dd;border-radius:20px;padding:22px}aside:first-child{background:#214f43;color:white;position:relative;overflow:hidden}aside:first-child:after{content:'';position:absolute;width:150px;height:150px;border:1px solid #ffffff33;border-radius:50%;right:-90px;top:-50px;box-shadow:0 0 0 12px #ffffff10,0 0 0 24px #ffffff10,0 0 0 36px #ffffff10}aside:nth-child(3){background:#f5e6d7}b{display:block;font-size:clamp(18px,2vw,26px);margin-top:10px;overflow-wrap:anywhere}article{margin-top:22px}h2{font:24px Georgia;margin:0}#rows{width:100%}.row{width:100%;display:flex;align-items:center;gap:16px;border-top:1px solid #eee;border-radius:0;text-align:left;padding:18px 6px;flex-wrap:wrap}.row span{flex:1;min-width:120px;overflow-wrap:anywhere}small,p,footer{color:#62766e}small{display:block}em{background:#e6efe4;border-radius:20px;padding:5px 11px;font:13px Arial}p{text-align:center;padding:32px}footer{margin-top:18px;font-size:13px}dialog{width:420px;color:inherit}dialog::backdrop{background:#132e2766}label{display:block;margin:12px 0}label input,select{display:block;width:100%;margin-top:4px}.red{color:#af4038}svg{vertical-align:middle}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr;gap:8px}main,header,aside,article{padding:14px}nav{order:3;width:100%}h1{font-size:29px}button{padding:10px}.row{gap:8px}footer{justify-content:center}}
+</style>
+<header><strong><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#34705a" stroke-width="2"><path d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"/></svg> Mộc</strong><nav></nav><button id="demo"></button></header>
+<main><section><h1></h1><input type=date id="day"><button class="primary" id="add"></button></section><div class="cards"></div>
+<article><h2></h2><input id="search" type=search placeholder="Tìm kiếm…"><div id="rows"></div></article>
+<footer><span id="notice"></span><div><button id="backup">↓ Sao lưu</button><button onclick="document.querySelector('#file').click()">↑ Khôi phục</button><input hidden type=file id="file" accept=".json"></div></footer></main>
+<dialog><form></form></dialog>
+<script>
+const $=s=>document.querySelector(s),day=$('#day'),form=$('form'),modal=$('dialog'),searchBox=$('#search')
+day.value=new Date(Date.now()+7*3600000).toISOString().slice(0,10)
+const tabs=['Tổng quan','Lịch hẹn','Khách hàng','Dịch vụ','Thu chi'],names=['','lịch hẹn','khách hàng','dịch vụ','giao dịch'],paid='Đã thu',pending='Đã đặt',cancel='Đã hủy'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),money=v=>Number(v).toLocaleString('vi-VN')+' ₫'
+let db=JSON.parse(localStorage.getItem('moc1')||'[]'),page=0,test=false
+function save(next){
+ if(!test){if(JSON.stringify(db)!==(localStorage.getItem('moc1')||'[]'))return alert('Dữ liệu đã đổi ở tab khác. Vui lòng tải lại.')
+ try{localStorage.setItem('moc1',JSON.stringify(next))}catch{return alert('Không lưu được. Kiểm tra bộ nhớ trình duyệt.')}}
+ db=next;modal.close();render()
+}
+function go(i){page=i;searchBox.value='';render()}
+function render(){
+ let k=page||1,d=db.filter(x=>x.date===day.value),a=d.filter(x=>x.k===1),ledger=d.filter(x=>x.k===4||x.status===paid)
+ let sum=out=>ledger.reduce((s,x)=>s+((x.status==='Chi')===out?+x.price:0),0),income=sum(false),expense=sum(true)
+ $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
+ $('h1').textContent=tabs[page];day.hidden=k===2||k===3
+ $('#demo').textContent=test?'Thoát bản mẫu':'Xem bản mẫu'
+ $('#notice').textContent=test?'Bản mẫu • Thay đổi sẽ không được lưu':'Chỉ lưu trên trình duyệt này • Hãy sao lưu định kỳ'
+ $('#add').textContent='＋ Thêm '+names[k]
+ $('.cards').innerHTML=day.hidden?'':[['Tổng thu',money(income)],['Lịch hẹn',a.filter(x=>x.status!==cancel).length],['Tổng chi',money(expense)],['Còn lại',money(income-expense)]].map(([l,v])=>'<aside>'+l+'<b>'+v+'</b></aside>').join('')
+ let list=(k===4?ledger:k===1?a:db.filter(x=>x.k===k)).filter(x=>Object.values(x).join(' ').toLowerCase().includes(searchBox.value.toLowerCase())).sort((x,y)=>(x.time||x.name).localeCompare(y.time||y.name,'vi'))
+ $('h2').textContent=tabs[k]+' ('+list.length+')'
+ $('#rows').innerHTML=list.map(x=>'<button class="row" onclick="edit('+x.k+','+db.indexOf(x)+')">'+(x.time?'<time>'+esc(x.time)+'</time>':'')+'<span>'+esc(x.name)+'<small>'+esc([x.service,x.phone,x.note].filter(Boolean).join(' · '))+'</small></span>'+(x.status?'<em>'+esc(x.status)+'</em>':'')+(x.price?money(x.price):'')+'</button>').join('')||'<p>'+(searchBox.value?'Không tìm thấy kết quả.':'Chưa có '+names[k]+(day.hidden?'':' trong ngày này')+'.')+'</p>'
+}
+function edit(k,i=-1){
+ let x=db[i]||{date:day.value,time:'09:00'}
+ const field=(id,label,type='text',extra='required')=>'<label>'+label+'<input name="'+id+'" type="'+type+'" value="'+esc(x[id])+'" '+extra+'></label>'
+ const choices=(id,t)=>'<datalist id="'+id+'">'+db.filter(r=>r.k===t).map(r=>'<option value="'+esc(r.name)+'">'+esc(r.phone)+'</option>').join('')+'</datalist>'
+ let states=k===1?[pending,paid,cancel]:['Chi','Thu']
+ form.innerHTML='<h2>'+(i<0?'Thêm ':'Sửa ')+names[k]+'</h2>'+field('name',k===4?'Nội dung':k===3?'Tên dịch vụ':'Tên khách','text','required list="clients"')+(k===1?choices('clients',2):'')+(k<=2?field('phone','Điện thoại','tel',''):'')+(k===1?field('service','Dịch vụ','text','required list="services"')+choices('services',3)+field('time','Giờ hẹn','time'):'')+([1,4].includes(k)?field('date','Ngày','date')+'<label>Trạng thái<select name=status>'+states.map(s=>'<option '+(s===x.status?'selected':'')+'>'+s+'</option>').join('')+'</select></label>':'')+(k!==2?field('price','Số tiền (₫)','number','required min=0 max=999999999999'):'')+field('note','Ghi chú','text','')+'<footer>'+(i>=0?'<button type=button class=red id=del>Xóa</button>':'')+'<button type=button onclick="modal.close()">Đóng</button><button class=primary>Lưu</button></footer>'
+ if(k===1)for(let [id,t,key] of [['name',2,'phone'],['service',3,'price']])form.elements[id].oninput=e=>{let r=db.find(y=>y.k===t&&y.name===e.target.value);form.elements[key].value=r?.[key]||''}
+ if(i>=0)$('#del').onclick=()=>{if(confirm('Xóa mục này và các khoản thu gắn với mục này?'))save(db.filter(y=>y!==x))}
+ form.onsubmit=e=>{e.preventDefault();let r={k,...Object.fromEntries(new FormData(form))},next=db.slice()
+ if(!r.name.trim())return alert('Cần nhập tên hoặc nội dung.')
+ if(k===1&&r.status!==cancel&&db.some(y=>y!==x&&y.date===r.date&&y.time===r.time&&y.status!==cancel)&&!confirm('Đã có lịch cùng giờ. Vẫn lưu?'))return
+ next[i<0?next.length:i]=r
+ if(r.date)day.value=r.date
+ searchBox.value='';save(next)}
+ modal.showModal()
+}
+$('#add').onclick=()=>edit(page||1);day.onchange=searchBox.oninput=render
+$('#demo').onclick=()=>{
+ if(test)return location.reload()
+ test=true;let services=['Chăm sóc da','Gội đầu dưỡng sinh','Massage thư giãn','Phục hồi da']
+ db=services.flatMap((service,i)=>{let name=['Mai Anh','Thảo Vy','Ngọc Hà','Minh Thu'][i],price=['450000','180000','320000','520000'][i];return [{k:1,name,service,price,time:['08:30','10:00','14:15','16:30'][i],date:day.value,status:i<2?paid:pending},{k:2,name},{k:3,name:service,price}]})
+ db.push({k:4,name:'Tinh dầu',date:day.value,status:'Chi',price:'85000'});go(0)}
+$('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=(test?'mau':'moc')+'-'+Date.now()+'.json';a.click()}
+$('#file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data)||!data.every(x=>[1,2,3,4].includes(x.k)&&typeof x.name==='string'&&Object.entries(x).every(([key,v])=>key==='k'||typeof v==='string')))throw Error()
+ if(confirm('Thay toàn bộ dữ liệu hiện tại bằng '+data.length+' mục từ bản sao lưu?'))save(data)}catch{alert('Tệp không hợp lệ')}e.target.value=''}
+render()
+</script></html>
