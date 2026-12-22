@@ -218,8 +218,8 @@
       footer {
         justify-content: center;
       }
-    }
-  </style>
+    }</style
+  ><link rel="stylesheet" href="auth.css" />
   <header>
     <strong
       ><svg
@@ -239,30 +239,94 @@
     <nav></nav>
     <button id="demo"></button>
   </header>
-  <main id="gate" style="max-width: 530px">
-    <article>
-      <h1>Chào bạn đến với Mộc</h1>
-      <div style="width: 100%">
-        Quản lý lịch hẹn, khách hàng và thu chi của bạn.
-        <label
-          >Mã đăng nhập<input
-            type="password"
-            id="key"
-            autocomplete="current-password" /></label
-        ><button class="primary" id="login">Đăng nhập</button>
-        <hr />
-        <h2>Tạo doanh nghiệp miễn phí</h2>
-        <label
-          >Tên doanh nghiệp<input
-            id="business"
-            maxlength="70"
-            placeholder="Ví dụ: An Nhiên Spa" /></label
-        ><button class="primary" id="register">Tạo tài khoản</button>
-        <p>
-          Hãy lưu mã ngay sau khi tạo. Hiện chưa hỗ trợ lấy lại mã chủ cơ sở.
-        </p>
+  <main id="gate">
+    <div class="panel">
+      <div class="wordmark">
+        <strong
+          ><svg
+            width="44"
+            height="44"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="#34705a"
+            stroke-width="2"
+          >
+            <path
+              d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"
+            />
+          </svg>
+          Mộc</strong
+        >
       </div>
-    </article>
+      <form id="signin">
+        <h1>Chào bạn trở lại</h1>
+        <p>Đăng nhập để quản lý spa của bạn.</p>
+        <label for="key">Mã đăng nhập</label>
+        <div class="entry">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="3" />
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3" />
+          </svg>
+          <input
+            id="key"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Nhập mã đăng nhập"
+            required
+          />
+          <button
+            type="button"
+            id="eye"
+            aria-label="Hiện mã đăng nhập"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M2 12Q12 -4 22 12Q12 28 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              <path class="slash" d="M3 3L21 21" />
+            </svg>
+          </button>
+        </div>
+        <button class="primary" id="login">
+          Đăng nhập
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+      </form>
+      <form id="signup" hidden>
+        <h1>Tạo tài khoản</h1>
+        <p>Lưu mã ngay sau khi tạo. Hiện chưa thể khôi phục mã chủ cơ sở.</p>
+        <label for="business">Tên doanh nghiệp</label>
+        <div class="entry">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10l2-6h14l2 6v2H3zM5 12v9h14v-9M10 21v-5h4v5" />
+          </svg>
+          <input
+            id="business"
+            autocomplete="organization"
+            required
+            maxlength="70"
+            placeholder="Ví dụ: An Nhiên Spa"
+          />
+        </div>
+        <button class="primary" id="register">
+          Tạo tài khoản miễn phí
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+      </form>
+      <div id="error" role="alert"></div>
+      <div class="switch">
+        <span id="prompt">Chưa có tài khoản?</span>
+        <button id="change">Đăng ký miễn phí</button>
+      </div>
+      <div class="sep">hoặc</div>
+      <button id="preview">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M10 8l6 4-6 4z" />
+        </svg>
+        Xem bản mẫu
+      </button>
+    </div>
   </main>
   <main id="app" hidden>
     <div id="bar">
@@ -309,7 +373,7 @@
   <script>
     const $ = (s) => document.querySelector(s),
       day = $("#day"),
-      form = $("form"),
+      form = $("dialog form"),
       modal = $("dialog"),
       searchBox = $("#search");
     day.value = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
@@ -356,7 +420,8 @@
       try {
         await fn();
       } catch (e) {
-        alert(e.message);
+        if ($("#gate").hidden) alert(e.message);
+        else $("#error").textContent = e.message;
       } finally {
         busy = false;
         document.body.inert = false;
@@ -436,13 +501,43 @@
           throw e;
         }
       });
-    $("#login").onclick = () =>
+
+    $("#eye").onclick = () => {
+      const reveal = $("#key").type === "password";
+      $("#key").type = reveal ? "text" : "password";
+      $("#eye").setAttribute("aria-pressed", reveal);
+      $("#eye").setAttribute(
+        "aria-label",
+        reveal ? "Ẩn mã đăng nhập" : "Hiện mã đăng nhập",
+      );
+    };
+    $("#change").onclick = () => {
+      const signup = $("#signup").hidden;
+      $("#signin").hidden = signup;
+      $("#signup").hidden = !signup;
+      $("#error").textContent = "";
+      $("#prompt").textContent = signup
+        ? "Đã có tài khoản?"
+        : "Chưa có tài khoản?";
+      $("#change").textContent = signup ? "Đăng nhập" : "Đăng ký miễn phí";
+      $(signup ? "#business" : "#key").focus();
+    };
+    $("#preview").onclick = () => $("#demo").click();
+    $("#gate").oninput = () => ($("#error").textContent = "");
+    $("#signin").onsubmit = (e) => {
+      e.preventDefault();
+      if (!$("#key").value.trim())
+        return ($("#error").textContent = "Vui lòng nhập mã đăng nhập.");
+
       run(async () => {
         sessionStorage.mocKey = $("#key").value.trim();
         await init();
         $("#key").value = "";
       });
-    $("#register").onclick = () =>
+    };
+    $("#signup").onsubmit = (e) => {
+      e.preventDefault();
+
       run(async () => {
         const name = $("#business").value.trim();
         if (!name) throw Error("Nhập tên doanh nghiệp");
@@ -451,6 +546,7 @@
         reveal(key);
         await init();
       });
+    };
     $("#manage").onclick = () =>
       run(async () => {
         account = await api("account");
@@ -528,7 +624,7 @@
             "</button>",
         )
         .join("");
-      $("h1").textContent = tabs[page];
+      $("#app h1").textContent = tabs[page];
       day.hidden = k === 2 || k === 3;
       $("#demo").textContent = test ? "Thoát bản mẫu" : "Xem bản mẫu";
       $("#notice").textContent = test

@@ -1,0 +1,171 @@
+body:has(#gate:not([hidden])) header {
+  display: none;
+}
+#gate:not([hidden]) {
+  display: grid;
+  place-items: center;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #e3ece2 url(lake.svg) center/100% 100% no-repeat;
+  padding: 32px 16px;
+}
+.panel {
+  width: min(450px, 100%);
+  min-width: 0;
+  background: #fffefafa;
+  border: 1px solid white;
+  box-shadow:
+    0 24px 80px #184a412b,
+    0 3px 14px #2a483c0a;
+  border-radius: 30px;
+  padding: 40px 44px 32px;
+  text-align: center;
+  color: #153f36;
+}
+.wordmark strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 32px Georgia;
+  letter-spacing: -1px;
+}
+.wordmark svg {
+  width: 38px;
+  stroke: #327860;
+}
+#gate h1 {
+  font:
+    600 32px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -1.2px;
+  margin: 28px 0 8px;
+}
+#gate p {
+  margin: 0 0 29px;
+  padding: 0;
+  color: #63736e;
+}
+#gate label {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: white;
+  border: 1px solid #cedbd4;
+  border-radius: 13px;
+  padding-left: 16px;
+  color: #577467;
+}
+.entry:focus-within {
+  border-color: #23735e;
+  box-shadow: 0 0 0 3px #328b7021;
+}
+#gate input {
+  background: transparent;
+  padding: 0;
+  height: 52px;
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  border: 0;
+  outline: none;
+  color: #163f35;
+}
+.panel button,
+.sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.panel :is(form, button) svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#eye {
+  height: 48px;
+  width: 48px;
+  padding: 0;
+}
+#eye[aria-pressed="false"] .slash {
+  display: none;
+}
+#gate .primary {
+  width: 100%;
+  margin-top: 18px;
+  min-height: 52px;
+  background: #175a48;
+  box-shadow: 0 5px 12px #175a481c;
+}
+#gate .primary:hover {
+  background: #114535;
+}
+.switch {
+  margin-top: 20px;
+  color: #5c7169;
+  font-size: 14px;
+}
+#change {
+  display: inline;
+  color: #14614d;
+  padding: 4px 2px;
+}
+#change:hover {
+  text-decoration: underline;
+  background: none;
+}
+.sep {
+  margin: 16px 0 11px;
+  color: #6c7c74;
+  font: 13px Arial;
+  gap: 16px;
+}
+.sep:before,
+.sep:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #dfe6de;
+}
+#preview {
+  margin: auto;
+  font-size: 14px;
+  color: #285e50;
+}
+#error:not(:empty) {
+  color: #993719;
+  font-size: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  #gate:not([hidden]) {
+    background-size: 850px 100%;
+    background-position: 100% center;
+    padding: 80px 15px 100px;
+  }
+  .panel {
+    padding: 28px clamp(18px, 6vw, 32px) 20px;
+    border-radius: 24px;
+  }
+  #gate h1 {
+    font-size: 27px;
+    margin-top: 18px;
+  }
+  #gate p {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+}

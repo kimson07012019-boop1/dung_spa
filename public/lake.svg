@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e2eee5"/><stop offset=".58" stop-color="#fff2d9"/><stop offset="1" stop-color="#edbc86"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#fdf1d6"/><stop offset=".48" stop-color="#bed8c6"/><stop offset="1" stop-color="#6ba096"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#538b80"/><stop offset="1" stop-color="#dae2c9"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#24625e"/><stop offset="1" stop-color="#a4c4ad"/></linearGradient>
+ <linearGradient id="petal" x2=".3" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#f3a980"/></linearGradient>
+ <path id="leaf" d="M0 0Q-60 -64 0 -165Q48 -77 0 0"/>
+ <g id="branch"><path d="M0 0Q12 -184 -98 -310" fill="none" stroke="currentColor" stroke-width="4"/>
+ <use href="#leaf" transform="translate(0 -30) rotate(-65)"/><use href="#leaf" transform="translate(-4 -94) rotate(35) scale(.86)"/><use href="#leaf" transform="translate(-17 -148) rotate(-71) scale(.95)"/><use href="#leaf" transform="translate(-44 -222) rotate(12) scale(.76)"/><use href="#leaf" transform="translate(-76 -278) rotate(-50) scale(.89)"/></g>
+ <g id="lotus" fill="url(#petal)" stroke="#fff4df" stroke-width="1.4">
+ <use href="#leaf" transform="scale(.48)"/><use href="#leaf" transform="rotate(35) scale(.45)"/><use href="#leaf" transform="rotate(-35) scale(.45)"/>
+ <use href="#leaf" transform="rotate(65) scale(.42)"/><use href="#leaf" transform="rotate(-65) scale(.42)"/><use href="#leaf" transform="scale(.6 .29)"/></g>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="1" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V900H0z"/>
+<circle cx="1095" cy="267" r="104" fill="#fff3d4" opacity=".6"/><circle cx="1095" cy="267" r="85" fill="#f8bb7c"/>
+<path fill="#fff7df" opacity=".8" d="M865 275l245 -5 87 7zM1012 305l224 -10 104 10zM91 170l240 -9 90 8z"/>
+<path fill="url(#mist)" opacity=".45" d="M0 212Q80 213 145 306T240 324C325 212 331 354 415 366S611 544 765 449Q920 406 1023 345T1162 354C1242 396 1300 158 1440 164V585H0Z"/>
+<path fill="url(#mist)" d="M0 290C133 230 196 409 270 402S354 347 440 428S650 536 755 504C949 468 967 346 1065 398S1168 381 1260 326S1379 272 1440 336V584H0Z"/>
+<path fill="url(#hill)" d="M0 342C124 350 114 441 238 463S357 541 541 558L972 548C1140 497 1170 457 1238 448S1373 302 1440 348V595H0Z"/>
+<path fill="url(#water)" d="M0 573H1440V900H0z"/>
+<path fill="#427d70" d="M0 423Q65 434 120 501T323 588L0 596ZM1440 428Q1378 493 1300 515T1155 578L1440 585Z"/>
+<path stroke="#fff7de" stroke-linecap="round" fill="none" stroke-width="3" d="M1040 600h104m-76 9h132m-220 24h135m-50 11h65m-96 22h189m-169 32h43m-921 -88h211m-156 20h67m-210 27h177m23 29h125m755 16h179m-818 85h450"/>
+<path fill="none" stroke="#44685c" stroke-width="3" stroke-linecap="round" d="M235 243q18 -4 26 11q8 -17 24 -19m17 -22q10 -2 17 7q3 -10 14 -13m-146 5q11 -1 15 8q3 -10 13 -12"/>
+<g fill="#377c6e"><ellipse cx="254" cy="754" rx="121" ry="13"/><ellipse cx="388" cy="712" rx="55" ry="6"/><ellipse cx="1185" cy="782" rx="133" ry="15"/><ellipse cx="1024" cy="739" rx="66" ry="7"/></g>
+<use href="#lotus" transform="translate(260 749) scale(.88)"/><use href="#lotus" transform="translate(1170 777) scale(1.15)"/><use href="#lotus" transform="translate(1020 736) scale(.52)"/>
+<g fill="currentColor" color="#327564"><use href="#branch" transform="translate(36 929) rotate(26)"/><use href="#branch" transform="translate(1440 901) scale(-1 1) rotate(22)"/></g>
+<g fill="currentColor" color="#174f49"><use href="#branch" transform="translate(80 956) rotate(-8)"/><use href="#branch" transform="translate(12 962) rotate(75)"/><use href="#branch" transform="translate(1430 968) scale(-1 1) rotate(73)"/><use href="#branch" transform="translate(1354 960) scale(-1 1)"/></g>
+<path filter="url(#paper)" opacity=".13" d="M0 0H1440V900H0z"/>
+</svg>
