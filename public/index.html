@@ -352,9 +352,16 @@
                   required
                   id="inp-time"
                   type="datetime-local"
-                  oninput="checkTimeConflict()"
+                  oninput="syncEnd(this)"
                 />
-                <button
+                <label class="finish"
+                  >Kết thúc <output id="inp-time-length"></output
+                  ><input
+                    type="time"
+                    required
+                    id="inp-time-end"
+                    oninput="endChanged(by('inp-time'))" /></label
+                ><button
                   type="button"
                   class="link pick-time"
                   onclick="chooseTime('inp-time')"
@@ -696,9 +703,19 @@
         <p id="next-apt-desc"></p>
         <input type="hidden" id="next-apt-id" />
         <label
-          >Ngày và giờ hẹn<input type="datetime-local" id="next-apt-time"
+          >Ngày và giờ hẹn<input
+            type="datetime-local"
+            id="next-apt-time"
+            oninput="syncEnd(this)"
         /></label>
-        <button
+        <label class="finish"
+          >Kết thúc <output id="next-apt-time-length"></output
+          ><input
+            type="time"
+            required
+            id="next-apt-time-end"
+            oninput="endChanged(by('next-apt-time'))" /></label
+        ><button
           type="button"
           class="link pick-time"
           onclick="chooseTime('next-apt-time')"

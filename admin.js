@@ -81,6 +81,15 @@ function validInventory(items) {
     return balance === p.quantity;
   });
 }
+function validDuration(entry) {
+  if (entry.duration === undefined) return true;
+  const [hour, minute] = entry.time.slice(11, 16).split(":").map(Number);
+  return (
+    Number.isInteger(entry.duration) &&
+    entry.duration > 0 &&
+    hour * 60 + minute + entry.duration <= 1440
+  );
+}
 function valid(data) {
   const text = (v) => typeof v === "string" && v.length <= 2000;
   const money = (v) => Number.isSafeInteger(v) && v >= 0 && v <= 999999999999;
@@ -105,6 +114,7 @@ function valid(data) {
       text(a.phone) &&
       text(a.address) &&
       text(a.time) &&
+      validDuration(a) &&
       /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?$/.test(a.time) &&
       Number.isFinite(Date.parse(a.time)) &&
       (!a.saleMonth ||
@@ -123,6 +133,7 @@ function valid(data) {
               v &&
               count(v.session) &&
               typeof v.time === "string" &&
+              validDuration(v) &&
               /^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(v.time) &&
               Number.isFinite(Date.parse(v.time)) &&
               new Date(v.time + "Z").toISOString().slice(0, 16) === v.time,

@@ -17,7 +17,7 @@ function formatMoney(num) {
   return Number(num || 0).toLocaleString("vi-VN") + " đ";
 }
 
-function formatDateTime(dtStr) {
+function formatDateTime(dtStr, duration) {
   if (!dtStr) return "Chưa chốt ngày";
   const d = new Date(dtStr);
   const hh = String(d.getHours()).padStart(2, "0");
@@ -25,7 +25,7 @@ function formatDateTime(dtStr) {
   const dd = String(d.getDate()).padStart(2, "0");
   const mo = String(d.getMonth() + 1).padStart(2, "0");
   const yy = d.getFullYear();
-  return `${hh}:${mm} - ${dd}/${mo}/${yy}`;
+  return `${hh}:${mm}${duration ? "–" + clockText(minutesOf(dtStr) + duration) : ""} - ${dd}/${mo}/${yy}`;
 }
 
 function formatTimeOnly(dtStr) {
@@ -245,7 +245,7 @@ function populateMonthFilters() {
 function currentDay() {
   return toLocalDateStr(new Date());
 }
-function bookDay(date, slot) {
+function bookDay(date, slot, duration = 60) {
   resetForm();
   const d = new Date();
   const hour =
@@ -253,7 +253,7 @@ function bookDay(date, slot) {
   by("inp-time").value =
     date + "T" + (slot || String(hour).padStart(2, "0") + ":00");
   switchTab("add");
-  checkTimeConflict();
+  syncEnd(by("inp-time"), duration);
 }
 function checkTimeConflict() {
   const time = by("inp-time").value;
@@ -261,13 +261,17 @@ function checkTimeConflict() {
     (a) =>
       a.id !== by("edit-id").value &&
       pending(a) &&
-      Math.abs(Date.parse(a.time) - Date.parse(time)) < 3600000,
+      overlaps(a, time, readDuration(by("inp-time"))),
   );
   const box = by("conflict-warning");
   box.hidden = !close.length;
   box.textContent = close.length
-    ? "Cách dưới 60 phút hoặc trùng giờ với " +
-      close.map((a) => a.name + " (" + formatDateTime(a.time) + ")").join(", ")
+    ? "Trùng thời gian với " +
+      close
+        .map(
+          (a) => a.name + " (" + formatDateTime(a.time, slotDuration(a)) + ")",
+        )
+        .join(", ")
     : "";
 }
 function resetForm() {
@@ -308,7 +312,7 @@ function editAppointment(id) {
       ? ""
       : a.address;
   resetBasket(a);
-  checkTimeConflict();
+  syncEnd(by("inp-time"), a.duration || 60);
 }
 async function saveAppointment() {
   const time = by("inp-time").value,
@@ -317,6 +321,8 @@ async function saveAppointment() {
   const address = [by("venue").value, by("inp-address").value.trim()]
     .filter(Boolean)
     .join(" · ");
+  const duration = readDuration(by("inp-time"));
+  if (!duration) return alert("Chọn giờ kết thúc sau giờ bắt đầu.");
   let paid = +by("inp-deposit").value;
   if (!name || !phone || !basket.length)
     return alert("Nhập tên, số điện thoại và chọn dịch vụ.");
@@ -338,6 +344,7 @@ async function saveAppointment() {
     const deposit = Math.min(price, paid);
     paid -= deposit;
     rows.push({
+      duration,
       name,
       phone,
       time,
@@ -409,7 +416,7 @@ function renderAppointments() {
           return `<button class="apt-item cols" onclick="openAppointment('${a.id}')">
  <span class="customer">${face(a.phone)}<span><b>${escapeText(a.name)}</b><small>${escapeText(a.phone)}</small></span></span>
  <span class="course"><b>${escapeText(a.service)}</b><small><progress value="${a.usedSessions}" max="${a.totalSessions}"></progress> ${a.usedSessions}/${a.totalSessions} buổi</small></span>
- <span class="slot">${pending(a) ? formatDateTime(a.time) : waiting(a) ? "Chờ đặt lịch" : "Đã hoàn thành"}</span>
+ <span class="slot">${pending(a) ? formatDateTime(a.time, slotDuration(a)) : waiting(a) ? "Chờ đặt lịch" : "Đã hoàn thành"}</span>
  <span class="payment ${due ? "outstanding" : ""}">${due ? "Nợ " + formatMoney(due) : "Đã thu đủ"}</span>${icon("next")}</button>`;
         })
         .join("")
@@ -432,7 +439,7 @@ function openAppointment(id) {
  <b>${escapeText(a.service)}</b>
  <div class="apart"><span>Đã làm ${a.usedSessions}/${a.totalSessions} buổi</span><b>${done ? "Hoàn thành" : "Còn " + (a.totalSessions - a.usedSessions) + " buổi"}</b></div>
  <progress value="${a.usedSessions}" max="${a.totalSessions}"></progress></div>
- <p class="time-info">${icon("calendar")}${pending(a) ? "Lịch hẹn · " + formatDateTime(a.time) : done ? "Đã hoàn thành" : "Chưa đặt buổi tiếp theo"}</p>
+ <p class="time-info">${icon("calendar")}${pending(a) ? "Lịch hẹn · " + formatDateTime(a.time, slotDuration(a)) : done ? "Đã hoàn thành" : "Chưa đặt buổi tiếp theo"}</p>
  <p class="hint">${escapeText(a.address)}</p>
  <div class="amounts"><span>Giá gói<b>${formatMoney(a.price)}</b></span><span>Đã thu<b>${formatMoney(a.deposit)}</b></span><span>Còn nợ<b>${formatMoney(due)}</b></span></div>
  ${a.history.length ? `<details><summary>Lịch sử thực hiện (${a.history.length})</summary>${a.history.map((h) => "<p>" + escapeText(h) + "</p>").join("")}</details>` : ""}
@@ -456,6 +463,7 @@ function nextVisit(id) {
   const a = appointments.find((x) => x.id === id);
   by("next-apt-id").value = id;
   by("next-apt-time").value = "";
+  syncEnd(by("next-apt-time"), a.duration || 60);
   by("next-apt-desc").textContent =
     a.name +
     " · Buổi " +
@@ -495,7 +503,11 @@ async function completeOneSession(id) {
   }
   a.usedSessions = session;
   a.visits ??= [];
-  a.visits.push({ time: a.time.slice(0, 16), session });
+  a.visits.push({
+    duration: slotDuration(a),
+    time: a.time.slice(0, 16),
+    session,
+  });
   const products = updates.map(
     (u) => inventory.find((p) => p.id === u.id).name + " × " + u.uses,
   );
@@ -504,7 +516,7 @@ async function completeOneSession(id) {
       "Buổi " +
       session +
       " · " +
-      formatDateTime(a.time) +
+      formatDateTime(a.time, slotDuration(a)) +
       (products.length ? " · " + products.join(", ") : "")
     ).slice(0, 2000),
   );
@@ -519,18 +531,18 @@ async function saveNextAppointmentTime() {
     time = by("next-apt-time").value;
   if (!a || !time || time <= a.time.slice(0, 16))
     return alert("Chọn giờ hẹn sau buổi vừa hoàn thành.");
+  const duration = readDuration(by("next-apt-time"));
+  if (!duration) return alert("Chọn giờ kết thúc sau giờ bắt đầu.");
   if (
     appointments.some(
-      (x) =>
-        x.id !== a.id &&
-        pending(x) &&
-        Math.abs(Date.parse(x.time) - Date.parse(time)) < 3600000,
+      (x) => x.id !== a.id && pending(x) && overlaps(x, time, duration),
     ) &&
-    !confirm("Có lịch khác cách dưới 60 phút. Vẫn đặt?")
+    !confirm("Trùng thời gian với lịch khác. Vẫn đặt?")
   )
     return;
   a.saleMonth ||= a.time.slice(0, 7);
   a.time = time;
+  a.duration = duration;
   if (!(await saveAll())) return;
   closeModal("modal-next-apt");
   selectedDateStr = time.slice(0, 10);
@@ -642,7 +654,7 @@ function switchMsgTemplate(type) {
     msg += `✨ Số buổi còn lại: ${remainS} buổi
 `;
     if (pending(a)) {
-      msg += `⏰ Lịch hẹn buổi tiếp theo: ${formatDateTime(a.time)}
+      msg += `⏰ Lịch hẹn buổi tiếp theo: ${formatDateTime(a.time, slotDuration(a))}
 `;
     }
     if (remainMoney > 0) {
@@ -654,7 +666,7 @@ function switchMsgTemplate(type) {
     const nextSessionNum = Math.min(totalS, usedS + 1);
     msg = `Chào ${a.name}, ${spaName} xin nhắc lịch hẹn chăm sóc của bạn:
 `;
-    msg += `⏰ Thời gian: ${formatDateTime(a.time)}
+    msg += `⏰ Thời gian: ${formatDateTime(a.time, slotDuration(a))}
 `;
     msg += `Dịch vụ: ${a.service} (Buổi thứ ${nextSessionNum}/${totalS})
 `;

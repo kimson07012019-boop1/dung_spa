@@ -2,7 +2,7 @@ function scheduleByDay() {
   const days = new Map();
   const now = Date.now();
   for (const a of appointments) {
-    function add(time, session, done) {
+    function add(time, session, done, duration = slotDuration(a)) {
       const day = time.slice(0, 10);
       if (!days.has(day)) days.set(day, []);
       days.get(day).push({
@@ -12,12 +12,14 @@ function scheduleByDay() {
         service: a.service,
         session,
         total: a.totalSessions,
+        duration,
         hour: time.slice(11, 16),
         state: done ? "done" : Date.parse(time) < now ? "past" : "planned",
       });
     }
     const visits = a.visits || [];
-    for (const visit of visits) add(visit.time, visit.session, true);
+    for (const visit of visits)
+      add(visit.time, visit.session, true, slotDuration(visit));
     if (a.time && a.time.slice(0, 16) !== visits.at(-1)?.time.slice(0, 16)) {
       add(
         a.time,
@@ -81,7 +83,7 @@ const renderCalendar = (() => {
       .map(
         (entry) => `
       <button type="button" class="mc-visit mc-${entry.state}" data-id="${escapeText(entry.id)}">
-        <time>${entry.hour}</time>
+        <time>${entry.hour}<small>${clockText(minutesOf(entry.hour) + entry.duration)}</small></time>
         <span class="mc-visit-info">
           <strong>${escapeText(entry.name)}</strong>
           <span>${escapeText(entry.service)}</span>
