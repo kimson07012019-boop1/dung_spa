@@ -3,11 +3,11 @@
 }
 #tab-stock,
 #stock-dialog {
-  --stock-green: #19614e;
-  --stock-line: #e1e9e4;
-  --stock-muted: #64766d;
-  color: var(--text, #193b31);
-  font-size: 14px;
+  --stock-accent: var(--accent);
+  --stock-line: var(--line);
+  --stock-muted: var(--muted);
+  color: var(--ink);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 .stk-bar,
@@ -36,7 +36,10 @@
   gap: 14px;
 }
 .stk-filters {
-  gap: 4px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 2rem;
+  background: var(--track);
   flex-wrap: wrap;
 }
 .stk-filters button {
@@ -44,24 +47,25 @@
   align-items: center;
   gap: 7px;
   color: var(--stock-muted);
-  padding: 10px 13px;
+  padding: 9px 13px;
   font-weight: 600;
-  border-radius: 11px;
-  font-size: 14px;
+  border-radius: 24px;
+  font-size: 0.875rem;
 }
 .stk-filters span {
-  font-size: 12px;
+  font-size: 0.75rem;
   opacity: 0.84;
 }
 .stk-filters button[aria-pressed="true"] {
-  background: var(--stock-green);
-  color: white;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #00143821;
 }
 .stk-filters button[aria-pressed="false"]:hover {
-  background: #e7efe9;
+  background: var(--hover);
 }
 .stk-find {
-  background: white;
+  background: var(--surface);
   flex: 0 1 280px;
   padding: 0 14px;
   border: 1px solid var(--stock-line);
@@ -69,7 +73,7 @@
   border-radius: 12px;
 }
 .stk-find:focus-within {
-  border-color: var(--stock-green);
+  border-color: var(--stock-accent);
 }
 #stock-search {
   margin: 0;
@@ -78,15 +82,16 @@
   border: 0;
   outline: none;
   box-shadow: none;
-  color: var(--text, #193b31);
+  color: var(--ink);
   padding: 10px 0;
   background: none;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #stock-list {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--stock-line);
-  border-radius: 16px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 .stk-head,
@@ -104,9 +109,9 @@
   overflow-wrap: anywhere;
 }
 .stk-head {
-  background: #fafcfa;
+  background: var(--surface);
   color: var(--stock-muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding-block: 14px;
 }
@@ -115,8 +120,8 @@
   padding-right: 38px;
 }
 .stk-icon {
-  background: #ebf4ed;
-  color: var(--stock-green);
+  background: var(--tint);
+  color: var(--stock-accent);
   display: grid;
   place-items: center;
   border-radius: 13px;
@@ -134,7 +139,7 @@
   min-width: 0;
   padding: 0;
   line-height: 1.45;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .stk-detail span,
 .stk-pick span,
@@ -142,20 +147,20 @@
   min-width: 0;
 }
 .stk-detail:hover strong {
-  color: var(--stock-green);
+  color: var(--stock-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 #stock-dialog small,
 .stk-detail small {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--stock-muted);
   font-weight: 400;
   margin-top: 4px;
 }
 .stk-uses {
-  font-size: 16px;
+  font-size: 1rem;
 }
 .stk-state {
   justify-self: start;
@@ -163,7 +168,7 @@
   align-items: center;
   gap: 7px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 5px 10px;
 }
@@ -198,15 +203,15 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--stock-line);
-  border-radius: 10px;
-  padding: 10px 13px;
+  border-radius: 24px;
+  padding: 9px 13px;
   min-height: 40px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--stock-green);
+  color: var(--stock-accent);
   white-space: nowrap;
 }
 .stk-more,
@@ -224,8 +229,8 @@
 .stk-title button:hover,
 .stk-step button:hover:not(:disabled),
 .stk-use {
-  background: #eef5ef;
-  color: var(--stock-green);
+  background: var(--tint);
+  color: var(--stock-accent);
 }
 .stk-btn:disabled,
 .stk-step button:disabled {
@@ -234,8 +239,8 @@
 }
 .stk-btn.stk-primary,
 .stk-btn.stk-primary:hover:not(:disabled) {
-  background: var(--stock-green);
-  border-color: var(--stock-green);
+  background: var(--action);
+  border-color: var(--action);
   color: white;
 }
 .stk-btn.stk-danger,
@@ -255,8 +260,8 @@
   line-height: 1.5;
 }
 .stk-empty strong {
-  font-size: 19px;
-  color: var(--text, #193b31);
+  font-size: 1.1875rem;
+  color: var(--ink);
 }
 .stk-empty .stk-icon {
   height: 60px;
@@ -269,18 +274,18 @@
 }
 #stock-dialog {
   border: none;
-  background: #fff;
+  background: var(--surface);
   padding: 0;
   margin: auto;
   border-radius: 22px;
   width: min(450px, calc(100% - 24px));
   max-height: 91dvh;
-  box-shadow: 0 24px 80px #092e2533;
+  box-shadow: 0 24px 80px #10234733;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
 #stock-dialog::backdrop {
-  background: #0d2b245c;
+  background: #0315365c;
   backdrop-filter: blur(3px);
 }
 #stock-dialog form {
@@ -298,16 +303,16 @@
   letter-spacing: -0.02em;
 }
 #stock-dialog h2 {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 #stock-dialog h3 {
-  font-size: 16px;
+  font-size: 1rem;
   margin-top: 5px;
 }
 #stock-dialog label {
   display: block;
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   min-width: 0;
   color: inherit;
@@ -318,23 +323,23 @@
   width: 100%;
   min-width: 0;
   border: 1px solid var(--stock-line);
-  background: white;
+  background: var(--surface);
   margin: 6px 0 0;
   border-radius: 11px;
   padding: 10px 12px;
-  font-size: 16px;
+  font-size: 1rem;
   color: inherit;
   min-height: 46px;
   box-sizing: border-box;
 }
 #stock-dialog input:focus,
 #stock-dialog select:focus {
-  outline: 2px solid #c3e4d7;
-  border-color: var(--stock-green);
+  outline: 2px solid var(--tint);
+  border-color: var(--stock-accent);
 }
 #stock-dialog input[readonly],
 #stock-dialog select:disabled {
-  background: #f4f6f4;
+  background: var(--fill);
   color: var(--stock-muted);
 }
 .stk-pair {
@@ -344,7 +349,7 @@
   align-items: end;
 }
 #stock-error {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #a33d2f;
 }
 #stock-error:empty,
@@ -352,11 +357,11 @@
   display: none;
 }
 .stk-summary {
-  background: #f1f6f2;
-  color: var(--stock-green);
+  background: var(--tint);
+  color: var(--stock-accent);
   padding: 14px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .stk-hint {
   color: var(--stock-muted);
@@ -366,7 +371,7 @@
   flex-wrap: wrap;
 }
 .stk-controls .stk-btn {
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 12px 16px;
 }
 .stk-log,
@@ -379,13 +384,13 @@
 .stk-pick {
   border-top: 1px solid var(--stock-line);
   padding: 14px 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .stk-log > div strong {
   flex: none;
 }
 .stk-increase {
-  color: var(--stock-green);
+  color: var(--stock-accent);
 }
 .stk-step {
   gap: 2px;
@@ -426,7 +431,7 @@
     flex-basis: 100%;
   }
   #stock-search {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .stk-bar {
     gap: 10px;
@@ -438,8 +443,10 @@
     gap: 0;
   }
   .stk-filters button {
-    padding: 10px 8px;
-    font-size: 13px;
+    padding: 9px 3px;
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.8125rem;
     gap: 4px;
   }
   .stk-row {
@@ -460,13 +467,13 @@
   .stk-uses {
     max-width: 110px;
     justify-self: end;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .stk-state {
     grid-column: 2;
     justify-self: end;
     margin: 0;
-    font-size: 11px;
+    font-size: 0.6875rem;
     padding: 5px 8px;
   }
   .stk-actions {
@@ -475,7 +482,7 @@
   }
   .stk-btn {
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .stk-more {
     min-width: 23px;
@@ -490,7 +497,7 @@
     padding: 14px 10px;
   }
   .stk-filters button {
-    font-size: 12px;
+    font-size: 0.75rem;
     padding: 10px 5px;
   }
 }
@@ -501,6 +508,23 @@
   }
   .stk-controls .stk-btn {
     padding: 11px;
-    font-size: 13px;
+    font-size: 0.8125rem;
+  }
+}
+#stock-error {
+  color: var(--danger);
+}
+@media (prefers-color-scheme: dark) {
+  .stk-ok {
+    color: var(--good);
+    background: #13382d;
+  }
+  .stk-out {
+    color: var(--danger);
+    background: #471e23;
+  }
+  .stk-low {
+    color: var(--warn);
+    background: #422a18;
   }
 }

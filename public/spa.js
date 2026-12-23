@@ -25,7 +25,7 @@ const DEFAULT_SERVICES = [
 
 let appointments = [],
   services = DEFAULT_SERVICES,
-  spaName = "Dung Spa",
+  spaName = APP_NAME,
   bankInfo = "";
 let calDate = new Date();
 let selectedDateStr = toLocalDateStr(new Date());
@@ -114,6 +114,7 @@ function switchTab(tab) {
     set: "Cài đặt",
     add: "Đặt lịch mới",
   }[tab];
+  document.title = by("heading").textContent + " · " + APP_NAME;
   by("nav-add").hidden = !["list", "cal"].includes(tab);
   by("cancel-add").hidden = tab !== "add";
   by("new-stock").hidden = tab !== "stock";
@@ -744,7 +745,7 @@ async function removeService(i) {
   if (await saveAll()) renderServiceSettings();
 }
 async function saveSpaInfo() {
-  spaName = by("spa-name").value.trim() || "Dung Spa";
+  spaName = by("spa-name").value.trim() || APP_NAME;
   bankInfo = by("bank-info").value.trim();
   await saveAll();
 }
@@ -755,7 +756,7 @@ async function exportData(download) {
     a.href = URL.createObjectURL(
       new Blob([json], { type: "application/json" }),
     );
-    a.download = "DungSpa-" + currentDay() + ".json";
+    a.download = "LaHi-Skinlab-" + currentDay() + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } else {
@@ -789,7 +790,7 @@ async function importData() {
         saleMonth: a.saleMonth || String(a.time).slice(0, 7),
       })),
       services: parsed.services,
-      spaName: parsed.spaName || "Dung Spa",
+      spaName: parsed.spaName || APP_NAME,
       bankInfo: parsed.bankInfo || "",
       inventory: parsed.inventory === undefined ? inventory : parsed.inventory,
     };

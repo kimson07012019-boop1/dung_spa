@@ -95,14 +95,14 @@ const renderCalendar = (() => {
         items ||
         `<div class="mc-empty">
         <svg viewBox="0 0 112 86" width="104" height="80" fill="none" aria-hidden="true">
-          <path d="M13 45C7 14 34 0 61 9c23 8 45 18 38 45-6 24-31 25-53 24S17 68 13 45Z" fill="#eff6f0"/>
-          <g stroke="#437b67" stroke-width="2" stroke-linecap="round">
+          <path d="M13 45C7 14 34 0 61 9c23 8 45 18 38 45-6 24-31 25-53 24S17 68 13 45Z" fill="#e9f2ff"/>
+          <g stroke="#2874d9" stroke-width="2" stroke-linecap="round">
             <rect x="29" y="22" width="54" height="45" rx="8" fill="white"/>
             <path d="M29 35h54M42 17v10M70 17v10"/>
             <path d="M56 44v14m-7-7h14"/>
           </g>
-          <path d="M82 65c-4-12 3-22 12-24 0 10-2 18-12 24Z" fill="#7dad90"/>
-          <path d="M82 67c5-9 12-11 21-10-4 6-9 10-21 10Z" fill="#b7d4b6"/>
+          <path d="M82 65c-4-12 3-22 12-24 0 10-2 18-12 24Z" fill="#729cef"/>
+          <path d="M82 67c5-9 12-11 21-10-4 6-9 10-21 10Z" fill="#9ec8ff"/>
           <path d="m18 21 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#e9b276"/>
         </svg>Chưa có lịch hẹn trong ngày</div>`
       }

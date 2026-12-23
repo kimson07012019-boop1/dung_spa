@@ -1,0 +1,85 @@
+/* Native dialogs keep focus, Escape and nested modals in the browser's top layer. */
+@media (max-width: 700px) {
+  html:has(#desk dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  #desk dialog[open] {
+    position: fixed;
+    inset: auto 0 var(--sheet-bottom, 0px);
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92vh;
+    max-height: min(
+      94dvh,
+      var(--sheet-height, 100dvh) - 0.75rem - env(safe-area-inset-top)
+    );
+    padding: 0 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 3rem 1.5rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    color: var(--ink, CanvasText);
+    background: var(--surface, Canvas);
+    box-shadow: 0 -10px 52px rgb(14 19 34 / 14%);
+  }
+  #desk #stock-dialog[open] form {
+    padding: 0;
+  }
+  #desk dialog[open]::backdrop {
+    background: rgb(10 15 28 / 33%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: var(--sheet-opacity, 1);
+  }
+  #desk dialog[open] :is(.close-btn, .stk-title [data-close]) {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    flex-shrink: 0;
+  }
+  .sheet-grip {
+    display: grid;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    place-items: center;
+    height: 2rem;
+    margin-inline: -1.25rem;
+    background: var(--surface, Canvas);
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .sheet-grip::before {
+    content: "";
+    width: 2.375rem;
+    height: 5px;
+    border-radius: 100px;
+    background: var(--muted, GrayText);
+    opacity: 0.42;
+  }
+  .sheet-grip:active {
+    cursor: grabbing;
+  }
+  .sheet-grip:active::before {
+    opacity: 0.85;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-transparency: reduce),
+  (max-width: 700px) and (prefers-contrast: more) {
+  #desk dialog[open]::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(10 15 28 / 58%);
+  }
+  #desk dialog[open],
+  .sheet-grip {
+    background: Canvas;
+    color: CanvasText;
+  }
+  #desk dialog[open] {
+    border: 1px solid var(--ink, CanvasText);
+  }
+}

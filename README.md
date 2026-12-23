@@ -1,4 +1,9 @@
-# Dung Spa
+# LaHi Skinlab
+
+[Mở LaHi Skinlab](https://lahi-skinlab.basalt-gum.workers.dev/)
+
+Giao diện áp dụng [Apple Design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design), hỗ trợ chế độ sáng, tối, giảm chuyển động và giảm độ trong suốt theo thiết bị. Trên điện thoại, kéo thanh nhỏ ở đầu bảng chi tiết xuống để đóng hoặc bấm nút đóng. Biểu tượng LaHi Skinlab có thể dùng khi thêm ứng dụng vào màn hình chính.
+
 
 Trang chính quản lý lịch hẹn, liệu trình, kho mỹ phẩm và công nợ cho một spa. Trang Mộc cũ ở `/moc` có dữ liệu và đăng nhập riêng.
 
@@ -23,9 +28,11 @@ Trong **Cài đặt**, chọn **Tải bản sao** và cất tệp JSON ở nơi 
 
 ## Vận hành
 
+Worker chính `lahi-skinlab` dùng lại D1 `moc-spa-db`. Địa chỉ cũ chuyển hướng sang địa chỉ mới, giữ nguyên đường dẫn (kể cả `/moc`). Người dùng đăng nhập lại một lần vì phiên gắn với tên miền. Worker chuyển hướng trong [redirect/](redirect/) triển khai riêng bằng `npx wrangler@4 deploy --config redirect/wrangler.toml`, không có quyền truy cập D1 hay mật khẩu quản trị.
+
 Cấu hình Worker secret `ADMIN_PASSWORD` trên Cloudflare. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
 
-Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
+Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py && python test_ui.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
 
 ## Mộc — phiên bản dùng mã đăng nhập
 
@@ -62,7 +69,7 @@ Bản cũ lưu trên trình duyệt. Nếu chưa sao lưu, mở bản cũ từ G
 
 Chạy từ thư mục dự án với Node 22+ và `npx wrangler@4 dev --port 8790`. Mở http://localhost:8790/moc. Dữ liệu thử ở D1 cục bộ. Chạy `python test.py` với Playwright và Chromium tại /usr/bin/chromium.
 
-Triển khai bằng `npx wrangler@4 login` và `npx wrangler@4 deploy`. Kiểm tra đúng tài khoản, Worker moc-spa và binding DB tới moc-spa-db trước khi dùng. Wrangler có thể tự tạo D1 trống trong tài khoản mới. Worker khởi tạo bảng khi API nhận yêu cầu đầu tiên.
+Triển khai bằng `npx wrangler@4 login` và `npx wrangler@4 deploy`. Kiểm tra đúng tài khoản, Worker lahi-skinlab và binding DB tới moc-spa-db trước khi dùng. Wrangler có thể tự tạo D1 trống trong tài khoản mới. Worker khởi tạo bảng khi API nhận yêu cầu đầu tiên.
 
 ## Lưu ý bảo mật
 

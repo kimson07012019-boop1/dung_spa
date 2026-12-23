@@ -1,5 +1,5 @@
 main = "worker.js"
-name = "moc-spa"
+name = "lahi-skinlab"
 compatibility_date = "2025-08-01"
 workers_dev = true
 [assets]

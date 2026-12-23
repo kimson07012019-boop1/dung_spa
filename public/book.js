@@ -1,3 +1,10 @@
+const APP_NAME = "LaHi Skinlab";
+// Keep a business name chosen by the owner when opening a legacy backup.
+function businessName(name) {
+  return typeof name !== "string" || !name.trim() || name.trim() === "Dung Spa"
+    ? APP_NAME
+    : name;
+}
 const by = (id) => document.getElementById(id);
 const escapeText = (v) =>
   String(v ?? "")
@@ -29,7 +36,7 @@ function restore(data) {
   inventory = data.inventory ?? [];
   appointments = data.appointments;
   services = data.services;
-  spaName = data.spaName;
+  spaName = businessName(data.spaName);
   bankInfo = data.bankInfo;
 }
 
@@ -43,7 +50,7 @@ function notify(text) {
 }
 function metrics() {
   const active = appointments.filter((a) => a.usedSessions < a.totalSessions);
-  by("brand").textContent = spaName;
+  by("brand").title = spaName;
   by("today").textContent = new Date().toLocaleDateString("vi-VN", {
     weekday: "long",
     day: "numeric",
@@ -108,7 +115,7 @@ async function start() {
       appointments: [],
       services: DEFAULT_SERVICES,
       bankInfo: "",
-      spaName: "Dung Spa",
+      spaName: APP_NAME,
     };
     restore(structuredClone(snapshot));
     by("gate").hidden = true;
@@ -130,6 +137,7 @@ async function start() {
 by("signin").onsubmit = async (e) => {
   e.preventDefault();
   by("login").disabled = true;
+  by("login").setAttribute("aria-busy", "true");
   by("error").textContent = "";
   try {
     await request("login", {
@@ -142,6 +150,7 @@ by("signin").onsubmit = async (e) => {
     by("error").textContent = err.message;
   } finally {
     by("login").disabled = false;
+    by("login").removeAttribute("aria-busy");
   }
 };
 by("eye").onclick = () => {

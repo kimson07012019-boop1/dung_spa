@@ -1,0 +1,4 @@
+name = "moc-spa"
+main = "index.js"
+workers_dev = true
+compatibility_date = "2025-08-01"

@@ -2,68 +2,71 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dung Spa · Quản Lý Lịch Hẹn & Liệu Trình Spa</title>
-    <link rel="stylesheet" href="/auth.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>LaHi Skinlab · Quản lý spa</title>
+    <meta name="apple-mobile-web-app-title" content="LaHi Skinlab" />
+    <meta name="application-name" content="LaHi Skinlab" />
+    <link rel="icon" href="/lahi.svg" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <link rel="stylesheet" href="/login.css" />
     <link rel="stylesheet" href="/spa.css" />
     <link rel="stylesheet" href="/calendar.css" />
     <link rel="stylesheet" href="/stock.css" />
+    <link rel="stylesheet" href="/sheets.css" />
   </head>
   <body>
     <main id="gate">
       <div class="panel">
-        <div class="wordmark">
-          <strong
-            ><svg
-              width="44"
-              height="44"
-              viewBox="0 0 48 48"
-              fill="none"
-              stroke="#34705a"
-              stroke-width="2"
-            >
-              <path
-                d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"
-              />
-            </svg>
-            Dung Spa</strong
-          >
-        </div>
+        <img class="app-icon" src="/lahi.svg" alt="" width="76" height="76" />
+        <h1>LaHi Skinlab</h1>
+        <p>Đăng nhập để quản lý spa của bạn</p>
         <form id="signin">
-          <h1>Chào bạn trở lại</h1>
-          <p>Đăng nhập để quản lý spa của bạn.</p>
-          <label for="email">Email</label
-          ><input
-            id="email"
-            autocomplete="username"
-            placeholder="Nhập email"
-            type="email"
-            required
-          /><label for="key">Mật khẩu</label>
-          <div class="entry">
-            <svg viewBox="0 0 24 24">
-              <rect x="4" y="10" width="16" height="11" rx="3" />
-              <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3" />
-            </svg>
-            <input
-              id="key"
-              type="password"
-              autocomplete="current-password"
-              placeholder="Nhập mật khẩu"
-              required
-            />
-            <button
-              type="button"
-              id="eye"
-              aria-label="Hiện mật khẩu"
-              aria-pressed="false"
-            >
-              <svg viewBox="0 0 24 24">
-                <path d="M2 12Q12 -4 22 12Q12 28 2 12Z" />
-                <circle cx="12" cy="12" r="3" />
-                <path class="slash" d="M3 3L21 21" />
+          <div class="login-fields">
+            <label class="entry" for="email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="3.5" />
+                <path d="M3 6l7 6q2 1.7 4 0l7-6" />
               </svg>
-            </button>
+              <input
+                id="email"
+                type="email"
+                aria-label="Email"
+                autocomplete="username"
+                placeholder="Email"
+                required
+                autocapitalize="none"
+                spellcheck="false"
+              />
+            </label>
+            <div class="entry">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="10" width="16" height="11" rx="3" />
+                <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3" />
+              </svg>
+              <input
+                id="key"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Mật khẩu"
+                aria-label="Mật khẩu"
+                required
+              />
+              <button
+                type="button"
+                id="eye"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12Q12 -4 22 12Q12 28 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path class="slash" d="M3 3L21 21" />
+                </svg>
+              </button>
+            </div>
           </div>
           <button class="primary" id="login">
             Đăng nhập
@@ -71,26 +74,27 @@
           </button>
         </form>
         <div role="alert" id="error"></div>
-        <div class="sep">hoặc</div>
-        <a href="/moc">Dùng mã đăng nhập Mộc cũ</a>
+        <a href="/moc"
+          >Đăng nhập bằng mã Mộc
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 4 4 4-4 4" /></svg
+        ></a>
       </div>
     </main>
     <div id="desk" hidden>
       <aside class="sidebar">
         <div class="brand">
-          <svg
-            width="36"
-            height="36"
-            viewBox="0 0 48 48"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path
-              d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"
-            /></svg
-          ><span id="brand">Dung Spa</span>
+          <img src="/lahi.svg" alt="" width="36" height="36" />
+          <span id="brand">LaHi Skinlab</span>
         </div>
         <nav aria-label="Menu chính">
           <button id="nav-cal" onclick="switchTab('cal')">
@@ -509,5 +513,6 @@
     <script src="/stock.js"></script>
     <script src="/calendar.js"></script>
     <script src="/spa.js"></script>
+    <script src="/sheets.js"></script>
   </body>
 </html>
