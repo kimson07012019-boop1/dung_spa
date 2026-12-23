@@ -10,9 +10,22 @@ Trang chính quản lý lịch hẹn, liệu trình, kho mỹ phẩm và công n
 
 1. Đăng nhập bằng tài khoản quản trị. Trong **Cài đặt**, lưu tên spa, thông tin chuyển khoản và các gói dịch vụ.
 2. Vào **Mỹ phẩm → Thêm mỹ phẩm** để nhập lượng tồn ban đầu, định mức mỗi lượt và ngưỡng báo sắp hết.
-3. Chọn một ngày trong **Lịch hẹn**, bấm **Đặt lịch**, nhập khách hàng, giờ hẹn và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
+3. Trong **Lịch hẹn → Tuần**, chọn ngày và ô giờ để mở biểu mẫu đã điền sẵn thời gian. Nhập khách hàng, dịch vụ và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
 4. Mở lịch của khách, chọn **Hoàn thành buổi**, ghi số lượt mỹ phẩm đã dùng rồi xác nhận trừ kho hoặc bỏ qua. Có thể hẹn buổi tiếp theo ngay hoặc đặt sau trong **Liệu trình**. **Tin nhắn** tạo nội dung để bạn tự gửi. Nhắc lịch trong 8 giờ tới chỉ hiện khi mở trang.
 5. **Doanh thu** nhóm giá trị gói, tiền đã trả và nợ theo tháng hẹn ban đầu. Số lũy kế theo gói có thể khác số tiền thực thu từng ngày.
+
+## Tài khoản nhân viên
+
+- Vào **Cài đặt → Tạo tài khoản**, nhập email nhân viên, chọn mật khẩu tạm được tạo sẵn hoặc tự nhập từ 8 đến 128 ký tự. Sao chép mật khẩu trước khi bấm **Tạo tài khoản** và gửi riêng cho nhân viên.
+- Nhân viên phải đổi mật khẩu tạm trước khi xem sổ. Các tài khoản dùng chung dữ liệu khách, lịch, công nợ, doanh thu và kho. Nhân viên có thể thêm, sửa và xóa hồ sơ, thao tác kho và ghi nhận thanh toán. Chỉ cấp tài khoản cho người được phép truy cập các dữ liệu này.
+- Admin quản lý tài khoản, thông tin spa và danh mục dịch vụ. Trong **Cài đặt → Tài khoản nhân viên**, chọn **Đặt lại mật khẩu** hoặc **Khóa** để vô hiệu hóa các phiên cũ. Nhân viên bị khóa cần được mở khóa trước khi đăng nhập lại.
+- Mỗi người tự đổi mật khẩu của mình trong **Cài đặt → Đổi mật khẩu** bằng mật khẩu hiện tại. Các phiên khác hết hiệu lực ngay. Tệp sao lưu sổ spa không chứa tài khoản hay mật khẩu.
+
+## Lịch tuần
+
+Tuần bắt đầu từ thứ Hai. Máy tính hiển thị bảy cột, điện thoại hiển thị bảy ngày và các giờ của ngày đang chọn. Chạm vào một lịch đã đặt để xem hồ sơ. Chọn **Tháng** để xem cả tháng.
+
+Ô giờ cách nhau 30 phút. Có thể chọn **Xem 24 giờ** hoặc sửa giờ chính xác trong biểu mẫu. Các ô biểu thị thời điểm bắt đầu, chưa tính thời lượng của từng dịch vụ. Lịch đã lưu vẫn hiện đúng phút. Nút **Chọn trên lịch tuần** trong biểu mẫu hỗ trợ cả sửa lịch và hẹn buổi kế tiếp.
 
 ## Tổng quan
 
@@ -35,9 +48,9 @@ Trong **Cài đặt**, chọn **Tải bản sao** và cất tệp JSON ở nơi 
 
 Worker chính `lahi-skinlab` dùng lại D1 `moc-spa-db`. Địa chỉ cũ chuyển hướng sang địa chỉ mới, giữ nguyên đường dẫn (kể cả `/moc`). Người dùng đăng nhập lại một lần vì phiên gắn với tên miền. Worker chuyển hướng trong [redirect/](redirect/) triển khai riêng bằng `npx wrangler@4 deploy --config redirect/wrangler.toml`, không có quyền truy cập D1 hay mật khẩu quản trị.
 
-Cấu hình Worker secret `ADMIN_PASSWORD` trên Cloudflare. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
+Worker secret `ADMIN_PASSWORD` chỉ dùng cho tài khoản admin trước lần đổi mật khẩu đầu tiên. Sau đó, D1 lưu bộ xác minh mật khẩu riêng của mỗi người trong `spa_accounts`. Phiên đăng nhập lưu trong `spa_sessions`. Thay đổi secret sẽ không ghi đè mật khẩu đã đổi. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
 
-Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py && python test_ui.py && python test_home.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
+Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py && python test_ui.py && python test_home.py && python test_week.py && python test_accounts.py` với Playwright và Chromium. Chỉ dùng với dữ liệu trống. Bài kiểm thử tài khoản tạo nhân viên thử, khóa tài khoản này, đổi và khôi phục mật khẩu admin thử.
 
 ## Mộc — phiên bản dùng mã đăng nhập
 

@@ -1,4 +1,4 @@
-#tab-cal {
+:is(#tab-cal, #picker-grid) {
   --mc-line: var(--line);
   --mc-ink: var(--ink);
   --mc-soft: var(--muted);
@@ -6,21 +6,21 @@
   container: spa-calendar / inline-size;
   color: var(--mc-ink);
 }
-#tab-cal.active {
+:is(#tab-cal, #picker-grid).active {
   display: block;
 }
-#tab-cal .mc-layout {
+:is(#tab-cal, #picker-grid) .mc-layout {
   display: grid;
   grid-template-columns: minmax(0, 2.12fr) minmax(305px, 1fr);
   align-items: start;
   gap: 18px;
 }
-#tab-cal .mc-side {
+:is(#tab-cal, #picker-grid) .mc-side {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
-#tab-cal .mc-panel {
+:is(#tab-cal, #picker-grid) .mc-panel {
   min-width: 0;
   border: 1px solid var(--mc-line);
   border-radius: 22px;
@@ -30,7 +30,7 @@
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-#tab-cal :where(.mc-panel) button {
+:is(#tab-cal, #picker-grid) :where(.mc-panel) button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,25 +47,25 @@
   min-width: 0;
   transition: background 0.16s;
 }
-#tab-cal :where(.mc-panel) button:focus-visible {
+:is(#tab-cal, #picker-grid) :where(.mc-panel) button:focus-visible {
   outline: 2px solid var(--mc-accent);
   outline-offset: -2px;
 }
-#tab-cal .mc-titlebar,
-#tab-cal .mc-tools,
-#tab-cal .mc-legend,
-#tab-cal .mc-state,
-#tab-cal .mc-visit-note {
+:is(#tab-cal, #picker-grid) .mc-titlebar,
+:is(#tab-cal, #picker-grid) .mc-tools,
+:is(#tab-cal, #picker-grid) .mc-legend,
+:is(#tab-cal, #picker-grid) .mc-state,
+:is(#tab-cal, #picker-grid) .mc-visit-note {
   display: flex;
   align-items: center;
 }
-#tab-cal .mc-titlebar {
+:is(#tab-cal, #picker-grid) .mc-titlebar {
   justify-content: space-between;
   min-height: 72px;
   gap: 8px;
   padding: 14px 20px;
 }
-#tab-cal .mc-panel h2 {
+:is(#tab-cal, #picker-grid) .mc-panel h2 {
   margin: 0;
   font: inherit;
   font-size: 1.1875rem;
@@ -74,10 +74,10 @@
   letter-spacing: -0.4px;
   color: var(--mc-ink);
 }
-#tab-cal .mc-tools {
+:is(#tab-cal, #picker-grid) .mc-tools {
   gap: 6px;
 }
-#tab-cal .mc-tools button {
+:is(#tab-cal, #picker-grid) .mc-tools button {
   background: var(--fill);
   color: var(--mc-accent);
   border-radius: 30px;
@@ -86,38 +86,38 @@
   font-size: 0.8125rem;
   font-weight: 600;
 }
-#tab-cal .mc-tools [data-action="today"] {
+:is(#tab-cal, #picker-grid) .mc-tools [data-action="today"] {
   padding: 0 13px;
   margin-right: 3px;
   color: var(--mc-accent);
 }
-#tab-cal .mc-tools button:hover,
-#tab-cal .mc-visit:hover {
+:is(#tab-cal, #picker-grid) .mc-tools button:hover,
+:is(#tab-cal, #picker-grid) .mc-visit:hover {
   background: var(--hover);
 }
-#tab-cal .mc-week,
-#tab-cal .mc-grid {
+:is(#tab-cal, #picker-grid) .mc-week,
+:is(#tab-cal, #picker-grid) .mc-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 1px;
   padding-bottom: 1px;
   background: var(--mc-line);
 }
-#tab-cal .mc-week {
+:is(#tab-cal, #picker-grid) .mc-week {
   padding-top: 1px;
   text-align: center;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--mc-soft);
 }
-#tab-cal .mc-week span {
+:is(#tab-cal, #picker-grid) .mc-week span {
   padding: 9px 0;
   background: var(--surface);
 }
-#tab-cal .mc-week span:last-child {
+:is(#tab-cal, #picker-grid) .mc-week span:last-child {
   color: var(--muted);
 }
-#tab-cal .mc-day {
+:is(#tab-cal, #picker-grid) .mc-day {
   position: relative;
   flex-direction: column;
   align-items: start;
@@ -130,44 +130,44 @@
   background: var(--surface);
   font-variant-numeric: tabular-nums;
 }
-#tab-cal .mc-day.mc-out {
+:is(#tab-cal, #picker-grid) .mc-day.mc-out {
   background: var(--bg);
   color: var(--muted);
 }
-#tab-cal .mc-day:hover {
+:is(#tab-cal, #picker-grid) .mc-day:hover {
   background: var(--hover);
 }
-#tab-cal .mc-day[aria-pressed="true"] {
+:is(#tab-cal, #picker-grid) .mc-day[aria-pressed="true"] {
   background: var(--tint);
   box-shadow: inset 0 0 0 1.5px var(--accent);
 }
-#tab-cal .mc-date {
+:is(#tab-cal, #picker-grid) .mc-date {
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
   border-radius: 50%;
 }
-#tab-cal [aria-current="date"] .mc-date {
+:is(#tab-cal, #picker-grid) [aria-current="date"] .mc-date {
   background: var(--action);
   color: #fff;
 }
-#tab-cal .mc-planned {
+:is(#tab-cal, #picker-grid) .mc-planned {
   --tone: #114da6;
   --spot: #3185fc;
   --tint: #e2efff;
 }
-#tab-cal .mc-past {
+:is(#tab-cal, #picker-grid) .mc-past {
   --tone: #8c502c;
   --spot: #db915a;
   --tint: #fceedf;
 }
-#tab-cal .mc-done {
+:is(#tab-cal, #picker-grid) .mc-done {
   --tone: #226044;
   --spot: #28ae6e;
   --tint: #daf6e9;
 }
-#tab-cal .mc-event {
+:is(#tab-cal, #picker-grid) .mc-event {
   width: 100%;
   padding: 2px 5px;
   border-radius: 5px;
@@ -180,35 +180,35 @@
   text-overflow: ellipsis;
   text-align: left;
 }
-#tab-cal .mc-event time {
+:is(#tab-cal, #picker-grid) .mc-event time {
   font-weight: 700;
 }
-#tab-cal .mc-more {
+:is(#tab-cal, #picker-grid) .mc-more {
   padding-left: 4px;
   font-size: 0.6875rem;
   color: var(--mc-soft);
 }
-#tab-cal .mc-count {
+:is(#tab-cal, #picker-grid) .mc-count {
   display: none;
 }
-#tab-cal .mc-legend {
+:is(#tab-cal, #picker-grid) .mc-legend {
   padding: 14px 20px;
   gap: 20px;
   color: var(--mc-soft);
   font-size: 0.75rem;
   font-weight: 500;
 }
-#tab-cal .mc-state {
+:is(#tab-cal, #picker-grid) .mc-state {
   gap: 6px;
 }
-#tab-cal .mc-state:before {
+:is(#tab-cal, #picker-grid) .mc-state:before {
   content: "";
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--spot);
 }
-#tab-cal .mc-total {
+:is(#tab-cal, #picker-grid) .mc-total {
   background: var(--tint);
   color: var(--mc-accent);
   font-size: 0.75rem;
@@ -217,7 +217,7 @@
   padding: 4px 11px;
   white-space: nowrap;
 }
-#tab-cal .mc-visit {
+:is(#tab-cal, #picker-grid) .mc-visit {
   width: 100%;
   align-items: start;
   justify-content: start;
@@ -226,7 +226,7 @@
   padding: 17px 18px;
   border-top: 1px solid var(--mc-line);
 }
-#tab-cal .mc-visit time {
+:is(#tab-cal, #picker-grid) .mc-visit time {
   background: var(--tint);
   color: var(--tone);
   padding: 5px 8px;
@@ -235,12 +235,12 @@
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
-#tab-cal .mc-visit svg {
+:is(#tab-cal, #picker-grid) .mc-visit svg {
   align-self: center;
   flex: none;
   color: var(--muted);
 }
-#tab-cal .mc-visit-info {
+:is(#tab-cal, #picker-grid) .mc-visit-info {
   display: grid;
   flex: 1;
   min-width: 0;
@@ -250,33 +250,33 @@
   overflow-wrap: anywhere;
   color: var(--mc-soft);
 }
-#tab-cal .mc-visit-info strong {
+:is(#tab-cal, #picker-grid) .mc-visit-info strong {
   font-size: 0.9375rem;
   color: var(--mc-ink);
   font-weight: 700;
 }
-#tab-cal .mc-visit-note {
+:is(#tab-cal, #picker-grid) .mc-visit-note {
   flex-wrap: wrap;
   gap: 4px 13px;
   font-size: 0.6875rem;
   margin-top: 4px;
 }
-#tab-cal .mc-visit .mc-state {
+:is(#tab-cal, #picker-grid) .mc-visit .mc-state {
   color: var(--tone);
   font-weight: 600;
 }
-#tab-cal .mc-empty {
+:is(#tab-cal, #picker-grid) .mc-empty {
   border-top: 1px solid var(--mc-line);
   padding: 24px 10px 12px;
   font-size: 0.875rem;
   color: var(--mc-soft);
   text-align: center;
 }
-#tab-cal .mc-empty svg {
+:is(#tab-cal, #picker-grid) .mc-empty svg {
   display: block;
   margin: 0 auto 12px;
 }
-#tab-cal .mc-book {
+:is(#tab-cal, #picker-grid) .mc-book {
   border-radius: 24px;
   height: 44px;
   gap: 6px;
@@ -287,30 +287,30 @@
   background: var(--tint);
   color: var(--mc-accent);
 }
-#tab-cal .mc-book:hover {
+:is(#tab-cal, #picker-grid) .mc-book:hover {
   background: var(--track);
 }
 @container spa-calendar (max-width: 910px) {
-  #tab-cal .mc-layout {
+  :is(#tab-cal, #picker-grid) .mc-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 }
 @container spa-calendar (max-width: 590px) {
-  #tab-cal .mc-panel {
+  :is(#tab-cal, #picker-grid) .mc-panel {
     border-radius: 20px;
   }
-  #tab-cal .mc-day {
+  :is(#tab-cal, #picker-grid) .mc-day {
     padding: 4px 0;
     min-height: 52px;
     align-items: center;
     gap: 2px;
   }
-  #tab-cal .mc-more,
-  #tab-cal .mc-event {
+  :is(#tab-cal, #picker-grid) .mc-more,
+  :is(#tab-cal, #picker-grid) .mc-event {
     display: none;
   }
-  #tab-cal .mc-count {
+  :is(#tab-cal, #picker-grid) .mc-count {
     display: block;
     min-width: 21px;
     padding: 0 4px;
@@ -321,56 +321,56 @@
     line-height: 16px;
     font-weight: 700;
   }
-  #tab-cal .mc-titlebar {
+  :is(#tab-cal, #picker-grid) .mc-titlebar {
     padding: 10px 14px;
     min-height: 60px;
   }
-  #tab-cal .mc-panel h2 {
+  :is(#tab-cal, #picker-grid) .mc-panel h2 {
     font-size: 1rem;
   }
-  #tab-cal .mc-legend {
+  :is(#tab-cal, #picker-grid) .mc-legend {
     gap: 14px;
     padding: 10px 14px;
     font-size: 0.6875rem;
   }
-  #tab-cal .mc-tools {
+  :is(#tab-cal, #picker-grid) .mc-tools {
     gap: 4px;
   }
-  #tab-cal .mc-tools button {
+  :is(#tab-cal, #picker-grid) .mc-tools button {
     font-size: 0.75rem;
   }
-  #tab-cal .mc-tools [data-action="today"] {
+  :is(#tab-cal, #picker-grid) .mc-tools [data-action="today"] {
     margin: 0;
     padding: 0 9px;
   }
-  #tab-cal .mc-empty {
+  :is(#tab-cal, #picker-grid) .mc-empty {
     padding: 12px 10px 6px;
   }
-  #tab-cal .mc-empty svg {
+  :is(#tab-cal, #picker-grid) .mc-empty svg {
     display: none;
   }
 }
 @container spa-calendar (max-width: 325px) {
-  #tab-cal .mc-titlebar {
+  :is(#tab-cal, #picker-grid) .mc-titlebar {
     padding: 8px;
     gap: 4px;
   }
-  #tab-cal .mc-panel h2 {
+  :is(#tab-cal, #picker-grid) .mc-panel h2 {
     font-size: 0.875rem;
   }
-  #tab-cal .mc-legend {
+  :is(#tab-cal, #picker-grid) .mc-legend {
     gap: 10px;
     padding: 9px 8px;
   }
-  #tab-cal .mc-tools button {
+  :is(#tab-cal, #picker-grid) .mc-tools button {
     min-width: 31px;
     height: 33px;
   }
 }
-#tab-cal .mc-legend {
+:is(#tab-cal, #picker-grid) .mc-legend {
   flex-wrap: wrap;
 }
-#tab-cal .mc-drop {
+:is(#tab-cal, #picker-grid) .mc-drop {
   display: inline-block;
   background: #9360ef;
   width: 8px;
@@ -378,18 +378,18 @@
   border-radius: 0 60% 60% 60%;
   transform: rotate(45deg);
 }
-#tab-cal .mc-day .mc-drop {
+:is(#tab-cal, #picker-grid) .mc-day .mc-drop {
   position: absolute;
   top: 12px;
   right: 11px;
 }
-#tab-cal .mc-stock {
+:is(#tab-cal, #picker-grid) .mc-stock {
   align-items: center;
   display: flex;
   gap: 6px;
 }
 @container spa-calendar (max-width:590px) {
-  #tab-cal .mc-day .mc-drop {
+  :is(#tab-cal, #picker-grid) .mc-day .mc-drop {
     width: 6px;
     height: 6px;
     top: auto;
@@ -398,57 +398,57 @@
   }
 }
 @container spa-calendar (max-width:590px) {
-  #tab-cal .mc-grid,
-  #tab-cal .mc-week {
+  :is(#tab-cal, #picker-grid) .mc-grid,
+  :is(#tab-cal, #picker-grid) .mc-week {
     gap: 0;
     background: var(--surface);
     padding-inline: 6px;
   }
-  #tab-cal .mc-day[aria-pressed],
-  #tab-cal .mc-day.mc-out {
+  :is(#tab-cal, #picker-grid) .mc-day[aria-pressed],
+  :is(#tab-cal, #picker-grid) .mc-day.mc-out {
     background: var(--surface);
     box-shadow: none;
     font-size: 0.94rem;
   }
-  #tab-cal .mc-day .mc-date {
+  :is(#tab-cal, #picker-grid) .mc-day .mc-date {
     height: 30px;
     width: 30px;
   }
-  #tab-cal [aria-current="date"] .mc-date {
+  :is(#tab-cal, #picker-grid) [aria-current="date"] .mc-date {
     background: var(--tint);
     color: var(--accent);
   }
-  #tab-cal .mc-day[aria-pressed="true"] .mc-date {
+  :is(#tab-cal, #picker-grid) .mc-day[aria-pressed="true"] .mc-date {
     background: var(--action);
     color: white;
   }
-  #tab-cal .mc-count {
+  :is(#tab-cal, #picker-grid) .mc-count {
     min-width: 18px;
     line-height: 15px;
     font-size: 0.65rem;
   }
-  #tab-cal .mc-week span {
+  :is(#tab-cal, #picker-grid) .mc-week span {
     padding: 2px 0 8px;
   }
-  #tab-cal .mc-legend {
+  :is(#tab-cal, #picker-grid) .mc-legend {
     border-top: 1px solid var(--line);
     margin-top: 6px;
   }
-  #tab-cal .mc-tools button {
+  :is(#tab-cal, #picker-grid) .mc-tools button {
     height: 42px;
     background: transparent;
   }
 }
 @media (prefers-color-scheme: dark) {
-  #tab-cal .mc-planned {
+  :is(#tab-cal, #picker-grid) .mc-planned {
     --tone: #a4ceff;
     --tint: #183558;
   }
-  #tab-cal .mc-past {
+  :is(#tab-cal, #picker-grid) .mc-past {
     --tone: #ffca95;
     --tint: #53331e;
   }
-  #tab-cal .mc-done {
+  :is(#tab-cal, #picker-grid) .mc-done {
     --tone: #82e4be;
     --tint: #143d33;
   }

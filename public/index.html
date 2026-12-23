@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="/stock.css" />
     <link rel="stylesheet" href="/sheets.css" />
     <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/team.css" />
+    <link rel="stylesheet" href="/week.css" />
   </head>
   <body>
     <main id="gate">
@@ -234,13 +236,14 @@
                 <section class="card shortcuts">
                   <h2>Thao tác nhanh</h2>
                   <div>
-                    <button class="rose" onclick="bookDay(currentDay())">
+                    <button class="rose" onclick="showToday()">
                       <i data-i="calendarPlus"></i>Đặt lịch hẹn
                     </button>
                     <button class="sky" onclick="showClients()">
                       <i data-i="users"></i>Khách hàng
                     </button>
                     <button
+                      id="service-shortcut"
                       class="lilac"
                       onclick="
                         switchTab('set');
@@ -361,6 +364,13 @@
                       type="datetime-local"
                       oninput="checkTimeConflict()"
                   /></label>
+                  <button
+                    type="button"
+                    class="link pick-time"
+                    onclick="chooseTime('inp-time')"
+                  >
+                    <i data-i="calendar"></i> Chọn trên lịch tuần
+                  </button>
                   <div id="conflict-warning" class="conflict-box"></div>
                   <label
                     >Địa điểm / Ghi chú<textarea
@@ -458,6 +468,26 @@
             </div>
           </section>
           <section id="tab-set" class="tab-content">
+            <section class="card team">
+              <div class="identity">
+                <span class="face" aria-hidden="true"></span>
+                <div>
+                  <small id="my-role"></small><strong id="my-email"></strong>
+                </div>
+                <div class="team-actions">
+                  <button class="btn" id="change-password">
+                    <i data-i="lock"></i>Đổi mật khẩu
+                  </button>
+                  <button class="btn btn-primary" id="new-account">
+                    <i data-i="plus"></i>Tạo tài khoản
+                  </button>
+                </div>
+              </div>
+              <div id="staff-panel">
+                <h3><i data-i="users"></i> Tài khoản nhân viên</h3>
+                <div id="staff-list" aria-live="polite"></div>
+              </div>
+            </section>
             <div class="split">
               <div class="card">
                 <h2>
@@ -514,6 +544,114 @@
           </section>
         </main>
       </div>
+      <dialog id="password-dialog" aria-labelledby="password-heading">
+        <form id="password-form">
+          <div class="modal-head">
+            <h2 id="password-heading">Đổi mật khẩu</h2>
+            <button
+              type="button"
+              id="close-password"
+              class="close-btn"
+              onclick="closeModal('password-dialog')"
+            >
+              ×
+            </button>
+          </div>
+          <p class="hint" id="password-hint"></p>
+          <input type="hidden" autocomplete="username" id="password-user" />
+          <label
+            ><span id="current-label">Mật khẩu hiện tại</span>
+            <input
+              required
+              type="password"
+              id="current-password"
+              autocomplete="current-password"
+              maxlength="512"
+          /></label>
+          <label
+            >Mật khẩu mới<input
+              required
+              type="password"
+              id="next-password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              placeholder="Ít nhất 8 ký tự"
+          /></label>
+          <label
+            >Nhập lại mật khẩu mới<input
+              required
+              type="password"
+              id="confirm-password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+          /></label>
+          <p id="password-error" class="team-error" role="alert"></p>
+          <div class="team-actions">
+            <button
+              type="button"
+              class="link"
+              id="exit-password"
+              onclick="logout()"
+            >
+              Đăng xuất</button
+            ><button class="btn btn-primary">Lưu mật khẩu</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="account-dialog" aria-labelledby="account-heading">
+        <form id="account-form">
+          <div class="modal-head">
+            <h2 id="account-heading">Tạo tài khoản</h2>
+            <button
+              class="close-btn"
+              type="button"
+              onclick="closeModal('account-dialog')"
+            >
+              ×
+            </button>
+          </div>
+          <p class="hint" id="team-hint"></p>
+          <label
+            >Email nhân viên<input
+              type="email"
+              id="staff-email"
+              autocomplete="off"
+              maxlength="254"
+              required
+              placeholder="nhanvien@example.com"
+          /></label>
+          <label
+            >Mật khẩu tạm<input
+              type="text"
+              autocomplete="off"
+              id="staff-password"
+              required
+              minlength="8"
+              maxlength="128"
+              spellcheck="false"
+              autocapitalize="none"
+              placeholder="Ít nhất 8 ký tự"
+          /></label>
+          <div class="team-actions">
+            <button class="link" id="random-password" type="button">
+              <i data-i="refresh"></i> Tạo ngẫu nhiên
+            </button>
+            <button class="link" id="copy-password" type="button">
+              Sao chép
+            </button>
+          </div>
+          <p class="hint">
+            Hãy lưu mật khẩu tạm để gửi riêng cho nhân viên. Họ sẽ đổi mật khẩu
+            khi đăng nhập lần đầu.
+          </p>
+          <p class="team-error" id="account-error" role="alert"></p>
+          <button class="btn btn-primary full" id="save-account">
+            Tạo tài khoản
+          </button>
+        </form>
+      </dialog>
       <dialog id="urgent">
         <div class="modal-head">
           <h2>Lịch trong 8 giờ tới</h2>
@@ -587,6 +725,13 @@
         <label
           >Ngày và giờ hẹn<input type="datetime-local" id="next-apt-time"
         /></label>
+        <button
+          type="button"
+          class="link pick-time"
+          onclick="chooseTime('next-apt-time')"
+        >
+          <i data-i="calendar"></i> Chọn trên lịch tuần
+        </button>
         <div class="actions">
           <button class="btn" onclick="closeModal('modal-next-apt')">
             Để sau</button
@@ -594,6 +739,15 @@
             Lưu lịch hẹn
           </button>
         </div>
+      </dialog>
+      <dialog id="time-picker" aria-labelledby="picker-heading">
+        <div class="modal-head">
+          <h2 id="picker-heading">Chọn giờ hẹn</h2>
+          <button class="close-btn" onclick="closeModal('time-picker')">
+            ×
+          </button>
+        </div>
+        <div id="picker-grid"></div>
       </dialog>
       <dialog id="modal-import">
         <div class="modal-head">
@@ -620,8 +774,10 @@
     </div>
     <script src="/book.js"></script>
     <script src="/stock.js"></script>
+    <script src="/week.js"></script>
     <script src="/calendar.js"></script>
     <script src="/home.js"></script>
+    <script src="/team.js"></script>
     <script src="/spa.js"></script>
     <script src="/sheets.js"></script>
   </body>

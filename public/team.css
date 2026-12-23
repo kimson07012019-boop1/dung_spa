@@ -1,0 +1,107 @@
+.first-login :is(.sidebar, .work),
+.limited #tab-set .split,
+.limited #quick-services > .link {
+  display: none;
+}
+.team {
+  margin-bottom: 1.25rem;
+}
+.identity,
+.staff-row,
+.team-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.identity,
+.staff-row {
+  flex-wrap: wrap;
+}
+.team-actions {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.identity strong,
+.staff-row strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+.identity small,
+.staff-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+#staff-panel {
+  border-top: 1px solid var(--line);
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+}
+#staff-panel h3 {
+  margin-bottom: 0.65rem;
+}
+#staff-panel h3 svg {
+  color: var(--accent);
+}
+#staff-list {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.staff-row {
+  padding: 0.6rem 0;
+}
+.staff-row + .staff-row {
+  border-top: 1px solid var(--line);
+}
+.staff-row:last-child {
+  padding-bottom: 0;
+}
+.staff-row small {
+  color: var(--accent);
+}
+.toggle-staff {
+  color: var(--danger);
+}
+.team-error:not(:empty) {
+  font-size: 0.88rem;
+  color: var(--danger);
+  margin: 0.65rem 0;
+}
+#account-form .team-actions {
+  margin: -0.6rem 0 0.7rem;
+  justify-content: space-between;
+}
+#account-form .link {
+  font-size: 0.84rem;
+  padding-inline: 0.22rem;
+}
+#password-form .btn {
+  flex: 1;
+}
+#staff-password {
+  font-family: ui-monospace, monospace;
+}
+#staff-email:read-only {
+  background: var(--fill);
+}
+@media (max-width: 700px) {
+  .team-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .identity .btn,
+  .staff-row .link {
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+    flex: auto;
+  }
+  .staff-row {
+    gap: 0;
+  }
+  #tab-set .team {
+    padding-inline: 1rem;
+  }
+}

@@ -56,7 +56,7 @@ with sync_playwright() as pw:
         (".overview .rose", "#tab-list"),
         (".overview .lilac", "#tab-list"),
         (".overview .apricot", "#tab-rev"),
-        (".shortcuts .rose", "#booking"),
+        (".shortcuts .rose", "#week-board"),
         (".shortcuts .sky", "#tab-list"),
         (".shortcuts .lilac", "#srv"),
         (".shortcuts .apricot", "#stock-dialog"),

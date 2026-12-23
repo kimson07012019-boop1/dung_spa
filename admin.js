@@ -1,3 +1,29 @@
+import { accountTables, authorize } from "./accounts.js";
+const DEFAULT_SERVICES = [
+  { name: "Gội đầu dưỡng sinh lẻ", sessions: 1, price: 150000 },
+  {
+    name: "Combo 10 buổi Gội đầu dưỡng sinh",
+    sessions: 10,
+    price: 1200000,
+  },
+  {
+    name: "Liệu trình Chăm sóc da mặt (5 buổi)",
+    sessions: 5,
+    price: 1500000,
+  },
+  {
+    name: "Liệu trình Điều trị mụn chuyên sâu (8 buổi)",
+    sessions: 8,
+    price: 2800000,
+  },
+  {
+    name: "Liệu trình Triệt lông (10 buổi)",
+    sessions: 10,
+    price: 2000000,
+  },
+  { name: "Massage body thư giãn lẻ", sessions: 1, price: 300000 },
+];
+
 // Stock is stored in thousandths of a unit. Replay the movements on every
 // save (including restores) so the displayed balance always matches the log.
 function validInventory(items) {
@@ -127,14 +153,9 @@ export async function admin(req, { DB, ADMIN_PASSWORD }, hash) {
   if (+req.headers.get("Content-Length") > 950000)
     return error("Dữ liệu quá lớn");
   const b = await req.json().catch(() => null);
-  if (!b || !ADMIN_PASSWORD) return error("Chưa cấu hình đăng nhập", 503);
+  if (!b) return error("Yêu cầu không hợp lệ.");
   schema ??= DB.batch([
-    DB.prepare(
-      "CREATE TABLE IF NOT EXISTS admin_sessions (token TEXT PRIMARY KEY, expires INTEGER NOT NULL)",
-    ),
-    DB.prepare(
-      "CREATE TABLE IF NOT EXISTS admin_limits (ip TEXT PRIMARY KEY, until INTEGER, attempts INTEGER)",
-    ),
+    ...accountTables(DB),
     DB.prepare(
       "CREATE TABLE IF NOT EXISTS spa_book (id INTEGER PRIMARY KEY, rev INTEGER, data TEXT)",
     ),
@@ -144,73 +165,52 @@ export async function admin(req, { DB, ADMIN_PASSWORD }, hash) {
     throw e;
   });
   await schema;
-  const now = Date.now(),
-    cookie = (v, t) =>
-      "__Host-spa=" +
-      v +
-      "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" +
-      t;
-  const digest = (s) => hash(ADMIN_PASSWORD + "|" + s);
-  if (url.pathname === "/api/admin/login") {
-    const ip = await hash(req.headers.get("CF-Connecting-IP") || "local");
-    const r = await DB.prepare(
-      "INSERT INTO admin_limits VALUES(?,?,1) ON CONFLICT(ip) DO UPDATE SET attempts=CASE WHEN until<? THEN 1 ELSE attempts+1 END, until=CASE WHEN until<? THEN excluded.until ELSE until END RETURNING attempts",
-    )
-      .bind(ip, now + 600000, now, now)
-      .first();
-    if (r.attempts > 10) return error("Thử lại sau 10 phút.", 429);
-    if (
-      typeof b.password !== "string" ||
-      typeof b.email !== "string" ||
-      b.email.trim().toLowerCase() !== "admin@gmail.com" ||
-      (await hash(b.password)) !== (await hash(ADMIN_PASSWORD))
-    )
-      return error("Email hoặc mật khẩu không đúng.", 401);
-    const key = crypto.randomUUID();
-    await DB.batch([
-      DB.prepare("DELETE FROM admin_limits WHERE ip=? OR until<?").bind(
-        ip,
-        now,
-      ),
-      DB.prepare("DELETE FROM admin_sessions WHERE expires<?").bind(now),
-      DB.prepare("INSERT INTO admin_sessions VALUES(?,?)").bind(
-        await digest(key),
-        now + 43200000,
-      ),
-    ]);
-    return reply({}, 200, cookie(key, 43200));
-  }
-  const key = req.headers
-    .get("Cookie")
-    ?.match(/(?:^|;\s*)__Host-spa=([a-f0-9-]+)/)?.[1];
-  const token = await digest(key || "");
-  if (url.pathname === "/api/admin/logout") {
-    await DB.prepare("DELETE FROM admin_sessions WHERE token=?")
-      .bind(token)
-      .run();
-    return reply({}, 200, cookie("", 0));
-  }
-  if (
-    !key ||
-    !(await DB.prepare(
-      "SELECT 1 FROM admin_sessions WHERE token=? AND expires>?",
-    )
-      .bind(token, now)
-      .first())
-  )
-    return error("Vui lòng đăng nhập lại.", 401);
-  if (url.pathname === "/api/admin/read") {
+  const user = await authorize(
+    req,
+    { DB, ADMIN_PASSWORD },
+    hash,
+    b,
+    reply,
+    error,
+  );
+  if (user instanceof Response) return user;
+  async function read() {
     const row = await DB.prepare(
       "SELECT rev,data FROM spa_book WHERE id=1",
     ).first();
-    return reply({ rev: row.rev, data: JSON.parse(row.data) });
+    const data = JSON.parse(row.data) || {
+      appointments: [],
+      inventory: [],
+      services: DEFAULT_SERVICES,
+      bankInfo: "",
+      spaName: "LaHi Skinlab",
+    };
+    if (!data.spaName?.trim() || data.spaName.trim() === "Dung Spa")
+      data.spaName = "LaHi Skinlab";
+    return { rev: row.rev, data };
   }
+  if (url.pathname === "/api/admin/read")
+    return reply({ user, ...(await read()) });
   if (
     url.pathname !== "/api/admin/save" ||
     !valid(b.data) ||
     !Number.isSafeInteger(b.rev)
   )
     return error("Kiểm tra thông tin gói, ngày hẹn, số buổi và tiền đã trả.");
+  if (!user.admin) {
+    const { data, rev } = await read();
+    if (rev !== b.rev)
+      return error("Dữ liệu vừa thay đổi. Hãy đồng bộ lại.", 409);
+    if (
+      b.data.spaName !== data.spaName ||
+      b.data.bankInfo !== data.bankInfo ||
+      JSON.stringify(data.services) !== JSON.stringify(b.data.services)
+    )
+      return error(
+        "Chỉ quản trị viên được thay đổi dịch vụ và thông tin spa.",
+        403,
+      );
+  }
   const hasStockField = Object.hasOwn(b.data, "inventory");
   if (hasStockField && !validInventory(b.data.inventory))
     return error("Kiểm tra đơn vị, định mức và lịch sử tồn kho mỹ phẩm.");

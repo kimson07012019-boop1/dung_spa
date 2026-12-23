@@ -1,5 +1,6 @@
 // Share the calendar's completed visits, including those with a follow-up booked.
 function showToday() {
+  calendarMode = "week";
   calDate = new Date();
   selectedDateStr = currentDay();
   switchTab("cal");

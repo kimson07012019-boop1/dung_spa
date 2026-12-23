@@ -31,6 +31,7 @@ function scheduleByDay() {
   return days;
 }
 
+let calendarMode = "week";
 // Month view and schedule share the same session list, including past visits.
 const renderCalendar = (() => {
   const week = [
@@ -117,7 +118,7 @@ const renderCalendar = (() => {
     render();
     const selector = focus
       ? `[data-action="${focus}"]`
-      : '[aria-pressed="true"]';
+      : '[data-day][aria-pressed="true"]';
     by("tab-cal").querySelector(selector)?.focus({ preventScroll: true });
   }
 
@@ -130,7 +131,14 @@ const renderCalendar = (() => {
   }
 
   function click(e) {
-    const button = e.target.closest(".mc-panel button");
+    const button = e.target.closest("button");
+    if (button?.dataset.mode) {
+      calendarMode = button.dataset.mode;
+      render();
+      panelModeFocus();
+      return;
+    }
+    if (!button?.closest(".mc-panel")) return;
     if (!button) return;
     const { action, day, id } = button.dataset;
     if (id) return openAppointment(id);
@@ -154,6 +162,11 @@ const renderCalendar = (() => {
     }
   }
 
+  function panelModeFocus() {
+    by("tab-cal")
+      .querySelector('[data-mode="' + calendarMode + '"]')
+      ?.focus({ preventScroll: true });
+  }
   function render() {
     const panel = by("tab-cal");
     const year = calDate.getFullYear(),
@@ -167,6 +180,27 @@ const renderCalendar = (() => {
     for (const product of inventory)
       for (const entry of product.history) if (entry.uses) used.add(entry.date);
 
+    const modes =
+      '<div class="cal-switch" role="group" aria-label="Kiểu lịch"><button data-mode="week" aria-pressed="' +
+      (calendarMode === "week") +
+      '">Tuần</button><button data-mode="month" aria-pressed="' +
+      (calendarMode === "month") +
+      '">Tháng</button></div>';
+    const daily =
+      agenda(
+        days.get(selectedDateStr) || [],
+        new Date(selectedDateStr + "T12:00:00"),
+      ) + dailyStockHTML(selectedDateStr);
+    panel.onclick = click;
+    panel.onkeydown = keydown;
+    if (calendarMode === "week") {
+      panel.innerHTML =
+        '<div id="week-board"></div><div class="week-details">' +
+        daily +
+        "</div>";
+      weeklyBoard(by("week-board"), selectedDateStr, days, used, modes);
+      return;
+    }
     const grid = Array.from({ length: cells }, (_, i) =>
       dayCell(
         new Date(year, month, i - first + 1, 12),
@@ -185,7 +219,7 @@ const renderCalendar = (() => {
     const legend = Object.entries(status)
       .map(([key, label]) => `<span class="mc-state mc-${key}">${label}</span>`)
       .join("");
-    panel.innerHTML = `<div class="mc-layout">
+    panel.innerHTML = `<div class="month-mode">${modes}</div><div class="mc-layout">
       <section class="mc-panel mc-month" aria-label="Lịch theo tháng">
         <div class="mc-titlebar">
           <h2 id="cal-month-title" aria-live="polite">Tháng ${month + 1}, ${year}</h2>
@@ -200,8 +234,7 @@ const renderCalendar = (() => {
         <div class="mc-legend">${legend}${used.size ? '<span class="mc-stock"><i class="mc-drop"></i>Mỹ phẩm</span>' : ""}</div>
       </section>
       <div class="mc-side">
-        ${agenda(days.get(selectedDateStr) || [], new Date(selectedDateStr + "T12:00:00"))}
-        ${typeof dailyStockHTML === "function" ? dailyStockHTML(selectedDateStr) : ""}
+        ${daily}
       </div>
     </div>`;
     panel.onclick = click;

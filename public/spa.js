@@ -1,30 +1,5 @@
-const DEFAULT_SERVICES = [
-  { name: "Gội đầu dưỡng sinh lẻ", sessions: 1, price: 150000 },
-  {
-    name: "Combo 10 buổi Gội đầu dưỡng sinh",
-    sessions: 10,
-    price: 1200000,
-  },
-  {
-    name: "Liệu trình Chăm sóc da mặt (5 buổi)",
-    sessions: 5,
-    price: 1500000,
-  },
-  {
-    name: "Liệu trình Điều trị mụn chuyên sâu (8 buổi)",
-    sessions: 8,
-    price: 2800000,
-  },
-  {
-    name: "Liệu trình Triệt lông (10 buổi)",
-    sessions: 10,
-    price: 2000000,
-  },
-  { name: "Massage body thư giãn lẻ", sessions: 1, price: 300000 },
-];
-
 let appointments = [],
-  services = DEFAULT_SERVICES,
+  services = [],
   spaName = APP_NAME,
   bankInfo = "";
 let calDate = new Date();
@@ -62,6 +37,7 @@ let inventory = [],
   currentTab = "cal",
   previousTab = "cal";
 const glyph = {
+  lock: "M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M12 14v3",
   home: "M2 11 11 3q1-1 2 0l9 8M4 10v10q0 1 1 1h5v-7h4v7h5q1 0 1-1V10",
   arrow: "M3 12h17m-6-6 6 6-6 6",
   calendarPlus:
@@ -85,6 +61,8 @@ const glyph = {
   layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
   search: "M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14m5 12 6 6",
   download: "M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5",
+  prev: "M15 6l-6 6 6 6",
+  clock: "M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2",
   next: "M9 6l6 6-6 6",
   close: "M6 6l12 12M6 18L18 6",
   edit: "M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4",
@@ -158,6 +136,7 @@ function switchTab(tab) {
   }
   if (tab === "set") {
     renderServiceSettings();
+    loadAccounts();
     by("bank-info").value = bankInfo;
     by("spa-name").value = spaName;
   }
@@ -275,12 +254,13 @@ function populateMonthFilters() {
 function currentDay() {
   return toLocalDateStr(new Date());
 }
-function bookDay(date) {
+function bookDay(date, slot) {
   resetForm();
   const d = new Date();
   const hour =
     date === currentDay() ? Math.max(9, Math.min(23, d.getHours() + 1)) : 9;
-  by("inp-time").value = date + "T" + String(hour).padStart(2, "0") + ":00";
+  by("inp-time").value =
+    date + "T" + (slot || String(hour).padStart(2, "0") + ":00");
   switchTab("add");
   checkTimeConflict();
 }

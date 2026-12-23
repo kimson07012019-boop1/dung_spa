@@ -23,6 +23,7 @@ async function request(path, body = {}) {
   const result = await response.json();
   if (!response.ok) {
     if (response.status === 401 && path !== "login") {
+      if (!by("desk").hidden) location.reload();
       document.querySelectorAll("dialog[open]").forEach((d) => d.close());
       by("desk").hidden = true;
       by("gate").hidden = false;
@@ -109,17 +110,17 @@ async function saveAll() {
 }
 async function start() {
   try {
-    const { rev, data } = await request("read");
-    version = rev;
-    snapshot = data || {
-      appointments: [],
-      services: DEFAULT_SERVICES,
-      bankInfo: "",
-      spaName: APP_NAME,
-    };
-    restore(structuredClone(snapshot));
+    const { rev, data, user } = await request("read");
     by("gate").hidden = true;
     by("desk").hidden = false;
+    applyUser(user);
+    if (user.temporary) {
+      showPassword();
+      return;
+    }
+    version = rev;
+    snapshot = data;
+    restore(structuredClone(snapshot));
     renderQuickServices();
     switchTab("home");
     metrics();
