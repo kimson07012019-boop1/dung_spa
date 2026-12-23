@@ -1,22 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <defs>
-    <linearGradient id="sky" x1=".16" x2=".79" y2="1">
-      <stop stop-color="#85c9ff"/>
-      <stop offset=".53" stop-color="#3982fa"/>
-      <stop offset="1" stop-color="#3758da"/>
-    </linearGradient>
-    <linearGradient id="pearl" x2="0" y2="1">
-      <stop stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity=".28"/>
-    </linearGradient>
-    <path id="petal" d="M50 70C36 53 35 32 48 19Q50 17 52 19C65 32 64 53 50 70Z" fill="url(#pearl)" stroke="#fff" stroke-opacity=".54"/>
-  </defs>
-  <path fill="url(#sky)" d="M50 0C77 0 85 0 93 8S100 23 100 50 100 85 92 93 77 100 50 100 15 100 7 92 0 77 0 50 0 15 8 7 23 0 50 0"/>
-  <g transform="translate(0 2)">
-    <use href="#petal" transform="rotate(-95 50 70) translate(12 23.8) scale(.76 .66)" opacity=".82"/>
-    <use href="#petal" transform="rotate(95 50 70) translate(12 23.8) scale(.76 .66)" opacity=".82"/>
-    <use href="#petal" transform="rotate(-46 50 70) translate(0 9) scale(1 .87)"/>
-    <use href="#petal" transform="rotate(46 50 70) translate(0 9) scale(1 .87)"/>
-    <use href="#petal"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff3f3"/><stop offset="1" stop-color="#ffa0a9"/></linearGradient>
+ <path id="p" d="M32 52Q12 34 30 11Q32 8 34 11Q52 34 32 52Z" fill="url(#b)" stroke="#f27d8b" stroke-width="3.2" stroke-linejoin="round"/>
+</defs>
+<use href="#p" transform="rotate(-72 32 52) translate(6.4 15.6) scale(.8 .7)"/>
+<use href="#p" transform="rotate(72 32 52) translate(6.4 15.6) scale(.8 .7)"/>
+<use href="#p" transform="rotate(-37 32 52) translate(3.2 8.32) scale(.9 .84)"/>
+<use href="#p" transform="rotate(37 32 52) translate(3.2 8.32) scale(.9 .84)"/>
+<use href="#p"/>
 </svg>

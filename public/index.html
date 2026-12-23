@@ -16,12 +16,14 @@
     <link rel="stylesheet" href="/calendar.css" />
     <link rel="stylesheet" href="/stock.css" />
     <link rel="stylesheet" href="/sheets.css" />
+    <link rel="stylesheet" href="/home.css" />
   </head>
   <body>
     <main id="gate">
       <div class="panel">
         <img class="app-icon" src="/lahi.svg" alt="" width="76" height="76" />
         <h1>LaHi Skinlab</h1>
+        <img class="login-art" src="/relax.webp" alt="" />
         <p>Đăng nhập để quản lý spa của bạn</p>
         <form id="signin">
           <div class="login-fields">
@@ -97,6 +99,9 @@
           <span id="brand">LaHi Skinlab</span>
         </div>
         <nav aria-label="Menu chính">
+          <button id="nav-home" onclick="switchTab('home')">
+            <i data-i="home"></i>Tổng quan
+          </button>
           <button id="nav-cal" onclick="switchTab('cal')">
             <i data-i="calendar"></i>Lịch hẹn
           </button>
@@ -132,9 +137,23 @@
           <header class="heading">
             <div>
               <small id="today"></small>
-              <h1 id="heading">Lịch hẹn</h1>
+              <h1 id="heading">Tổng quan</h1>
+              <p class="home-only" id="greeting"></p>
             </div>
             <div class="actions">
+              <form role="search" id="home-search" class="home-only">
+                <label class="search"
+                  ><i data-i="search"></i
+                  ><input
+                    type="search"
+                    id="quick-query"
+                    placeholder="Tìm khách hàng, dịch vụ..."
+                    aria-label="Tìm khách hàng, dịch vụ"
+                    autocomplete="off"
+                    aria-controls="suggestions"
+                /></label>
+                <div id="suggestions" hidden></div>
+              </form>
               <button
                 id="reminders"
                 class="icon-btn"
@@ -144,6 +163,13 @@
               >
                 <i data-i="bell"></i><span hidden></span>
               </button>
+              <button
+                class="face home-only"
+                id="avatar"
+                title="Cài đặt spa"
+                aria-label="Cài đặt spa"
+                onclick="switchTab('set')"
+              ></button>
               <button
                 id="nav-add"
                 class="btn btn-primary btn-quick-add"
@@ -175,6 +201,88 @@
               </button>
             </div>
           </header>
+          <section id="tab-home" class="tab-content">
+            <div class="overview" id="overview"></div>
+            <div class="dash-row">
+              <section class="card today-card">
+                <div class="dash-title">
+                  <h2>Lịch hẹn hôm nay</h2>
+                  <button onclick="showToday()">
+                    Xem tất cả <i data-i="arrow"></i>
+                  </button>
+                </div>
+                <div id="today-list"></div>
+              </section>
+              <section class="card earnings">
+                <div class="dash-title">
+                  <h2>Doanh thu</h2>
+                  <select
+                    id="period"
+                    aria-label="Khoảng thời gian tính doanh thu"
+                    onchange="renderEarnings()"
+                  >
+                    <option value="3">3 tháng gần đây</option>
+                    <option value="6" selected>6 tháng gần đây</option>
+                    <option value="12">12 tháng gần đây</option>
+                  </select>
+                </div>
+                <div id="earnings-info"></div>
+              </section>
+            </div>
+            <div class="dash-row bottom-row">
+              <div class="home-tools">
+                <section class="card shortcuts">
+                  <h2>Thao tác nhanh</h2>
+                  <div>
+                    <button class="rose" onclick="bookDay(currentDay())">
+                      <i data-i="calendarPlus"></i>Đặt lịch hẹn
+                    </button>
+                    <button class="sky" onclick="showClients()">
+                      <i data-i="users"></i>Khách hàng
+                    </button>
+                    <button
+                      class="lilac"
+                      onclick="
+                        switchTab('set');
+                        editService();
+                      "
+                    >
+                      <i data-i="layers"></i>Thêm dịch vụ
+                    </button>
+                    <button
+                      class="apricot"
+                      onclick="
+                        switchTab('stock');
+                        addProduct();
+                      "
+                    >
+                      <i data-i="bottle"></i>Thêm mỹ phẩm
+                    </button>
+                  </div>
+                </section>
+                <section class="welcome">
+                  <div>
+                    <span
+                      ><img src="/lahi.svg" alt="" width="24" height="24" />LaHi
+                      Skinlab</span
+                    >
+                    <h2>Một ngày thật dịu dàng</h2>
+                    <p>Chăm sóc khách, nhớ chăm sóc mình nhé!</p>
+                  </div>
+                  <img src="/relax.webp" alt="" class="relax" />
+                </section>
+              </div>
+              <section class="card recent-card">
+                <div class="dash-title">
+                  <h2>Khách hàng gần đây</h2>
+                  <button onclick="showClients()">
+                    Xem tất cả <i data-i="arrow"></i>
+                  </button>
+                </div>
+                <div id="recent"></div>
+              </section>
+            </div>
+          </section>
           <section id="tab-cal" class="tab-content"></section>
           <section id="tab-list" class="tab-content">
             <div id="metrics" class="totals"></div>
@@ -203,6 +311,7 @@
                 >
                   <option value="all">Tất cả hồ sơ</option>
                   <option value="active_course">Còn buổi</option>
+                  <option value="repeat">Khách quay lại</option>
                   <option value="waiting">Chờ đặt lịch</option>
                   <option value="unpaid">Còn nợ</option>
                   <option value="finished">Đã hoàn thành</option>
@@ -512,6 +621,7 @@
     <script src="/book.js"></script>
     <script src="/stock.js"></script>
     <script src="/calendar.js"></script>
+    <script src="/home.js"></script>
     <script src="/spa.js"></script>
     <script src="/sheets.js"></script>
   </body>

@@ -1,3 +1,36 @@
+function scheduleByDay() {
+  const days = new Map();
+  const now = Date.now();
+  for (const a of appointments) {
+    function add(time, session, done) {
+      const day = time.slice(0, 10);
+      if (!days.has(day)) days.set(day, []);
+      days.get(day).push({
+        id: a.id,
+        phone: a.phone,
+        name: a.name,
+        service: a.service,
+        session,
+        total: a.totalSessions,
+        hour: time.slice(11, 16),
+        state: done ? "done" : Date.parse(time) < now ? "past" : "planned",
+      });
+    }
+    const visits = a.visits || [];
+    for (const visit of visits) add(visit.time, visit.session, true);
+    if (a.time && a.time.slice(0, 16) !== visits.at(-1)?.time.slice(0, 16)) {
+      add(
+        a.time,
+        Math.min(a.totalSessions, a.usedSessions + 1),
+        a.usedSessions >= a.totalSessions,
+      );
+    }
+  }
+  for (const entries of days.values())
+    entries.sort((a, b) => a.hour.localeCompare(b.hour));
+  return days;
+}
+
 // Month view and schedule share the same session list, including past visits.
 const renderCalendar = (() => {
   const week = [
@@ -15,38 +48,6 @@ const renderCalendar = (() => {
   const next = glyph("m9 6 6 6-6 6");
   const prev = glyph("m15 6-6 6 6 6");
   const plus = glyph("M5 12h14M12 5v14");
-
-  function schedule() {
-    const days = new Map();
-    const now = Date.now();
-    for (const a of appointments) {
-      function add(time, session, done) {
-        const day = time.slice(0, 10);
-        if (!days.has(day)) days.set(day, []);
-        days.get(day).push({
-          id: a.id,
-          name: a.name,
-          service: a.service,
-          session,
-          total: a.totalSessions,
-          hour: time.slice(11, 16),
-          state: done ? "done" : Date.parse(time) < now ? "past" : "planned",
-        });
-      }
-      const visits = a.visits || [];
-      for (const visit of visits) add(visit.time, visit.session, true);
-      if (a.time && a.time.slice(0, 16) !== visits.at(-1)?.time.slice(0, 16)) {
-        add(
-          a.time,
-          Math.min(a.totalSessions, a.usedSessions + 1),
-          a.usedSessions >= a.totalSessions,
-        );
-      }
-    }
-    for (const entries of days.values())
-      entries.sort((a, b) => a.hour.localeCompare(b.hour));
-    return days;
-  }
 
   function dayCell(date, month, days, today, used) {
     const key = toLocalDateStr(date);
@@ -161,7 +162,7 @@ const renderCalendar = (() => {
     const first = (new Date(year, month, 1).getDay() + 6) % 7;
     const length = new Date(year, month + 1, 0).getDate();
     const cells = Math.ceil((first + length) / 7) * 7;
-    const days = schedule();
+    const days = scheduleByDay();
     const used = new Set();
     for (const product of inventory)
       for (const entry of product.history) if (entry.uses) used.add(entry.date);

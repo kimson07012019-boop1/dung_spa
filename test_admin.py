@@ -14,6 +14,8 @@ with sync_playwright() as p:
     t.on('pageerror',lambda e:errors.append(str(e)))
     t.on('dialog',lambda d:d.accept())
     login(t,url)
+    expect(t.locator('#tab-home')).to_be_visible()
+    t.click('#nav-cal')
     expect(t.locator('#tab-cal')).to_be_visible()
     initial = t.evaluate('bookData()')
     assert not initial['appointments'] and not initial['inventory'], 'Requires empty test database'
@@ -46,6 +48,7 @@ with sync_playwright() as p:
         expect(t.locator('#modal-next-apt')).to_be_hidden()
         expect(t.locator('.mc-visit')).to_contain_text('Buổi 2/10')
         t.reload()
+        t.click("#nav-cal")
         expect(t.locator('.mc-visit')).to_contain_text('Đã xong')
         expect(t.locator('.usage')).to_contain_text('Hiện còn 3 lượt')
         t.click('#nav-stock')

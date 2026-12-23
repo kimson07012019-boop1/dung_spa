@@ -62,6 +62,13 @@ let inventory = [],
   currentTab = "cal",
   previousTab = "cal";
 const glyph = {
+  home: "M2 11 11 3q1-1 2 0l9 8M4 10v10q0 1 1 1h5v-7h4v7h5q1 0 1-1V10",
+  arrow: "M3 12h17m-6-6 6 6-6 6",
+  calendarPlus:
+    "M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3M7 2v4m10-4v4M3 9h18m-9 3v6m-3-3h6",
+  coins: "M20 6c0 5-16 5-16 0s16-5 16 0v12c0 5-16 5-16 0V6m0 6c0 5 16 5 16 0",
+  heart: "M12 21 3.7 12.4C-2 6.3 7-1.5 12 5.8c5-7.3 14 .5 8.3 6.6Z",
+
   calendar:
     "M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3M7 2v4m10-4v4M3 9h18M7 13h1m4 0h1m4 0h.1M7 17h1m4 0h1",
   users:
@@ -107,6 +114,7 @@ function switchTab(tab) {
   if (tab === "add" && currentTab !== "add") previousTab = currentTab;
   currentTab = tab;
   by("heading").textContent = {
+    home: "Chào bạn 👋",
     list: "Khách & liệu trình",
     cal: "Lịch hẹn",
     stock: "Kho mỹ phẩm",
@@ -114,7 +122,16 @@ function switchTab(tab) {
     set: "Cài đặt",
     add: "Đặt lịch mới",
   }[tab];
-  document.title = by("heading").textContent + " · " + APP_NAME;
+  document.title =
+    (tab === "home" ? "Tổng quan" : by("heading").textContent) +
+    " · " +
+    APP_NAME;
+  by("desk").classList.toggle("at-home", tab === "home");
+  by("suggestions").hidden = true;
+  if (tab === "home") {
+    by("quick-query").value = "";
+    renderHome();
+  }
   by("nav-add").hidden = !["list", "cal"].includes(tab);
   by("cancel-add").hidden = tab !== "add";
   by("new-stock").hidden = tab !== "stock";
@@ -388,18 +405,19 @@ async function saveAppointment() {
   by("filter-status").value = "all";
   by("filter-month").value = "all";
   by("search-box").value = "";
-  switchTab(previousTab === "rev" ? "list" : previousTab);
-}
-function initials(name) {
-  const words = name.trim().split(/\s+/);
-  return escapeText(
-    (words.length > 1 ? words[0][0] : "") + words.at(-1)[0],
-  ).toUpperCase();
+  switchTab(
+    previousTab === "home"
+      ? "cal"
+      : previousTab === "rev"
+        ? "list"
+        : previousTab,
+  );
 }
 function renderAppointments() {
   const query = by("search-box").value.toLowerCase().trim();
   const month = by("filter-month").value,
     filter = by("filter-status").value;
+  const returning = filter === "repeat" ? returnStats().repeat : null;
   const rows = appointments
     .filter(
       (a) =>
@@ -410,6 +428,7 @@ function renderAppointments() {
         {
           all: true,
           unpaid: a.deposit < a.price,
+          repeat: returning?.has(phoneKey(a.phone)),
           active_course: a.usedSessions < a.totalSessions,
           finished: a.usedSessions >= a.totalSessions,
           waiting: waiting(a),
@@ -423,10 +442,10 @@ function renderAppointments() {
   by("apt-list-container").innerHTML = rows.length
     ? `<div class="cols record-head"><span>Khách hàng</span><span>Liệu trình</span><span>Lịch hẹn</span><span>Thanh toán</span></div>` +
       rows
-        .map((a, i) => {
+        .map((a) => {
           const due = a.price - a.deposit;
           return `<button class="apt-item cols" onclick="openAppointment('${a.id}')">
- <span class="customer"><span class="portrait tone-${i % 4}">${initials(a.name)}</span><span><b>${escapeText(a.name)}</b><small>${escapeText(a.phone)}</small></span></span>
+ <span class="customer">${face(a.phone)}<span><b>${escapeText(a.name)}</b><small>${escapeText(a.phone)}</small></span></span>
  <span class="course"><b>${escapeText(a.service)}</b><small><progress value="${a.usedSessions}" max="${a.totalSessions}"></progress> ${a.usedSessions}/${a.totalSessions} buổi</small></span>
  <span class="slot">${pending(a) ? formatDateTime(a.time) : waiting(a) ? "Chờ đặt lịch" : "Đã hoàn thành"}</span>
  <span class="payment ${due ? "outstanding" : ""}">${due ? "Nợ " + formatMoney(due) : "Đã thu đủ"}</span>${icon("next")}</button>`;
@@ -468,6 +487,7 @@ function updateViews() {
   renderAppointments();
   if (currentTab === "rev") renderRevenue();
   if (currentTab === "cal") renderCalendar();
+  if (currentTab === "home") renderHome();
 }
 function nextVisit(id) {
   closeModal("profile");

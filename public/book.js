@@ -121,13 +121,14 @@ async function start() {
     by("gate").hidden = true;
     by("desk").hidden = false;
     renderQuickServices();
-    switchTab("cal");
+    switchTab("home");
     metrics();
     checkUrgentReminders();
     clearInterval(timer);
     timer = setInterval(() => {
       metrics();
       checkUrgentReminders();
+      if (currentTab === "home") refreshToday();
     }, 60000);
   } catch (err) {
     if (err.message !== "Vui lòng đăng nhập lại.")

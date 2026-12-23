@@ -2,8 +2,7 @@
 
 [Mở LaHi Skinlab](https://lahi-skinlab.basalt-gum.workers.dev/)
 
-Giao diện áp dụng [Apple Design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design), hỗ trợ chế độ sáng, tối, giảm chuyển động và giảm độ trong suốt theo thiết bị. Trên điện thoại, kéo thanh nhỏ ở đầu bảng chi tiết xuống để đóng hoặc bấm nút đóng. Biểu tượng LaHi Skinlab có thể dùng khi thêm ứng dụng vào màn hình chính.
-
+Giao diện pastel với minh họa spa và ảnh đại diện vẽ sẵn áp dụng [Apple Design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design), hỗ trợ chế độ sáng, tối, giảm chuyển động và giảm độ trong suốt theo thiết bị. Trên điện thoại, kéo thanh nhỏ ở đầu bảng chi tiết xuống để đóng hoặc bấm nút đóng. Biểu tượng LaHi Skinlab có thể dùng khi thêm ứng dụng vào màn hình chính.
 
 Trang chính quản lý lịch hẹn, liệu trình, kho mỹ phẩm và công nợ cho một spa. Trang Mộc cũ ở `/moc` có dữ liệu và đăng nhập riêng.
 
@@ -14,6 +13,12 @@ Trang chính quản lý lịch hẹn, liệu trình, kho mỹ phẩm và công n
 3. Chọn một ngày trong **Lịch hẹn**, bấm **Đặt lịch**, nhập khách hàng, giờ hẹn và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
 4. Mở lịch của khách, chọn **Hoàn thành buổi**, ghi số lượt mỹ phẩm đã dùng rồi xác nhận trừ kho hoặc bỏ qua. Có thể hẹn buổi tiếp theo ngay hoặc đặt sau trong **Liệu trình**. **Tin nhắn** tạo nội dung để bạn tự gửi. Nhắc lịch trong 8 giờ tới chỉ hiện khi mở trang.
 5. **Doanh thu** nhóm giá trị gói, tiền đã trả và nợ theo tháng hẹn ban đầu. Số lũy kế theo gói có thể khác số tiền thực thu từng ngày.
+
+## Tổng quan
+
+- Sau khi đăng nhập, chọn một lịch trong ngày để xem hồ sơ. Bạn có thể gõ tên khách, số điện thoại hoặc dịch vụ vào ô tìm kiếm. Các hình đại diện là minh họa, có thể trùng nhau.
+- Chọn **Khách quay lại** để xem những hồ sơ có cùng số điện thoại đã hoàn thành ít nhất hai buổi, kể cả ở các gói khác nhau. Tỷ lệ tính trên số điện thoại đã hoàn thành ít nhất một buổi. Khi chưa có buổi nào, ứng dụng hiển thị dấu gạch ngang.
+- Chọn kỳ 3, 6 hoặc 12 tháng trên biểu đồ **Doanh thu** rồi chạm vào một điểm để xem số tiền đã thu theo tháng hẹn đầu tiên của gói. Mục **Khách hàng gần đây** hiển thị tối đa bốn khách có buổi đã hoàn thành trên lịch.
 
 ## Xem số lượt mỹ phẩm
 
@@ -32,7 +37,7 @@ Worker chính `lahi-skinlab` dùng lại D1 `moc-spa-db`. Địa chỉ cũ chuy�
 
 Cấu hình Worker secret `ADMIN_PASSWORD` trên Cloudflare. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
 
-Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py && python test_ui.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
+Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py && python test_ui.py && python test_home.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
 
 ## Mộc — phiên bản dùng mã đăng nhập
 

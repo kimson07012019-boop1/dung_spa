@@ -1,0 +1,858 @@
+#desk:not(.at-home) .home-only,
+.at-home #today {
+  display: none;
+}
+.at-home .container {
+  padding: clamp(20px, 2vw, 32px);
+  max-width: 1450px;
+}
+.at-home .heading {
+  margin: 0 0 1.4rem;
+  padding: 0 0.4rem;
+  gap: 16px;
+}
+#heading {
+  font-weight: 800;
+}
+#greeting {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  color: var(--muted);
+  letter-spacing: -0.012em;
+}
+.at-home .actions {
+  gap: 1.4rem;
+}
+#home-search {
+  position: relative;
+  width: clamp(212px, 22vw, 340px);
+  z-index: 5;
+}
+#home-search .search {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  border-radius: 2rem;
+  box-shadow:
+    0 2px 9px #2e1f6307,
+    0 0 0 1px #6b579b17;
+}
+#home-search .search:focus-within {
+  outline: 2px solid var(--accent);
+}
+#home-search input {
+  min-width: 0;
+  width: 100%;
+  font-size: 0.94rem;
+  background: none;
+  border: 0;
+  padding: 11px 14px 11px 41px;
+  outline: 0;
+}
+#suggestions {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: max(100%, 350px);
+  max-height: 55vh;
+  overflow: auto;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 50px #2c195820;
+}
+#suggestions p {
+  padding: 1rem;
+}
+#suggestions .home-item {
+  padding: 0.6rem;
+  border-radius: 14px;
+}
+#suggestions .link {
+  width: 100%;
+}
+.at-home #reminders {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  margin: 0;
+}
+.at-home #reminders svg {
+  width: 28px;
+  height: 28px;
+}
+.at-home #reminders span {
+  top: 3px;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  background: #ff6c72;
+}
+.face {
+  display: inline-block;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+  background: url("/portraits.webp") 0 0 /200% 200%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.face-1 {
+  background-position: 100% 0;
+}
+.face-2 {
+  background-position: 0 100%;
+}
+.face-3 {
+  background-position: 100% 100%;
+}
+#avatar {
+  width: 3rem;
+}
+#tab-home {
+  --gap: clamp(14px, 1.32vw, 22px);
+  --pad: clamp(16px, 1.46vw, 24px);
+  display: grid;
+  gap: var(--gap);
+  container: dashboard / inline-size;
+}
+#tab-home .card {
+  border-radius: 1.55rem;
+  padding: var(--pad);
+  box-shadow: 0 6px 22px #27125509;
+  border-color: var(--line);
+}
+#tab-home h2 {
+  font-size: clamp(1.12rem, 1.55vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  margin: 0;
+}
+.overview,
+.dash-row,
+.home-tools,
+.shortcuts > div {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.overview,
+.shortcuts > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dash-row {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+}
+.bottom-row {
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+  align-items: start;
+}
+.rose {
+  --hot: #ec687e;
+  --pastel: #ffedf2;
+}
+.sky {
+  --hot: #507aff;
+  --pastel: #ebf0ff;
+}
+.lilac {
+  --hot: #a35be8;
+  --pastel: #f3ecff;
+}
+.apricot {
+  --hot: #ff963c;
+  --pastel: #fff1e4;
+}
+#tab-home .overview button {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1vw, 1rem);
+  text-align: left;
+  min-height: clamp(96px, 7.85vw, 125px);
+  padding-inline: clamp(13px, 1.25vw, 22px);
+  font-size: clamp(0.81rem, 1.06vw, 1rem);
+  font-weight: 570;
+}
+.overview button > span {
+  width: clamp(2.6rem, 3.72vw, 3.8rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pastel);
+  color: var(--hot);
+  flex: none;
+  align-self: flex-start;
+}
+.overview button > span svg {
+  width: 56%;
+  height: 56%;
+  stroke-width: 2;
+}
+.overview strong,
+#earnings-info > strong {
+  display: block;
+  font-size: clamp(1.42rem, 2.05vw, 2rem);
+  font-weight: 810;
+  letter-spacing: -0.04em;
+  line-height: 1.27;
+  margin-top: 0.36rem;
+}
+.overview .apricot strong {
+  font-size: clamp(1.14rem, 1.76vw, 1.85rem);
+  overflow-wrap: anywhere;
+}
+#tab-home .overview button:hover,
+.shortcuts button:hover {
+  box-shadow:
+    0 6px 20px #34256612,
+    inset 0 0 0 1px var(--hot);
+}
+.dash-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 2.1rem;
+  margin-bottom: 0.95rem;
+}
+.dash-title button {
+  color: var(--accent);
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  font-weight: 620;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.dash-title button:hover {
+  text-decoration: underline;
+}
+.dash-title button svg {
+  width: 1.1rem;
+}
+#today-list {
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  overflow: auto;
+  max-height: calc(4 * 3.5rem + 2px);
+  scrollbar-width: thin;
+}
+.home-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.home-item:hover {
+  background: var(--hover);
+}
+.home-item + .home-item {
+  border-top: 1px solid var(--line);
+}
+.home-item b {
+  font-weight: 710;
+}
+.home-item small {
+  font-size: 0.82rem;
+  display: block;
+  margin-top: 0.14rem;
+  color: var(--muted);
+}
+#today-list .home-item {
+  display: grid;
+  grid-template-columns: 4.5rem 2rem minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 0.68rem;
+  min-height: 3.5rem;
+  padding: 0 0.7rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.home-item time {
+  font-size: 0.99rem;
+  font-weight: 730;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  background: var(--fill);
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+#today-list .face {
+  width: 2rem;
+}
+.home-service {
+  color: var(--muted);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.78rem;
+  line-height: 1.3;
+  border-radius: 2rem;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 670;
+}
+.tag.active {
+  background: var(--tint);
+  color: var(--accent);
+}
+.done {
+  color: #117345;
+  background: #e5f9ed;
+}
+.planned {
+  color: #a94c18;
+  background: #fff0e3;
+}
+.past {
+  color: #b53950;
+  background: #ffebef;
+}
+#recent .home-item {
+  min-height: 4.5rem;
+  padding: 0.66rem 0;
+}
+#recent .face {
+  width: 2.85rem;
+}
+#recent .tag {
+  margin-left: auto;
+}
+#tab-home .recent-card {
+  padding-bottom: 0.6rem;
+}
+.recent-card .dash-title {
+  margin-bottom: 0.36rem;
+}
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  padding: 2rem 0.5rem;
+  text-align: center;
+  min-height: 13rem;
+}
+.friends {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.friends .face + .face {
+  margin-left: -0.7rem;
+}
+.friends .face {
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.friends .face:nth-child(2) {
+  position: relative;
+  transform: translateY(-0.45rem);
+  z-index: 1;
+}
+.no-data svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+}
+#period {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  padding: 0.44rem 0.6rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 560;
+  box-shadow: 0 1px 3px var(--line);
+}
+.earnings .dash-title {
+  margin-bottom: 0.45rem;
+}
+#earnings-info > small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+.plot {
+  height: 7.35rem;
+  position: relative;
+  margin: 1.85rem 1.05rem 1.65rem;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(33% - 1px),
+    var(--line) 33%
+  );
+}
+.curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 8%;
+  min-width: 17px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.plot button:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #8a85fc;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--surface);
+}
+.plot button[aria-pressed="true"]:before {
+  background: white;
+  box-shadow: 0 0 0 4px #8985fa;
+}
+.plot button span {
+  max-width: max-content;
+  width: max-content;
+  pointer-events: none;
+  display: none;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  padding: 0.32rem 0.56rem;
+  background: var(--tint);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 710;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+.plot button[aria-pressed="true"] span {
+  display: block;
+}
+.plot button:nth-of-type(-n + 2) span {
+  left: 0;
+}
+.plot button:nth-last-of-type(-n + 2) span {
+  right: 0;
+  left: auto;
+}
+.axis span {
+  white-space: nowrap;
+  position: absolute;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 540;
+  color: var(--muted);
+}
+.plot:has(button:nth-of-type(12)) .axis span:nth-child(even):not(:last-child),
+.plot:has(button:nth-of-type(12)) .axis span:nth-child(11) {
+  display: none;
+}
+.shortcuts > div {
+  gap: clamp(0.5rem, 1vw, 1rem);
+  margin-top: 1rem;
+}
+.shortcuts button {
+  background: var(--pastel);
+  color: #1d2448;
+  display: flex;
+  flex-direction: column;
+  gap: 0.64rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.25rem;
+  padding: 0.95rem 0.35rem;
+  min-height: 6.25rem;
+  font-size: clamp(0.76rem, 0.98vw, 0.95rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.shortcuts svg {
+  color: var(--hot);
+  width: 2.18rem;
+  height: 2.18rem;
+  stroke-width: 1.85;
+}
+.welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #342039;
+  border-radius: 1.55rem;
+  overflow: hidden;
+  background: linear-gradient(112deg, #fff1eb, #ffe6df);
+  padding: var(--pad) 0 var(--pad) calc(var(--pad) + 0.5rem);
+  min-height: clamp(137px, 10.3vw, 160px);
+}
+.welcome div {
+  max-width: 59%;
+  z-index: 1;
+}
+.welcome span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #8f4d3e;
+  font-weight: 740;
+  font-size: 0.84rem;
+}
+#tab-home .welcome h2 {
+  font-size: clamp(1.25rem, 1.87vw, 1.94rem);
+  margin: 0.53rem 0 0.22rem;
+}
+.welcome p {
+  font-size: 0.88rem;
+}
+.relax {
+  position: absolute;
+  right: 0.7%;
+  bottom: 0;
+  width: 44%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+@media (prefers-color-scheme: dark) {
+  .welcome {
+    background: linear-gradient(115deg, #47303c, #593a3b);
+    color: #ffedee;
+  }
+  .welcome span {
+    color: #ffb7b5;
+  }
+  .done {
+    color: #86efae;
+    background: #123d30;
+  }
+  .planned {
+    color: #ffc78a;
+    background: #483020;
+  }
+  .past {
+    color: #ff9fb2;
+    background: #4d2137;
+  }
+  .shortcuts button,
+  .overview button > span {
+    background: color-mix(in srgb, var(--hot) 13%, var(--surface));
+    color: var(--ink);
+  }
+  .overview button > span svg,
+  .shortcuts svg {
+    color: color-mix(in srgb, var(--hot) 78%, white);
+  }
+}
+@container dashboard (max-width:1050px) {
+  #today-list .home-item {
+    grid-template-columns: 3.7rem 1.9rem minmax(0, 1fr) auto;
+    gap: 0.55rem 0.6rem;
+    min-height: 3.95rem;
+  }
+  #today-list .home-item time,
+  #today-list .home-item .face {
+    grid-row: 1/3;
+  }
+  #today-list .home-item b {
+    grid-column: 3;
+    align-self: end;
+  }
+  #today-list .home-service {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    font-size: 0.8rem;
+    margin-top: -0.35rem;
+  }
+  #today-list .home-item .tag {
+    grid-row: 1/3;
+    grid-column: 4;
+  }
+  #today-list {
+    max-height: calc(4 * 3.95rem + 2px);
+  }
+  .plot {
+    height: 9.4rem;
+  }
+  .tag {
+    font-size: 0.73rem;
+    padding: 0.34rem 0.58rem;
+  }
+  .welcome p {
+    font-size: 0.8rem;
+  }
+  #tab-home .overview button {
+    gap: 0.55rem;
+  }
+}
+@container dashboard (max-width:870px) {
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plot {
+    height: 8rem;
+  }
+  #tab-home .overview button {
+    min-height: 84px;
+    gap: 1rem;
+  }
+  .shortcuts button {
+    min-height: 5rem;
+  }
+  .welcome {
+    min-height: 144px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1150px) {
+  .at-home .actions {
+    gap: 0.6rem;
+  }
+  #greeting {
+    font-size: 0.82rem;
+  }
+  .at-home .container {
+    padding: 20px;
+  }
+  .brand {
+    gap: 4px;
+    font-size: 1.04rem;
+  }
+}
+@media (max-width: 920px) {
+  .at-home .container {
+    padding: 1rem 1rem calc(108px + env(safe-area-inset-bottom));
+  }
+  .at-home .actions {
+    gap: 0.5rem;
+  }
+  #avatar {
+    width: 2.5rem;
+  }
+  .at-home .heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .at-home .heading > div {
+    display: contents;
+  }
+  .at-home #heading {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .at-home #reminders {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #avatar {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  #greeting {
+    grid-area: 2/1/3/-1;
+    margin: 0 0 0.35rem;
+    font-size: 0.88rem;
+  }
+  #home-search {
+    grid-area: 3/1/4/-1;
+    width: 100%;
+  }
+  #home-search input {
+    font-size: 1rem;
+  }
+  #suggestions {
+    width: 100%;
+  }
+  .sidebar nav {
+    width: min(98%, 35rem);
+  }
+  .sidebar nav button {
+    font-size: 0.67rem;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 600px) {
+  #greeting {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  #avatar {
+    width: 2.25rem;
+  }
+  .at-home .container {
+    padding-inline: 0.88rem;
+  }
+
+  .sidebar nav {
+    padding: 4px;
+    width: calc(100% - 8px);
+  }
+  .sidebar nav button {
+    font-size: clamp(0.55rem, 2.65vw, 0.69rem);
+  }
+  .sidebar nav button svg {
+    width: 1.23rem;
+    height: 1.23rem;
+  }
+  .customer .face {
+    width: 34px;
+  }
+}
+@container dashboard (max-width:530px) {
+  #tab-home .card,
+  .welcome {
+    border-radius: 1.25rem;
+  }
+  .bottom-row,
+  .home-tools {
+    display: contents;
+  }
+  .welcome {
+    grid-row: 1;
+  }
+  #tab-home .overview button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.52rem 0.28rem;
+    padding: 0.84rem;
+    min-height: 5.4rem;
+  }
+  .overview button > span {
+    width: 2.1rem;
+  }
+  .overview button div {
+    display: contents;
+    font-size: 0.75rem;
+  }
+  .overview strong {
+    grid-area: 1/2;
+    margin: 0;
+    font-size: 1.3rem;
+    text-align: right;
+  }
+  .overview .apricot strong {
+    font-size: clamp(0.82rem, 3.55vw, 1rem);
+  }
+  .overview button .metric-label {
+    grid-column: 1/-1;
+  }
+  #tab-home h2 {
+    font-size: 1.07rem;
+  }
+  .dash-title button {
+    font-size: 0.76rem;
+  }
+  .dash-title {
+    margin-bottom: 0.68rem;
+  }
+  #period {
+    font-size: 0.75rem;
+    padding: 0.4rem;
+  }
+  #today-list .home-item {
+    padding-right: 0.4rem;
+    gap: 0.55rem 0.46rem;
+    font-size: 0.84rem;
+    grid-template-columns: 3.25rem 1.65rem minmax(0, 1fr) auto;
+  }
+  #today-list .face {
+    width: 1.65rem;
+  }
+  .home-item time {
+    font-size: 0.82rem;
+  }
+  #today-list .home-service {
+    font-size: 0.74rem;
+  }
+  .tag {
+    font-size: 0.7rem;
+  }
+  .shortcuts > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shortcuts button {
+    font-size: 0.8rem;
+    padding: 0.8rem;
+    gap: 0.38rem;
+  }
+  .shortcuts svg {
+    width: 1.66rem;
+    height: 1.66rem;
+  }
+  .welcome {
+    min-height: 6.8rem;
+    padding: 0.92rem;
+  }
+  #tab-home .welcome h2 {
+    font-size: 1rem;
+  }
+  .welcome span {
+    display: none;
+  }
+  #tab-home .welcome h2 {
+    margin-top: 0;
+  }
+  .welcome p {
+    font-size: 0.72rem;
+  }
+  .relax {
+    width: 46%;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+  #recent .face {
+    width: 2.45rem;
+  }
+}
+@container dashboard (max-width:345px) {
+  #today-list .face {
+    display: none;
+  }
+  #today-list .home-item {
+    grid-template-columns: 3rem 0 minmax(0, 1fr) auto;
+    column-gap: 0.3rem;
+  }
+  .axis span {
+    font-size: 0.64rem;
+  }
+  .tag {
+    padding: 0.26rem 0.42rem;
+  }
+  .overview button > span {
+    width: 1.7rem;
+  }
+  #tab-home .overview button {
+    padding: 0.65rem;
+  }
+  .overview .apricot strong {
+    font-size: 0.75rem;
+  }
+  .dash-title button svg {
+    display: none;
+  }
+  .dash-title {
+    gap: 2px;
+  }
+}

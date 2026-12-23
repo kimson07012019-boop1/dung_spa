@@ -49,26 +49,26 @@
     sans-serif;
   font-optical-sizing: auto;
   color-scheme: light dark;
-  --ink: #161b27;
-  --muted: #5e687b;
-  --line: #1827491a;
-  --accent: #075fce;
-  --action: #1269df;
-  --action-hover: #0658bc;
+  --ink: #181e43;
+  --muted: #606584;
+  --line: #30265610;
+  --accent: #534dc2;
+  --action: #343568;
+  --action-hover: #262451;
   --danger: #bb312c;
   --warn: #994b08;
   --good: #137543;
   --surface: #fff;
-  --bg: #f5f6fa;
-  --fill: #f1f3f8;
-  --tint: #e7f1ff;
-  --hover: #f0f6ff;
-  --track: #dfe5f0;
+  --bg: #f9f8fc;
+  --fill: #f4f3fb;
+  --tint: #efecff;
+  --hover: #f7f5ff;
+  --track: #eae8f4;
   --glass: #ffffffaf;
   --shine: #fffe;
-  --sidebar-bg: #e9eff9;
-  --nav-active: #fff;
-  --shadow: 0 3px 12px #14224605, 0 1px 3px #14224604;
+  --sidebar-bg: #fbfafe;
+  --nav-active: #212c59;
+  --shadow: 0 3px 12px #39206207, 0 1px 3px #39206204;
   --sidebar: clamp(220px, 17vw, 255px);
 }
 @media (prefers-color-scheme: dark) {
@@ -76,19 +76,19 @@
     --ink: #f4f5fa;
     --muted: #abb3c2;
     --line: #b7c9ef2d;
-    --accent: #78b9ff;
-    --action: #1467cf;
-    --action-hover: #196cd3;
+    --accent: #bdb3ff;
+    --action: #5353b1;
+    --action-hover: #6564bb;
     --danger: #ff9286;
     --warn: #ffb16a;
     --good: #69dc9e;
     --surface: #1c1e25;
     --bg: #101116;
     --fill: #282a34;
-    --tint: #193255;
+    --tint: #37305b;
     --hover: #253045;
     --track: #363b4c;
-    --glass: #151923c9;
+    --glass: #191724e6;
     --shine: #ffffff30;
     --sidebar-bg: #181c25;
     --nav-active: #323b51;
@@ -203,9 +203,9 @@ summary:focus-visible {
   z-index: -1;
   position: absolute;
   inset: 0;
-  background: url("/petals.webp") 74% bottom/auto 68% no-repeat;
-  mask-image: linear-gradient(transparent 35%, black 100%);
-  opacity: 0.36;
+  background: url("/sprig.svg") left bottom/90% auto no-repeat;
+  bottom: 138px;
+  opacity: 0.67;
 }
 @media (prefers-color-scheme: dark) {
   .sidebar:before {
@@ -239,15 +239,15 @@ summary:focus-visible {
   align-items: center;
 }
 .brand {
-  font-weight: 730;
-  font-size: 1.23rem;
+  font-weight: 800;
+  font-size: 1.32rem;
   letter-spacing: -0.04em;
   gap: 0.65rem;
   padding: 0 0.5rem;
 }
 .brand img {
   flex: none;
-  filter: drop-shadow(0 2px 3px #17499f16);
+  filter: drop-shadow(0 2px 3px #b21f5610);
 }
 #brand {
   white-space: nowrap;
@@ -269,8 +269,8 @@ summary:focus-visible {
   text-align: left;
 }
 .sidebar nav svg {
-  color: var(--accent);
-  width: 1.35rem;
+  color: currentColor;
+  width: 1.45rem;
   height: 1.35rem;
 }
 .account {
@@ -291,7 +291,7 @@ summary:focus-visible {
 .sidebar nav .active,
 .sidebar nav .active:hover {
   background: var(--nav-active);
-  color: var(--accent);
+  color: white;
   font-weight: 680;
   box-shadow:
     0 1px 5px #1527520d,
@@ -673,30 +673,6 @@ summary:focus-visible {
 .customer {
   gap: 12px;
 }
-.portrait {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 0.8125rem;
-}
-.tone-1 {
-  background: #f3e5d7;
-  color: #94562e;
-}
-.tone-2 {
-  background: #eae8fa;
-  color: #5c5285;
-}
-.tone-3 {
-  background: #e2eff3;
-  color: #285263;
-}
 .payment {
   color: #25674b;
   justify-self: start;
@@ -960,11 +936,6 @@ summary {
   }
   .customer {
     gap: 6px;
-  }
-  .portrait {
-    width: 33px;
-    height: 33px;
-    font-size: 0.75rem;
   }
 }
 @media (max-width: 920px) {
@@ -1247,9 +1218,7 @@ summary {
   .card h2 {
     gap: 5px;
   }
-  .portrait {
-    display: none;
-  }
+
   .totals > div {
     padding-inline: 7px;
   }
