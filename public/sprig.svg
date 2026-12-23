@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 280" fill="none" stroke="#a3bba2" stroke-width=".85">
+<defs><g id="blade"><path d="M0 0Q-30-40 6-101Q26-24 0 0ZM0 0Q-4-46 6-101"/><path d="M-1-23l-9-19m9 6 11-20M-1-44l-7-16m8 6 10-17M2-69l-3-13" opacity=".6"/></g>
+<g id="stem"><path d="M0 0Q38-95 8-188"/><use href="#blade" transform="translate(14 -50) rotate(55) scale(1.3 1.15)"/><use href="#blade" transform="translate(19 -95) rotate(-47) scale(-1 1.15)"/><use href="#blade" transform="translate(19 -108) rotate(33) scale(1.1 1.25)"/><use href="#blade" transform="translate(10 -177) rotate(-15)"/></g></defs>
+<use href="#stem" transform="translate(6 298) rotate(32) scale(1.26 1.15)"/><use href="#stem" transform="translate(18 295) rotate(-6) scale(.81)"/>
+</svg>

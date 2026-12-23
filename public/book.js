@@ -16,6 +16,7 @@ async function request(path, body = {}) {
   const result = await response.json();
   if (!response.ok) {
     if (response.status === 401 && path !== "login") {
+      document.querySelectorAll("dialog[open]").forEach((d) => d.close());
       by("desk").hidden = true;
       by("gate").hidden = false;
       clearInterval(timer);
@@ -25,14 +26,23 @@ async function request(path, body = {}) {
   return result;
 }
 function restore(data) {
+  inventory = data.inventory ?? [];
   appointments = data.appointments;
   services = data.services;
   spaName = data.spaName;
   bankInfo = data.bankInfo;
 }
+
+let toastTimer;
+function notify(text) {
+  const el = by("toast");
+  clearTimeout(toastTimer);
+  el.textContent = text;
+  el.hidden = false;
+  toastTimer = setTimeout(() => (el.hidden = true), 2400);
+}
 function metrics() {
   const active = appointments.filter((a) => a.usedSessions < a.totalSessions);
-  const today = toLocalDateStr(new Date());
   by("brand").textContent = spaName;
   by("today").textContent = new Date().toLocaleDateString("vi-VN", {
     weekday: "long",
@@ -40,13 +50,18 @@ function metrics() {
     month: "long",
     year: "numeric",
   });
+  const low = inventory.filter(
+    (p) => Math.floor(p.quantity / p.dose) <= p.threshold,
+  ).length;
+  by("low-count").hidden = !low;
+  by("low-count").textContent = low;
+  by("low-count").title = low + " mỹ phẩm sắp hết hoặc đã hết";
   by("metrics").innerHTML = [
-    ["Lịch hôm nay", active.filter((a) => a.time.startsWith(today)).length],
-    ["Gói đang dùng", active.length],
-    ["Đã hoàn thành", appointments.length - active.length],
+    ["Đang sử dụng", active.length + " gói"],
+    ["Đã hoàn thành", appointments.length - active.length + " gói"],
     [
-      "Còn phải thu",
-      formatMoney(appointments.reduce((v, a) => v + a.price - a.deposit, 0)),
+      "Cần thu",
+      formatMoney(appointments.reduce((v, a) => v + (a.price - a.deposit), 0)),
     ],
   ]
     .map(
@@ -55,27 +70,35 @@ function metrics() {
     )
     .join("");
 }
+function bookData() {
+  return { appointments, services, spaName, bankInfo, inventory };
+}
+let saving = false;
 async function saveAll() {
+  if (saving) return false;
+  saving = true;
   by("desk").inert = true;
-  by("sync").textContent = "Đang lưu…";
+  const openDialogs = [...document.querySelectorAll("dialog[open]")];
+  openDialogs.forEach((d) => (d.inert = true));
   try {
-    const data = { appointments, services, spaName, bankInfo };
+    const data = structuredClone(bookData());
     const result = await request("save", { data, rev: version });
-    snapshot = structuredClone(data);
+    snapshot = data;
     version = result.rev;
-    metrics();
-    checkUrgentReminders();
-    populateMonthFilters();
-    by("sync").textContent = "✓ Đã lưu";
-    return true;
   } catch (err) {
     restore(structuredClone(snapshot));
-    by("sync").textContent = "↻ Tải lại";
-    alert(err.message || "Chưa lưu được. Kiểm tra mạng và tải lại trang.");
+    alert(err.message || "Chưa lưu được. Kiểm tra mạng rồi tải lại trang.");
     return false;
   } finally {
+    saving = false;
     by("desk").inert = false;
+    openDialogs.forEach((d) => (d.inert = false));
   }
+  metrics();
+  checkUrgentReminders();
+  populateMonthFilters();
+  notify("Đã lưu thay đổi");
+  return true;
 }
 async function start() {
   try {
@@ -91,7 +114,8 @@ async function start() {
     by("gate").hidden = true;
     by("desk").hidden = false;
     renderQuickServices();
-    switchTab("list");
+    switchTab("cal");
+    metrics();
     checkUrgentReminders();
     clearInterval(timer);
     timer = setInterval(() => {

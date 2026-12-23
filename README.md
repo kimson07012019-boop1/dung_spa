@@ -1,20 +1,31 @@
 # Dung Spa
 
-Trang chính quản lý lịch hẹn, các gói nhiều buổi và công nợ cho một spa. Trang Mộc cũ ở `/moc` có dữ liệu và đăng nhập riêng.
+Trang chính quản lý lịch hẹn, liệu trình, kho mỹ phẩm và công nợ cho một spa. Trang Mộc cũ ở `/moc` có dữ liệu và đăng nhập riêng.
 
 ## Bắt đầu
 
 1. Đăng nhập bằng tài khoản quản trị. Trong **Cài đặt**, lưu tên spa, thông tin chuyển khoản và các gói dịch vụ.
-2. Chọn **Đặt lịch**, nhập khách hàng, giờ hẹn và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
-3. Chọn **Xong buổi** sau khi làm dịch vụ để ghi lịch sử và đặt buổi tiếp theo. **Tin nhắn** tạo nội dung để bạn tự gửi. Nhắc lịch trong 8 giờ tới chỉ hiện khi mở trang.
-4. **Doanh thu** nhóm giá trị gói, tiền đã trả và nợ theo tháng hẹn ban đầu. Đây là số lũy kế theo gói, không phải sổ tiền mặt theo ngày thu.
-5. Trong **Cài đặt**, sao chép bản sao lưu trước khi nhập JSON từ file Quản lý lịch Spa. Khôi phục thay toàn bộ sổ hiện tại.
+2. Vào **Mỹ phẩm → Thêm mỹ phẩm** để nhập lượng tồn ban đầu, định mức mỗi lượt và ngưỡng báo sắp hết.
+3. Chọn một ngày trong **Lịch hẹn**, bấm **Đặt lịch**, nhập khách hàng, giờ hẹn và số tiền đã trả. Hệ thống cảnh báo khi hai lịch đang hoạt động cách nhau dưới 60 phút.
+4. Mở lịch của khách, chọn **Hoàn thành buổi**, ghi số lượt mỹ phẩm đã dùng rồi xác nhận trừ kho hoặc bỏ qua. Có thể hẹn buổi tiếp theo ngay hoặc đặt sau trong **Liệu trình**. **Tin nhắn** tạo nội dung để bạn tự gửi. Nhắc lịch trong 8 giờ tới chỉ hiện khi mở trang.
+5. **Doanh thu** nhóm giá trị gói, tiền đã trả và nợ theo tháng hẹn ban đầu. Số lũy kế theo gói có thể khác số tiền thực thu từng ngày.
+
+## Xem số lượt mỹ phẩm
+
+- Với chai serum còn 100 ml và định mức 2,5 ml mỗi lượt, kho hiển thị 40 lượt. Hệ thống làm tròn xuống theo số lần dùng đủ định mức. Nếu đã biết số lượt, chọn đơn vị **lượt**.
+- Trong **Lịch hẹn**, chọn ngày có dấu giọt nước để xem lượng đã dùng ngày đó và số lượt hiện còn. Các buổi hoàn thành từ phiên bản này vẫn hiện trên lịch sau khi đặt buổi kế tiếp.
+- Trong **Mỹ phẩm**, dùng **Nhập kho** khi có hàng mới. Chọn **Sử dụng** để ghi lượt dùng ngoài lịch hẹn. Tránh ghi lại lượt đã trừ khi hoàn thành buổi. Chọn sản phẩm để xem lịch sử hoặc kiểm kê thực tế.
+- Số bên cạnh mục **Mỹ phẩm** cho biết có bao nhiêu sản phẩm sắp hết hoặc đã hết lượt. Có thể đổi ngưỡng cảnh báo riêng cho từng sản phẩm.
+
+## Sao lưu và khôi phục
+
+Trong **Cài đặt**, chọn **Tải bản sao** và cất tệp JSON ở nơi riêng tư. Hãy sao lưu trước khi **Khôi phục** vì dữ liệu từ tệp sẽ thay thế sổ hiện tại. Khi nhập bản cũ chưa có trường `inventory`, kho hiện tại được giữ lại.
 
 ## Vận hành
 
 Cấu hình Worker secret `ADMIN_PASSWORD` trên Cloudflare. Đừng đưa mật khẩu hoặc bản sao lưu vào Git. Phiên quản trị hết hạn sau 12 giờ. Bảng `spa_book` trong D1 lưu tối đa 900 KB cho sổ này. Bấm Đồng bộ để tải lại thay đổi từ thiết bị khác. Khi có xung đột, tải lại trước khi sửa.
 
-Để kiểm thử trên D1 cục bộ mới, đặt ADMIN_PASSWORD trong .dev.vars với mật khẩu thử riêng, chạy `npx wrangler@4 dev --port 8795` rồi `python test_admin.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
+Để kiểm thử trên D1 cục bộ mới, đặt `ADMIN_PASSWORD` trong `.dev.vars` với mật khẩu thử riêng, chạy `npx wrangler@4 dev --local --port 8795` rồi `python test_stock.py && python test_admin.py` với Playwright và Chromium. Bài kiểm thử tạo và xóa hồ sơ thử, chỉ dùng với dữ liệu trống.
 
 ## Mộc — phiên bản dùng mã đăng nhập
 

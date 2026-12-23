@@ -4,524 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dung Spa · Quản Lý Lịch Hẹn & Liệu Trình Spa</title>
-    <style>
-      :root {
-        --primary: #0d9488;
-        --primary-light: #f0fdfa;
-        --primary-dark: #0f766e;
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --text: #1e293b;
-        --muted: #64748b;
-        --border: #e2e8f0;
-        --danger: #dc2626;
-        --danger-bg: #fef2f2;
-        --warning: #d97706;
-        --warning-bg: #fffbeb;
-        --success: #059669;
-        --success-bg: #ecfdf5;
-        --info: #0284c7;
-        --info-bg: #f0f9ff;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-          Arial, sans-serif;
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        padding-bottom: 80px;
-      }
-      header {
-        background: linear-gradient(
-          135deg,
-          var(--primary),
-          var(--primary-dark)
-        );
-        color: #fff;
-        padding: 16px;
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
-      }
-      .header-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      header h1 {
-        font-size: 18px;
-        font-weight: 700;
-      }
-      header p {
-        font-size: 12px;
-        opacity: 0.9;
-        margin-top: 2px;
-      }
-      .btn-quick-add {
-        background: #fff;
-        color: var(--primary-dark);
-        border: none;
-        padding: 8px 12px;
-        border-radius: 20px;
-        font-weight: 700;
-        font-size: 13px;
-        cursor: pointer;
-      }
-      nav {
-        display: flex;
-        background: #fff;
-        border-bottom: 1px solid var(--border);
-        position: sticky;
-        top: 68px;
-        z-index: 40;
-        overflow-x: auto;
-      }
-      nav button {
-        flex: 1;
-        padding: 12px 6px;
-        border: none;
-        background: none;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--muted);
-        border-bottom: 2px solid transparent;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      nav button.active {
-        color: var(--primary);
-        border-bottom-color: var(--primary);
-      }
-      .container {
-        padding: 14px;
-        max-width: 600px;
-        margin: 0 auto;
-      }
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
-      .card {
-        background: var(--card);
-        border-radius: 12px;
-        padding: 14px;
-        margin-bottom: 12px;
-        border: 1px solid var(--border);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-      }
-      .alert-banner {
-        background: var(--warning-bg);
-        border: 1px solid #fcd34d;
-        color: #92400e;
-        padding: 12px;
-        border-radius: 10px;
-        margin-bottom: 12px;
-        font-size: 13px;
-      }
-      .alert-banner strong {
-        display: block;
-        margin-bottom: 4px;
-        color: #b45309;
-      }
-      .conflict-box {
-        background: var(--danger-bg);
-        border: 1px solid #fca5a5;
-        color: var(--danger);
-        padding: 10px 12px;
-        border-radius: 8px;
-        font-size: 13px;
-        margin-top: -6px;
-        margin-bottom: 12px;
-        display: none;
-        line-height: 1.4;
-      }
-      label {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 5px;
-        color: var(--text);
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        font-size: 15px;
-        margin-bottom: 12px;
-        background: #fff;
-        color: var(--text);
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: none;
-        border-color: var(--primary);
-      }
-      .row-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .service-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-      .chip {
-        background: var(--primary-light);
-        color: var(--primary-dark);
-        border: 1px solid #99f6e4;
-        padding: 6px 10px;
-        border-radius: 16px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .chip:active {
-        background: var(--primary);
-        color: #fff;
-      }
-      .btn {
-        width: 100%;
-        padding: 12px;
-        border: none;
-        border-radius: 10px;
-        font-size: 15px;
-        font-weight: 700;
-        cursor: pointer;
-        text-align: center;
-      }
-      .btn-primary {
-        background: var(--primary);
-        color: #fff;
-      }
-      .btn-secondary {
-        background: #f1f5f9;
-        color: var(--text);
-        margin-top: 8px;
-      }
-      .btn-sm {
-        padding: 6px 10px;
-        font-size: 12px;
-        border-radius: 6px;
-        width: auto;
-        display: inline-block;
-      }
-      .btn-success {
-        background: var(--success-bg);
-        color: var(--success);
-        border: 1px solid #a7f3d0;
-      }
-      .btn-msg {
-        background: var(--info-bg);
-        color: var(--info);
-        border: 1px solid #bae6fd;
-      }
-      .btn-session {
-        background: var(--primary-light);
-        color: var(--primary-dark);
-        border: 1px solid #99f6e4;
-        font-weight: 700;
-      }
-      .btn-edit {
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #cbd5e1;
-      }
-      .btn-del {
-        background: var(--danger-bg);
-        color: var(--danger);
-        border: 1px solid #fecaca;
-      }
-
-      /* Appointment & Course Card */
-      .apt-item {
-        border-left: 4px solid var(--primary);
-        position: relative;
-      }
-      .apt-item.urgent {
-        border-left-color: var(--warning);
-        background: #fffdf7;
-      }
-      .apt-item.done {
-        border-left-color: var(--success);
-        opacity: 0.9;
-      }
-      .apt-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: 6px;
-        gap: 6px;
-      }
-      .apt-time {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--primary-dark);
-      }
-      .badge {
-        font-size: 11px;
-        padding: 3px 8px;
-        border-radius: 12px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-      .badge-urgent {
-        background: #fef3c7;
-        color: #b45309;
-      }
-      .badge-paid {
-        background: var(--success-bg);
-        color: var(--success);
-      }
-      .badge-unpaid {
-        background: var(--danger-bg);
-        color: var(--danger);
-      }
-      .badge-course {
-        background: var(--info-bg);
-        color: var(--info);
-      }
-      .apt-name {
-        font-size: 16px;
-        font-weight: 700;
-        margin-bottom: 4px;
-      }
-      .apt-detail {
-        font-size: 13px;
-        color: var(--muted);
-        margin-bottom: 4px;
-        line-height: 1.4;
-      }
-
-      /* Progress bar for sessions */
-      .course-box {
-        background: #f0fdfa;
-        border: 1px solid #ccfbf1;
-        border-radius: 8px;
-        padding: 8px 10px;
-        margin: 8px 0;
-      }
-      .course-top {
-        display: flex;
-        justify-content: space-between;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--primary-dark);
-        margin-bottom: 5px;
-      }
-      .progress-track {
-        width: 100%;
-        height: 8px;
-        background: #cbd5e1;
-        border-radius: 99px;
-        overflow: hidden;
-      }
-      .progress-fill {
-        height: 100%;
-        background: var(--primary);
-        border-radius: 99px;
-        transition: width 0.25s;
-      }
-
-      .apt-money {
-        background: #f8fafc;
-        padding: 8px 10px;
-        border-radius: 8px;
-        margin: 8px 0;
-        display: flex;
-        justify-content: space-between;
-        font-size: 13px;
-      }
-      .apt-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 8px;
-      }
-
-      /* Calendar View */
-      .cal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-      }
-      .cal-header button {
-        background: #f1f5f9;
-        border: none;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .cal-grid {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 4px;
-        text-align: center;
-      }
-      .cal-dow {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--muted);
-        padding-bottom: 6px;
-      }
-      .cal-day {
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        min-height: 54px;
-        padding: 4px 2px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        cursor: pointer;
-      }
-      .cal-day.empty {
-        background: transparent;
-        border: none;
-        cursor: default;
-      }
-      .cal-day.today {
-        border-color: var(--primary);
-        font-weight: 700;
-      }
-      .cal-day.selected {
-        background: var(--primary-light);
-        border: 2px solid var(--primary);
-      }
-      .cal-day-num {
-        font-size: 13px;
-        margin-bottom: 2px;
-      }
-      .cal-dot {
-        font-size: 10px;
-        background: var(--primary);
-        color: #fff;
-        padding: 1px 5px;
-        border-radius: 10px;
-        font-weight: 700;
-        margin-top: 2px;
-      }
-      .timeline-item {
-        display: flex;
-        gap: 10px;
-        padding: 10px;
-        border-left: 3px solid var(--primary);
-        background: #fff;
-        border-radius: 0 8px 8px 0;
-        margin-bottom: 8px;
-        border-top: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-      }
-      .tl-time {
-        font-weight: 700;
-        color: var(--primary-dark);
-        min-width: 52px;
-        font-size: 14px;
-      }
-      .tl-info {
-        flex: 1;
-        font-size: 13px;
-      }
-
-      /* Stats */
-      .stats-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      .stat-box {
-        background: #fff;
-        padding: 12px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-      }
-      .stat-label {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .stat-val {
-        font-size: 17px;
-        font-weight: 700;
-        margin-top: 4px;
-      }
-
-      /* Modal */
-      .modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 100;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-      }
-      .modal.open {
-        display: flex;
-      }
-      .modal-box {
-        background: #fff;
-        border-radius: 14px;
-        padding: 16px;
-        width: 100%;
-        max-width: 440px;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-      .modal-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-        font-weight: 700;
-      }
-      .close-btn {
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        color: var(--muted);
-      }
-      .msg-tabs {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 10px;
-      }
-      .msg-tab-btn {
-        flex: 1;
-        padding: 7px 6px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: #f8fafc;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .msg-tab-btn.active {
-        background: var(--primary);
-        color: #fff;
-        border-color: var(--primary);
-      }
-    </style>
     <link rel="stylesheet" href="/auth.css" />
     <link rel="stylesheet" href="/spa.css" />
+    <link rel="stylesheet" href="/calendar.css" />
+    <link rel="stylesheet" href="/stock.css" />
   </head>
   <body>
     <main id="gate">
@@ -590,1308 +76,438 @@
       </div>
     </main>
     <div id="desk" hidden>
-      <header>
-        <div class="header-top">
-          <div class="brand">
-            <svg
-              width="38"
-              height="38"
-              viewBox="0 0 48 48"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"
-              /></svg
-            ><span id="brand">Dung Spa</span>
-          </div>
-          <div class="account">
-            <button
-              onclick="location.reload()"
-              title="Tải lại dữ liệu"
-              id="sync"
-            >
-              ↻ Đồng bộ</button
-            ><button onclick="logout()">Đăng xuất</button>
-          </div>
+      <aside class="sidebar">
+        <div class="brand">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M24 42Q4 41 3 16Q21 17 24 42Q45 40 45 16Q27 17 24 42M16 20Q16 11 24 3Q32 11 32 20"
+            /></svg
+          ><span id="brand">Dung Spa</span>
         </div>
-      </header>
-      <nav>
-        <button id="nav-list" class="active" onclick="switchTab('list')">
-          Liệu trình
-        </button>
-        <button id="nav-cal" onclick="switchTab('cal')">Lịch hẹn</button>
-        <button
-          id="nav-add"
-          onclick="
-            resetForm();
-            switchTab('add');
+        <nav aria-label="Menu chính">
+          <button id="nav-cal" onclick="switchTab('cal')">
+            <i data-i="calendar"></i>Lịch hẹn
+          </button>
+          <button id="nav-list" onclick="switchTab('list')">
+            <i data-i="users"></i>Liệu trình
+          </button>
+          <button id="nav-stock" onclick="switchTab('stock')">
+            <i data-i="bottle"></i>Mỹ phẩm<span hidden id="low-count"></span>
+          </button>
+          <button id="nav-rev" onclick="switchTab('rev')">
+            <i data-i="chart"></i>Doanh thu
+          </button>
+          <button id="nav-set" onclick="switchTab('set')">
+            <i data-i="settings"></i>Cài đặt
+          </button>
+        </nav>
+        <div class="account">
+          <button
+            id="sync"
+            onclick="location.reload()"
+            aria-label="Tải lại dữ liệu"
+            title="Tải lại dữ liệu"
+          >
+            <i data-i="refresh"></i><span>Đồng bộ</span>
+          </button>
+          <button onclick="logout()" title="Đăng xuất" aria-label="Đăng xuất">
+            <i data-i="logout"></i><span>Đăng xuất</span>
+          </button>
+        </div>
+      </aside>
+      <div class="work">
+        <main class="container">
+          <header class="heading">
+            <div>
+              <small id="today"></small>
+              <h1 id="heading">Lịch hẹn</h1>
+            </div>
+            <div class="actions">
+              <button
+                id="reminders"
+                class="icon-btn"
+                aria-label="Nhắc hẹn trong 8 giờ tới"
+                onclick="openModal('urgent')"
+                title="Nhắc lịch"
+              >
+                <i data-i="bell"></i><span hidden></span>
+              </button>
+              <button
+                id="nav-add"
+                class="btn btn-primary btn-quick-add"
+                onclick="
+                  bookDay(
+                    currentTab === 'cal'
+                      ? selectedDateStr
+                      : toLocalDateStr(new Date()),
+                  )
+                "
+              >
+                <i data-i="plus"></i>Đặt lịch
+              </button>
+              <button
+                id="new-stock"
+                class="btn btn-primary"
+                onclick="addProduct()"
+                hidden
+              >
+                <i data-i="plus"></i>Thêm mỹ phẩm
+              </button>
+              <button
+                hidden
+                class="btn"
+                id="cancel-add"
+                onclick="switchTab(previousTab)"
+              >
+                Hủy
+              </button>
+            </div>
+          </header>
+          <section id="tab-cal" class="tab-content"></section>
+          <section id="tab-list" class="tab-content">
+            <div id="metrics" class="totals"></div>
+            <div class="card records">
+              <div class="filters">
+                <label class="search"
+                  ><i data-i="search"></i
+                  ><input
+                    aria-label="Tìm kiếm"
+                    type="search"
+                    id="search-box"
+                    placeholder="Tìm tên, điện thoại, dịch vụ"
+                    oninput="renderAppointments()"
+                /></label>
+                <select
+                  aria-label="Tháng"
+                  id="filter-month"
+                  onchange="renderAppointments()"
+                >
+                  <option value="all">Tất cả các tháng</option>
+                </select>
+                <select
+                  aria-label="Trạng thái"
+                  id="filter-status"
+                  onchange="renderAppointments()"
+                >
+                  <option value="all">Tất cả hồ sơ</option>
+                  <option value="active_course">Còn buổi</option>
+                  <option value="waiting">Chờ đặt lịch</option>
+                  <option value="unpaid">Còn nợ</option>
+                  <option value="finished">Đã hoàn thành</option>
+                </select>
+              </div>
+              <div id="apt-list-container"></div>
+            </div>
+          </section>
+          <section id="tab-stock" class="tab-content"></section>
+          <section id="tab-add" class="tab-content">
+            <form
+              id="booking"
+              class="split"
+              onsubmit="
+                event.preventDefault();
+                saveAppointment();
+              "
+            >
+              <input type="hidden" id="edit-id" />
+              <div class="stack">
+                <div class="card">
+                  <h2><i data-i="users"></i>Thông tin khách</h2>
+                  <div class="pair">
+                    <label
+                      >Họ và tên<input
+                        required
+                        maxlength="160"
+                        autocomplete="off"
+                        id="inp-name"
+                        placeholder="Tên khách hàng"
+                        list="people"
+                    /></label>
+                    <datalist id="people"></datalist>
+                    <label
+                      >Số điện thoại<input
+                        required
+                        maxlength="40"
+                        id="inp-phone"
+                        type="tel"
+                        placeholder="Nhập số liên hệ"
+                    /></label>
+                  </div>
+                  <label
+                    >Ngày và giờ hẹn<input
+                      required
+                      id="inp-time"
+                      type="datetime-local"
+                      oninput="checkTimeConflict()"
+                  /></label>
+                  <div id="conflict-warning" class="conflict-box"></div>
+                  <label
+                    >Địa điểm / Ghi chú<textarea
+                      rows="2"
+                      id="inp-address"
+                      maxlength="1000"
+                      placeholder="Tại spa"
+                    ></textarea>
+                  </label>
+                </div>
+                <div class="card">
+                  <h2><i data-i="layers"></i>Liệu trình</h2>
+                  <label
+                    >Dịch vụ<input
+                      required
+                      id="inp-service"
+                      maxlength="180"
+                      placeholder="Chọn nhanh hoặc nhập tên dịch vụ"
+                  /></label>
+                  <div class="pair even">
+                    <label
+                      >Tổng số buổi<input
+                        id="inp-total-sessions"
+                        required
+                        type="number"
+                        min="1"
+                        max="10000"
+                        value="1"
+                    /></label>
+                    <label
+                      >Đã thực hiện<input
+                        type="number"
+                        id="inp-used-sessions"
+                        min="0"
+                        max="10000"
+                        value="0"
+                    /></label>
+                  </div>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="card">
+                  <h2>Chọn nhanh dịch vụ</h2>
+                  <div id="quick-services"></div>
+                </div>
+                <div class="card">
+                  <h2>Thanh toán</h2>
+                  <div class="pair even">
+                    <label
+                      >Giá gói (đ)<input
+                        id="inp-price"
+                        type="number"
+                        placeholder="0"
+                        min="1"
+                        required
+                        oninput="calcRemain()"
+                    /></label>
+                    <label
+                      >Đã thu (đ)<input
+                        id="inp-deposit"
+                        type="number"
+                        value="0"
+                        min="0"
+                        oninput="calcRemain()"
+                    /></label>
+                  </div>
+                  <div class="balance">
+                    Còn lại <b id="calc-remain-text">0 đ</b>
+                  </div>
+                  <button class="btn btn-primary full" id="save-booking">
+                    Lưu lịch hẹn
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+          <section id="tab-rev" class="tab-content">
+            <div class="subheading">
+              <label for="rev-month-select"
+                >Theo tháng hẹn đầu tiên của gói</label
+              ><select
+                id="rev-month-select"
+                onchange="renderRevenue()"
+              ></select>
+            </div>
+            <div class="totals" id="sales-metrics"></div>
+            <div class="card">
+              <h2>Giá trị gói theo tháng</h2>
+              <div class="legend"><span>Đã thu</span><span>Còn nợ</span></div>
+              <div id="yearly-breakdown"></div>
+            </div>
+            <div class="card">
+              <h2>Khoản cần thu</h2>
+              <div id="debt-list"></div>
+            </div>
+          </section>
+          <section id="tab-set" class="tab-content">
+            <div class="split">
+              <div class="card">
+                <h2>
+                  <i data-i="layers"></i>Gói dịch vụ
+                  <button class="btn" onclick="editService()">
+                    <i data-i="plus"></i>Thêm gói
+                  </button>
+                </h2>
+                <div id="service-settings-list"></div>
+              </div>
+              <div class="stack">
+                <form
+                  class="card"
+                  onsubmit="
+                    event.preventDefault();
+                    saveSpaInfo();
+                  "
+                >
+                  <h2><i data-i="settings"></i>Thông tin spa</h2>
+                  <label
+                    >Tên spa<input required id="spa-name" maxlength="100"
+                  /></label>
+                  <label
+                    >Thông tin chuyển khoản<textarea
+                      rows="2"
+                      id="bank-info"
+                      placeholder="Ngân hàng, số tài khoản, chủ tài khoản"
+                      maxlength="500"
+                    ></textarea>
+                  </label>
+                  <p class="hint">
+                    Dùng trong tin nhắn xác nhận lịch khi khách còn nợ.
+                  </p>
+                  <button class="btn btn-primary">Lưu thông tin</button>
+                </form>
+                <div class="card">
+                  <h2><i data-i="download"></i>Sao lưu dữ liệu</h2>
+                  <p class="hint">
+                    Bản sao gồm hồ sơ khách, lịch hẹn, doanh thu, kho mỹ phẩm và
+                    cài đặt. Hãy lưu ở nơi riêng tư.
+                  </p>
+                  <div class="actions wrap">
+                    <button class="btn" onclick="exportData(true)">
+                      Tải bản sao</button
+                    ><button class="btn" onclick="exportData(false)">
+                      Sao chép mã</button
+                    ><button class="link" onclick="openModal('modal-import')">
+                      Khôi phục
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <dialog id="urgent">
+        <div class="modal-head">
+          <h2>Lịch trong 8 giờ tới</h2>
+          <button class="close-btn" onclick="closeModal('urgent')">×</button>
+        </div>
+        <div id="urgent-banner"></div>
+      </dialog>
+      <dialog id="profile"></dialog>
+      <dialog id="srv">
+        <form
+          onsubmit="
+            event.preventDefault();
+            saveService();
           "
         >
-          Đặt lịch
+          <div class="modal-head">
+            <h2 id="service-title"></h2>
+            <button type="button" class="close-btn" onclick="closeModal('srv')">
+              ×
+            </button>
+          </div>
+          <label
+            >Tên dịch vụ<input id="new-srv-name" maxlength="180" required
+          /></label>
+          <div class="pair even">
+            <label
+              >Số buổi<input
+                type="number"
+                id="new-srv-sessions"
+                min="1"
+                max="10000"
+                required
+            /></label>
+            <label
+              >Giá gói (đ)<input
+                type="number"
+                id="new-srv-price"
+                min="1"
+                required
+            /></label>
+          </div>
+          <button class="btn btn-primary full">Lưu dịch vụ</button>
+        </form>
+      </dialog>
+      <dialog id="modal-msg">
+        <div class="modal-head">
+          <h2>Soạn tin nhắn</h2>
+          <button class="close-btn" onclick="closeModal('modal-msg')">×</button>
+        </div>
+        <div class="msg-tabs">
+          <button id="mtab-course" onclick="switchMsgTemplate('course')">
+            Liệu trình</button
+          ><button id="mtab-confirm" onclick="switchMsgTemplate('confirm')">
+            Nhắc lịch
+          </button>
+        </div>
+        <textarea aria-label="Tin nhắn" id="msg-preview" rows="10"></textarea>
+        <button class="btn btn-primary full" onclick="copyMessage()">
+          Sao chép tin nhắn
         </button>
-        <button id="nav-rev" onclick="switchTab('rev')">Doanh thu</button>
-        <button id="nav-set" onclick="switchTab('set')">Cài đặt</button>
-      </nav>
-      <div class="container">
-        <div class="heading">
-          <div>
-            <small id="today"></small>
-            <h1 id="heading">Khách & liệu trình</h1>
-          </div>
-          <button
-            class="btn-quick-add"
-            onclick="
-              resetForm();
-              switchTab('add');
-            "
-          >
-            ＋ Đặt lịch
+      </dialog>
+      <dialog id="modal-next-apt">
+        <div class="modal-head">
+          <h2>Hẹn buổi tiếp theo</h2>
+          <button class="close-btn" onclick="closeModal('modal-next-apt')">
+            ×
           </button>
         </div>
-        <!-- Banner nhắc hẹn trước 8 tiếng -->
-        <div
-          id="urgent-banner"
-          class="alert-banner"
-          style="display: none"
-        ></div>
-
-        <!-- TAB 1: DANH SÁCH KHÁCH & LIỆU TRÌNH -->
-        <div id="tab-list" class="tab-content active">
-          <div id="metrics"></div>
-          <div class="filters">
-            <div style="margin-bottom: 8px">
-              <input
-                type="text"
-                id="search-box"
-                placeholder="Tìm khách, số điện thoại, dịch vụ…"
-                oninput="renderAppointments()"
-                style="margin-bottom: 8px"
-              />
-            </div>
-            <div style="display: flex; gap: 8px; margin-bottom: 12px">
-              <select
-                id="filter-month"
-                onchange="renderAppointments()"
-                style="margin-bottom: 0; flex: 1"
-              >
-                <option value="all">Tất cả các tháng</option>
-              </select>
-              <select
-                id="filter-status"
-                onchange="renderAppointments()"
-                style="margin-bottom: 0; flex: 1"
-              >
-                <option value="active_course">Còn buổi</option>
-                <option value="all" selected>Tất cả hồ sơ</option>
-                <option value="unpaid">Chưa thu đủ tiền</option>
-                <option value="finished">Đã xong liệu trình</option>
-              </select>
-            </div>
-          </div>
-          <div id="apt-list-container"></div>
-        </div>
-
-        <!-- TAB 2: BẢNG THEO DÕI DẠNG LỊCH -->
-        <div id="tab-cal" class="tab-content">
-          <div class="card">
-            <div class="cal-header">
-              <button onclick="changeCalMonth(-1)">◀ Trước</button>
-              <strong id="cal-month-title" style="font-size: 15px"
-                >Tháng 12 / 2026</strong
-              >
-              <button onclick="changeCalMonth(1)">Sau ▶</button>
-            </div>
-            <div class="cal-grid">
-              <div class="cal-dow">T2</div>
-              <div class="cal-dow">T3</div>
-              <div class="cal-dow">T4</div>
-              <div class="cal-dow">T5</div>
-              <div class="cal-dow">T6</div>
-              <div class="cal-dow">T7</div>
-              <div class="cal-dow">CN</div>
-            </div>
-            <div id="cal-days-grid" class="cal-grid"></div>
-          </div>
-          <div
-            style="margin-bottom: 8px; font-weight: 700; font-size: 14px"
-            id="selected-day-title"
-          >
-            Lịch trình trong ngày
-          </div>
-          <div id="cal-day-timeline"></div>
-        </div>
-
-        <!-- TAB 3: THÊM / SỬA LỊCH HẸN & LIỆU TRÌNH -->
-        <div id="tab-add" class="tab-content">
-          <div class="card">
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 12px;
-              "
-            >
-              <h3 id="form-title" style="font-size: 16px">
-                Đăng ký lịch / Liệu trình mới
-              </h3>
-              <button
-                id="btn-cancel-edit"
-                class="btn btn-sm btn-edit"
-                style="display: none"
-                onclick="resetForm()"
-              >
-                Hủy sửa
-              </button>
-            </div>
-            <input type="hidden" id="edit-id" />
-
-            <label>Chọn nhanh gói dịch vụ Spa có sẵn:</label>
-            <div id="quick-services" class="service-chips"></div>
-
-            <label>Tên khách hàng *</label>
-            <input type="text" id="inp-name" placeholder="Ví dụ: Chị Thảo" />
-
-            <label>Số điện thoại *</label>
-            <input type="tel" id="inp-phone" placeholder="Ví dụ: 0905123456" />
-
-            <label>Lịch hẹn kế tiếp (Ngày & Giờ) *</label>
-            <input
-              type="datetime-local"
-              id="inp-time"
-              onchange="checkTimeConflict()"
-              oninput="checkTimeConflict()"
-            />
-            <div id="conflict-warning" class="conflict-box"></div>
-
-            <label>Tên gói dịch vụ / Liệu trình *</label>
-            <input
-              type="text"
-              id="inp-service"
-              placeholder="Ví dụ: Gội đầu dưỡng sinh / Triệt lông nách"
-            />
-
-            <div class="row-2">
-              <div>
-                <label>Tổng số buổi (1 gói) *</label>
-                <input
-                  type="number"
-                  id="inp-total-sessions"
-                  value="1"
-                  min="1"
-                />
-              </div>
-              <div>
-                <label>Đã làm được (buổi)</label>
-                <input type="number" id="inp-used-sessions" value="0" min="0" />
-              </div>
-            </div>
-
-            <label>Địa chỉ / Ghi chú tình trạng da, yêu cầu riêng</label>
-            <input
-              type="text"
-              id="inp-address"
-              placeholder="Tại Spa hoặc địa chỉ nhà / lưu ý kỹ thuật..."
-            />
-
-            <div class="row-2">
-              <div>
-                <label>Tổng giá gói (VNĐ) *</label>
-                <input
-                  type="number"
-                  id="inp-price"
-                  placeholder="1500000"
-                  oninput="calcRemain()"
-                />
-              </div>
-              <div>
-                <label>Đã thanh toán (VNĐ)</label>
-                <input
-                  type="number"
-                  id="inp-deposit"
-                  value="0"
-                  oninput="calcRemain()"
-                />
-              </div>
-            </div>
-
-            <div
-              style="
-                background: var(--primary-light);
-                padding: 10px;
-                border-radius: 8px;
-                margin-bottom: 12px;
-                font-size: 14px;
-              "
-            >
-              Còn phải thu:
-              <strong id="calc-remain-text" style="color: var(--primary-dark)"
-                >0 đ</strong
-              >
-            </div>
-
-            <button class="btn btn-primary" onclick="saveAppointment()">
-              Lưu thông tin
-            </button>
-          </div>
-        </div>
-
-        <!-- TAB 4: DOANH THU THEO THÁNG -->
-        <div id="tab-rev" class="tab-content">
-          <div class="card">
-            <label>Chọn tháng thống kê (theo tháng hẹn ban đầu)</label>
-            <select id="rev-month-select" onchange="renderRevenue()"></select>
-            <div class="stats-grid">
-              <div class="stat-box">
-                <div class="stat-label">Số khách / Liệu trình</div>
-                <div class="stat-val" id="stat-count">0</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Tổng doanh thu gói</div>
-                <div
-                  class="stat-val"
-                  style="color: var(--primary)"
-                  id="stat-total"
-                >
-                  0 đ
-                </div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Đã thu tiền</div>
-                <div
-                  class="stat-val"
-                  style="color: var(--success)"
-                  id="stat-paid"
-                >
-                  0 đ
-                </div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Khách còn nợ</div>
-                <div
-                  class="stat-val"
-                  style="color: var(--danger)"
-                  id="stat-unpaid"
-                >
-                  0 đ
-                </div>
-              </div>
-            </div>
-          </div>
-          <div id="yearly-breakdown"></div>
-        </div>
-
-        <!-- TAB 5: CÀI ĐẶT GÓI & SAO LƯU -->
-        <div id="tab-set" class="tab-content">
-          <div class="card">
-            <h3 style="font-size: 15px; margin-bottom: 10px">
-              Cài đặt gói dịch vụ & số buổi mặc định
-            </h3>
-            <div id="service-settings-list" style="margin-bottom: 10px"></div>
-            <div style="margin-bottom: 8px">
-              <input
-                type="text"
-                id="new-srv-name"
-                placeholder="Tên gói (VD: Chăm sóc da chuyên sâu)"
-                style="margin-bottom: 6px"
-              />
-              <div class="row-2">
-                <input
-                  type="number"
-                  id="new-srv-sessions"
-                  placeholder="Số buổi (VD: 10)"
-                  style="margin-bottom: 0"
-                />
-                <input
-                  type="number"
-                  id="new-srv-price"
-                  placeholder="Giá gói (VNĐ)"
-                  style="margin-bottom: 0"
-                />
-              </div>
-            </div>
-            <button class="btn btn-secondary" onclick="addService()">
-              + Thêm vào danh sách chọn nhanh
-            </button>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 15px; margin-bottom: 8px">
-              Tên Spa & Số tài khoản (chèn vào tin nhắn)
-            </h3>
-            <input
-              type="text"
-              id="spa-name"
-              placeholder="VD: Hương Thảo Spa"
-              style="margin-bottom: 8px"
-            />
-            <input
-              type="text"
-              id="bank-info"
-              placeholder="VD: Vietcombank - 0041000123456 - NGUYEN THI A"
-            /><button class="btn btn-primary" onclick="saveSpaInfo()">
-              Lưu thông tin spa
-            </button>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 15px; margin-bottom: 6px">
-              Sao lưu & Khôi phục dữ liệu
-            </h3>
-            <p
-              style="font-size: 12px; color: var(--muted); margin-bottom: 10px"
-            >
-              Dữ liệu được lưu trên Cloudflare D1. Giữ bản sao lưu ở nơi riêng
-              tư vì có thông tin khách hàng.
-            </p>
-            <div style="display: flex; gap: 8px">
-              <button
-                class="btn btn-primary btn-sm"
-                style="flex: 1"
-                onclick="exportData()"
-              >
-                Sao chép mã sao lưu
-              </button>
-              <button
-                class="btn btn-secondary btn-sm"
-                style="flex: 1; margin-top: 0"
-                onclick="openModal('modal-import')"
-              >
-                Nhập dữ liệu cũ
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL SOẠN TIN NHẮN (2 MẪU: BÁO SỐ BUỔI CÒN LẠI & XÁC NHẬN LỊCH) -->
-      <div id="modal-msg" class="modal">
-        <div class="modal-box">
-          <div class="modal-head">
-            <span>Soạn tin nhắn gửi khách</span>
-            <button class="close-btn" onclick="closeModal('modal-msg')">
-              &times;
-            </button>
-          </div>
-          <div class="msg-tabs">
-            <button
-              id="mtab-course"
-              class="msg-tab-btn active"
-              onclick="switchMsgTemplate('course')"
-            >
-              📋 Báo số buổi còn lại
-            </button>
-            <button
-              id="mtab-confirm"
-              class="msg-tab-btn"
-              onclick="switchMsgTemplate('confirm')"
-            >
-              ⏰ Xác nhận lịch hẹn
-            </button>
-          </div>
-          <textarea
-            id="msg-preview"
-            rows="10"
-            style="font-size: 13px; line-height: 1.5"
-          ></textarea>
-          <button class="btn btn-primary" onclick="copyMessage()">
-            Sao chép tin nhắn gửi Zalo
+        <p id="next-apt-desc"></p>
+        <input type="hidden" id="next-apt-id" />
+        <label
+          >Ngày và giờ hẹn<input type="datetime-local" id="next-apt-time"
+        /></label>
+        <div class="actions">
+          <button class="btn" onclick="closeModal('modal-next-apt')">
+            Để sau</button
+          ><button class="btn btn-primary" onclick="saveNextAppointmentTime()">
+            Lưu lịch hẹn
           </button>
         </div>
-      </div>
-
-      <!-- MODAL HẸN LỊCH BUỔI TIẾP THEO SAU KHI TRỪ BUỔI -->
-      <div id="modal-next-apt" class="modal">
-        <div class="modal-box">
-          <div class="modal-head">
-            <span>Đặt lịch buổi tiếp theo</span>
-            <button class="close-btn" onclick="closeModal('modal-next-apt')">
-              &times;
-            </button>
-          </div>
-          <p
-            id="next-apt-desc"
-            style="font-size: 13px; color: var(--muted); margin-bottom: 10px"
-          ></p>
-          <input type="hidden" id="next-apt-id" />
-          <label>Chọn ngày & giờ khách hẹn buổi kế tiếp:</label>
-          <input type="datetime-local" id="next-apt-time" />
-          <button class="btn btn-primary" onclick="saveNextAppointmentTime()">
-            Cập nhật lịch hẹn mới
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="closeModal('modal-next-apt')"
-          >
-            Để sau (Khách chưa chốt ngày)
+      </dialog>
+      <dialog id="modal-import">
+        <div class="modal-head">
+          <h2>Khôi phục dữ liệu</h2>
+          <button class="close-btn" onclick="closeModal('modal-import')">
+            ×
           </button>
         </div>
-      </div>
-
-      <!-- MODAL NHẬP MÃ SAO LƯU -->
-      <div id="modal-import" class="modal">
-        <div class="modal-box">
-          <div class="modal-head">
-            <span>Khôi phục dữ liệu từ mã sao lưu</span>
-            <button class="close-btn" onclick="closeModal('modal-import')">
-              &times;
-            </button>
-          </div>
-          <textarea
-            id="import-text"
-            rows="5"
-            placeholder="Dán đoạn mã sao lưu vào đây..."
-          ></textarea>
-          <button class="btn btn-primary" onclick="importData()">
-            Khôi phục ngay
-          </button>
-        </div>
-      </div>
+        <label
+          >Chọn tệp JSON<input
+            type="file"
+            accept=".json"
+            id="restore-file"
+            onchange="loadBackup(this)"
+        /></label>
+        <label
+          >Hoặc dán mã sao lưu<textarea id="import-text" rows="5"></textarea>
+        </label>
+        <button class="btn btn-primary" onclick="importData()">
+          Khôi phục
+        </button>
+      </dialog>
+      <div role="status" id="toast" hidden></div>
     </div>
     <script src="/book.js"></script>
-    <script>
-      const DEFAULT_SERVICES = [
-        { name: "Gội đầu dưỡng sinh lẻ", sessions: 1, price: 150000 },
-        {
-          name: "Combo 10 buổi Gội đầu dưỡng sinh",
-          sessions: 10,
-          price: 1200000,
-        },
-        {
-          name: "Liệu trình Chăm sóc da mặt (5 buổi)",
-          sessions: 5,
-          price: 1500000,
-        },
-        {
-          name: "Liệu trình Điều trị mụn chuyên sâu (8 buổi)",
-          sessions: 8,
-          price: 2800000,
-        },
-        {
-          name: "Liệu trình Triệt lông (10 buổi)",
-          sessions: 10,
-          price: 2000000,
-        },
-        { name: "Massage body thư giãn lẻ", sessions: 1, price: 300000 },
-      ];
-
-      let appointments = [],
-        services = DEFAULT_SERVICES,
-        spaName = "Dung Spa",
-        bankInfo = "";
-      let calDate = new Date();
-      let selectedDateStr = toLocalDateStr(new Date());
-      let activeMsgAptId = null;
-
-      function toLocalDateStr(d) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
-      }
-
-      function formatMoney(num) {
-        return Number(num || 0).toLocaleString("vi-VN") + " đ";
-      }
-
-      function formatDateTime(dtStr) {
-        if (!dtStr) return "Chưa chốt ngày";
-        const d = new Date(dtStr);
-        const hh = String(d.getHours()).padStart(2, "0");
-        const mm = String(d.getMinutes()).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        const mo = String(d.getMonth() + 1).padStart(2, "0");
-        const yy = d.getFullYear();
-        return `${hh}:${mm} - ${dd}/${mo}/${yy}`;
-      }
-
-      function formatTimeOnly(dtStr) {
-        const d = new Date(dtStr);
-        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-      }
-
-      function switchTab(tab) {
-        by("heading").textContent = {
-          list: "Khách & liệu trình",
-          cal: "Lịch hẹn",
-          add: "Thông tin lịch hẹn",
-          rev: "Doanh thu",
-          set: "Cài đặt",
-        }[tab];
-        document.querySelector(".btn-quick-add").hidden = tab === "add";
-        window.scrollTo(0, 0);
-
-        document
-          .querySelectorAll(".tab-content")
-          .forEach((el) => el.classList.remove("active"));
-        document
-          .querySelectorAll("nav button")
-          .forEach((el) => el.classList.remove("active"));
-        document.getElementById("tab-" + tab).classList.add("active");
-        document.getElementById("nav-" + tab).classList.add("active");
-        if (tab === "list") {
-          populateMonthFilters();
-          renderAppointments();
-        }
-        if (tab === "cal") {
-          renderCalendar();
-        }
-        if (tab === "rev") {
-          populateMonthFilters();
-          renderRevenue();
-        }
-        if (tab === "set") {
-          renderServiceSettings();
-          document.getElementById("bank-info").value = bankInfo;
-          document.getElementById("spa-name").value = spaName;
-        }
-      }
-
-      function checkUrgentReminders() {
-        const now = new Date().getTime();
-        const eightHours = 8 * 60 * 60 * 1000;
-        const upcoming = appointments
-          .filter((a) => {
-            if (!a.time || a.usedSessions >= a.totalSessions) return false;
-            const t = new Date(a.time).getTime();
-            return t > now && t - now <= eightHours;
-          })
-          .sort((a, b) => new Date(a.time) - new Date(b.time));
-
-        const banner = document.getElementById("urgent-banner");
-        if (upcoming.length > 0) {
-          let html = `<strong>Lịch hẹn trong 8 giờ tới (${upcoming.length} khách):</strong>`;
-          upcoming.forEach((a) => {
-            const diffMins = Math.round(
-              (new Date(a.time).getTime() - now) / 60000,
-            );
-            const h = Math.floor(diffMins / 60);
-            const m = diffMins % 60;
-            const nextSessionNum = Math.min(
-              a.totalSessions,
-              a.usedSessions + 1,
-            );
-            html += `<div>• <b>${formatTimeOnly(a.time)}</b> - ${escapeText(a.name)} (${escapeText(a.service)} - Buổi ${nextSessionNum}/${a.totalSessions}) — <i>còn ${h}g ${m}p</i></div>`;
-          });
-          banner.innerHTML = html;
-          banner.style.display = "block";
-        } else {
-          banner.style.display = "none";
-        }
-      }
-
-      function checkTimeConflict() {
-        const val = document.getElementById("inp-time").value;
-        const editId = document.getElementById("edit-id").value;
-        const box = document.getElementById("conflict-warning");
-        if (!val) {
-          box.style.display = "none";
-          return;
-        }
-
-        const targetTime = new Date(val).getTime();
-        const threshold = 60 * 60 * 1000; // 60 phút
-        const conflicts = appointments.filter((a) => {
-          if (
-            !a.time ||
-            a.usedSessions >= a.totalSessions ||
-            (editId && a.id === editId)
-          )
-            return false;
-          const diff = Math.abs(new Date(a.time).getTime() - targetTime);
-          return diff < threshold;
-        });
-
-        if (conflicts.length > 0) {
-          let msg = `⚠️ <strong>CẢNH BÁO TRÙNG / SÁT GIỜ:</strong><br>`;
-          conflicts.forEach((c) => {
-            const diffMin = Math.round(
-              Math.abs(new Date(c.time).getTime() - targetTime) / 60000,
-            );
-            if (diffMin === 0) {
-              msg += `• Trùng giờ với khách <b>${escapeText(c.name)}</b> lúc <b>${formatDateTime(c.time)}</b>!<br>`;
-            } else {
-              msg += `• Chỉ cách khách <b>${escapeText(c.name)}</b> (${formatDateTime(c.time)}) đúng <b>${diffMin} phút</b> (nên chừa ít nhất 60 phút cho mỗi ca Spa).<br>`;
-            }
-          });
-          box.innerHTML = msg;
-          box.style.display = "block";
-        } else {
-          box.style.display = "none";
-        }
-      }
-
-      function renderQuickServices() {
-        const container = document.getElementById("quick-services");
-        container.innerHTML = services
-          .map(
-            (s, idx) =>
-              `<div class="chip" onclick="selectQuickService(${idx})">${escapeText(s.name)} (${s.sessions}b - ${s.price / 1000}k)</div>`,
-          )
-          .join("");
-      }
-
-      function selectQuickService(idx) {
-        const s = services[idx];
-        document.getElementById("inp-service").value = s.name;
-        document.getElementById("inp-total-sessions").value = s.sessions;
-        document.getElementById("inp-used-sessions").value = 0;
-        document.getElementById("inp-price").value = s.price;
-        calcRemain();
-      }
-
-      function calcRemain() {
-        const price = Number(document.getElementById("inp-price").value || 0);
-        const dep = Number(document.getElementById("inp-deposit").value || 0);
-        const rem = Math.max(0, price - dep);
-        document.getElementById("calc-remain-text").innerText =
-          formatMoney(rem);
-      }
-
-      async function saveAppointment() {
-        const name = document.getElementById("inp-name").value.trim();
-        const phone = document.getElementById("inp-phone").value.trim();
-        const time = document.getElementById("inp-time").value;
-        const service = document.getElementById("inp-service").value.trim();
-        const totalSessions = Math.max(
-          1,
-          Number(document.getElementById("inp-total-sessions").value || 1),
-        );
-        const usedSessions = Math.min(
-          totalSessions,
-          Math.max(
-            0,
-            Number(document.getElementById("inp-used-sessions").value || 0),
-          ),
-        );
-        const address =
-          document.getElementById("inp-address").value.trim() || "Tại Spa";
-        const price = Number(document.getElementById("inp-price").value || 0);
-        const deposit = Number(
-          document.getElementById("inp-deposit").value || 0,
-        );
-        const editId = document.getElementById("edit-id").value;
-
-        if (!name || !phone || !time || !service || !price) {
-          alert("Vui lòng điền đầy đủ các mục có dấu (*) nhé!");
-          return;
-        }
-
-        if (deposit < 0 || price <= 0 || deposit > price)
-          return alert("Tiền đã trả phải nằm trong khoảng từ 0 đến giá gói.");
-        if (editId) {
-          const idx = appointments.findIndex((a) => a.id === editId);
-          if (idx > -1) {
-            appointments[idx] = {
-              ...appointments[idx],
-              name,
-              phone,
-              time,
-              service,
-              totalSessions,
-              usedSessions,
-              address,
-              price,
-              deposit,
-            };
-          }
-        } else {
-          appointments.push({
-            id: "spa_" + Date.now(),
-            saleMonth: time.slice(0, 7),
-            name,
-            phone,
-            time,
-            service,
-            totalSessions,
-            usedSessions,
-            address,
-            price,
-            deposit,
-            history: [],
-          });
-        }
-
-        if (!(await saveAll())) return;
-        resetForm();
-        by("filter-status").value = "all";
-        by("filter-month").value = "all";
-        by("search-box").value = "";
-        switchTab("list");
-      }
-
-      function resetForm() {
-        document.getElementById("edit-id").value = "";
-        document.getElementById("form-title").innerText =
-          "Đăng ký lịch / Liệu trình mới";
-        document.getElementById("btn-cancel-edit").style.display = "none";
-        document.getElementById("inp-name").value = "";
-        document.getElementById("inp-phone").value = "";
-        document.getElementById("inp-time").value = "";
-        document.getElementById("inp-service").value = "";
-        document.getElementById("inp-total-sessions").value = "1";
-        document.getElementById("inp-used-sessions").value = "0";
-        document.getElementById("inp-address").value = "";
-        document.getElementById("inp-price").value = "";
-        document.getElementById("inp-deposit").value = "0";
-        document.getElementById("conflict-warning").style.display = "none";
-        calcRemain();
-      }
-
-      function editAppointment(id) {
-        const a = appointments.find((x) => x.id === id);
-        if (!a) return;
-        switchTab("add");
-        document.getElementById("edit-id").value = a.id;
-        document.getElementById("form-title").innerText =
-          "Sửa thông tin & số buổi liệu trình";
-        document.getElementById("btn-cancel-edit").style.display =
-          "inline-block";
-        document.getElementById("inp-name").value = a.name;
-        document.getElementById("inp-phone").value = a.phone;
-        document.getElementById("inp-time").value = a.time;
-        document.getElementById("inp-service").value = a.service || "";
-        document.getElementById("inp-total-sessions").value =
-          a.totalSessions || 1;
-        document.getElementById("inp-used-sessions").value =
-          a.usedSessions || 0;
-        document.getElementById("inp-address").value = a.address || "";
-        document.getElementById("inp-price").value = a.price;
-        document.getElementById("inp-deposit").value = a.deposit;
-        calcRemain();
-        checkTimeConflict();
-      }
-
-      async function completeOneSession(id) {
-        const a = appointments.find((x) => x.id === id);
-        if (!a) return;
-        if (a.usedSessions >= a.totalSessions) {
-          alert(
-            "Khách này đã hoàn thành đủ tất cả các buổi trong liệu trình rồi!",
-          );
-          return;
-        }
-
-        const newUsed = a.usedSessions + 1;
-        const remainSessions = a.totalSessions - newUsed;
-        if (
-          !confirm(`Xác nhận khách ${escapeText(a.name)} vừa làm xong buổi thứ ${newUsed}/${a.totalSessions}?
-(Số buổi còn lại sẽ là: ${remainSessions} buổi)`)
-        ) {
-          return;
-        }
-
-        a.usedSessions = newUsed;
-        if (!a.history) a.history = [];
-        const todayStr = new Date().toLocaleDateString("vi-VN");
-        a.history.push(`Buổi ${newUsed}: ${todayStr}`);
-        if (!(await saveAll())) return;
-        renderAppointments();
-
-        // Nếu vẫn còn buổi tiếp theo, hỏi đặt lịch hẹn mới
-        if (remainSessions > 0) {
-          document.getElementById("next-apt-id").value = a.id;
-          document.getElementById("next-apt-desc").innerText =
-            `Khách ${escapeText(a.name)} còn ${remainSessions} buổi nữa. Bạn có muốn cập nhật ngày giờ hẹn cho buổi thứ ${newUsed + 1} luôn không?`;
-          document.getElementById("next-apt-time").value = "";
-          openModal("modal-next-apt");
-        } else {
-          alert(
-            `Chúc mừng! Khách ${escapeText(a.name)} đã hoàn thành trọn gói ${a.totalSessions}/${a.totalSessions} buổi.`,
-          );
-        }
-      }
-
-      async function saveNextAppointmentTime() {
-        const id = document.getElementById("next-apt-id").value;
-        const newTime = document.getElementById("next-apt-time").value;
-        if (!newTime) {
-          alert("Vui lòng chọn ngày và giờ hẹn tiếp theo!");
-          return;
-        }
-        const a = appointments.find((x) => x.id === id);
-        if (a) {
-          if (
-            appointments.some(
-              (y) =>
-                y.id !== id &&
-                y.usedSessions < y.totalSessions &&
-                Math.abs(Date.parse(y.time) - Date.parse(newTime)) < 3600000,
-            ) &&
-            !confirm("Có lịch khác cách dưới 60 phút. Vẫn đặt giờ này?")
-          )
-            return;
-          a.time = newTime;
-          if (!(await saveAll())) return;
-          renderAppointments();
-        }
-        closeModal("modal-next-apt");
-      }
-
-      async function markPaidFull(id) {
-        const a = appointments.find((x) => x.id === id);
-        if (!a) return;
-        a.deposit = a.price;
-        if (!(await saveAll())) return;
-        renderAppointments();
-      }
-
-      async function deleteAppointment(id) {
-        if (!confirm("Bạn có chắc muốn xóa hồ sơ khách này không?")) return;
-        appointments = appointments.filter((x) => x.id !== id);
-        if (!(await saveAll())) return;
-        renderAppointments();
-      }
-
-      function populateMonthFilters() {
-        const months = new Set();
-        const curM = toLocalDateStr(new Date()).slice(0, 7);
-        months.add(curM);
-        appointments.forEach((a) => {
-          if (a.time) {
-            months.add(a.time.slice(0, 7));
-            months.add(a.saleMonth || a.time.slice(0, 7));
-          }
-        });
-        const sorted = Array.from(months).sort().reverse();
-
-        const fMonth = document.getElementById("filter-month");
-        const prevF = fMonth.value;
-        fMonth.innerHTML =
-          '<option value="all">Tất cả các tháng</option>' +
-          sorted
-            .map(
-              (m) =>
-                `<option value="${m}">Tháng ${m.split("-")[1]}/${m.split("-")[0]}</option>`,
-            )
-            .join("");
-        if (prevF && sorted.includes(prevF)) fMonth.value = prevF;
-        else fMonth.value = "all";
-
-        const rMonth = document.getElementById("rev-month-select");
-        const prevR = rMonth.value;
-        rMonth.innerHTML = sorted
-          .map(
-            (m) =>
-              `<option value="${m}">Tháng ${m.split("-")[1]}/${m.split("-")[0]}</option>`,
-          )
-          .join("");
-        if (prevR && sorted.includes(prevR)) rMonth.value = prevR;
-      }
-
-      function renderAppointments() {
-        metrics();
-        const container = document.getElementById("apt-list-container");
-        const mFilter = document.getElementById("filter-month").value;
-        const sFilter = document.getElementById("filter-status").value;
-        const q = (document.getElementById("search-box").value || "")
-          .trim()
-          .toLowerCase();
-        const now = new Date().getTime();
-        const eightHours = 8 * 60 * 60 * 1000;
-
-        let list = [...appointments];
-        if (q) {
-          list = list.filter(
-            (a) =>
-              a.name.toLowerCase().includes(q) ||
-              a.phone.includes(q) ||
-              (a.service && a.service.toLowerCase().includes(q)),
-          );
-        }
-        if (mFilter !== "all")
-          list = list.filter((a) => a.time && a.time.startsWith(mFilter));
-        if (sFilter === "active_course") {
-          list = list.filter((a) => a.usedSessions < a.totalSessions);
-        } else if (sFilter === "unpaid") {
-          list = list.filter((a) => a.price - a.deposit > 0);
-        } else if (sFilter === "finished") {
-          list = list.filter((a) => a.usedSessions >= a.totalSessions);
-        }
-
-        list.sort((a, b) => new Date(a.time) - new Date(b.time));
-
-        if (list.length === 0) {
-          container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); padding:30px 14px;"><div class="empty">Chưa có hồ sơ phù hợp</div>Kiểm tra bộ lọc hoặc thêm lịch hẹn mới.<br><button class="btn-quick-add" onclick="resetForm();switchTab('add')">＋ Đặt lịch</button></div>`;
-          return;
-        }
-
-        container.innerHTML = list
-          .map((a) => {
-            const t = a.time ? new Date(a.time).getTime() : 0;
-            const isUrgent = t > now && t - now <= eightHours;
-            const remainMoney = Math.max(0, a.price - a.deposit);
-            const isPaid = remainMoney === 0;
-
-            const totalS = Number(a.totalSessions || 1);
-            const usedS = Number(a.usedSessions || 0);
-            const remainS = Math.max(0, totalS - usedS);
-            const pct = Math.min(100, Math.round((usedS / totalS) * 100));
-            const isFinished = remainS === 0;
-
-            return `
-        <div class="card apt-item ${isUrgent ? "urgent" : ""} ${isFinished ? "done" : ""}">
-          <div class="apt-header">
-            <div class="apt-time">${formatDateTime(a.time)}</div>
-            <div>
-              ${isUrgent ? '<span class="badge badge-urgent">Sắp tới (&lt;8h)</span> ' : ""}
-              ${isPaid ? '<span class="badge badge-paid">Đã thu đủ</span>' : '<span class="badge badge-unpaid">Còn nợ</span>'}
-            </div>
-          </div>
-          <div class="apt-name">${escapeText(a.name)} — <a href="tel:${escapeText(a.phone)}" style="color:var(--primary-dark); text-decoration:none;">${escapeText(a.phone)}</a></div>
-          <div class="apt-detail"><b>Gói:</b> ${escapeText(a.service)}</div>
-          <div class="apt-detail"><b>Ghi chú:</b> ${escapeText(a.address)}</div>
-
-          <!-- Thanh tiến độ liệu trình -->
-          <div class="course-box">
-            <div class="course-top">
-              <span>Tiến độ: Đã làm ${usedS}/${totalS} buổi</span>
-              <span style="color:${isFinished ? "var(--success)" : "var(--primary-dark)"};">
-                ${isFinished ? "✓ Hoàn thành gói" : `Còn lại: ${remainS} buổi`}
-              </span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${pct}%;"></div>
-            </div>
-            ${a.history && a.history.length > 0 ? `<div style="font-size:11px; color:var(--muted); margin-top:5px;">Lịch sử: ${escapeText(a.history.join(" | "))}</div>` : ""}
-          </div>
-
-          <div class="apt-money">
-            <span>Tổng gói: <b>${formatMoney(a.price)}</b></span>
-            <span>Đã trả: <b>${formatMoney(a.deposit)}</b></span>
-            <span style="color:${remainMoney > 0 ? "var(--danger)" : "var(--success)"};">Còn nợ: <b>${formatMoney(remainMoney)}</b></span>
-          </div>
-
-          <div class="apt-actions">
-            ${!isFinished ? `<button class="btn btn-sm btn-session" onclick="completeOneSession('${a.id}')">✓ Xong buổi ${usedS + 1}</button>` : ""}
-            <button class="btn btn-sm btn-msg" onclick="openMsgModal('${a.id}')">Tin nhắn</button>
-            ${remainMoney > 0 ? `<button class="btn btn-sm btn-success" onclick="markPaidFull('${a.id}')">Thu đủ tiền</button>` : ""}
-            <button class="btn btn-sm btn-edit" onclick="editAppointment('${a.id}')">Sửa</button>
-            <button class="btn btn-sm btn-del" onclick="deleteAppointment('${a.id}')">Xóa</button>
-          </div>
-        </div>
-      `;
-          })
-          .join("");
-      }
-
-      /* CALENDAR LOGIC */
-      function changeCalMonth(delta) {
-        calDate.setMonth(calDate.getMonth() + delta);
-        renderCalendar();
-      }
-
-      function renderCalendar() {
-        const year = calDate.getFullYear();
-        const month = calDate.getMonth();
-        document.getElementById("cal-month-title").innerText =
-          `Tháng ${month + 1} / ${year}`;
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const startOffset = firstDay === 0 ? 6 : firstDay - 1;
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const todayStr = toLocalDateStr(new Date());
-
-        const countMap = {};
-        appointments.forEach((a) => {
-          if (!a.time) return;
-          const dStr = a.time.slice(0, 10);
-          countMap[dStr] = (countMap[dStr] || 0) + 1;
-        });
-
-        let html = "";
-        for (let i = 0; i < startOffset; i++) {
-          html += `<div class="cal-day empty"></div>`;
-        }
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-          const cnt = countMap[dStr] || 0;
-          const isToday = dStr === todayStr;
-          const isSel = dStr === selectedDateStr;
-          html += `
-        <div class="cal-day ${isToday ? "today" : ""} ${isSel ? "selected" : ""}" onclick="selectCalDay('${dStr}')">
-          <div class="cal-day-num">${d}</div>
-          ${cnt > 0 ? `<div class="cal-dot">${cnt} khách</div>` : ""}
-        </div>
-      `;
-        }
-        document.getElementById("cal-days-grid").innerHTML = html;
-        renderDayTimeline(selectedDateStr);
-      }
-
-      function selectCalDay(dStr) {
-        selectedDateStr = dStr;
-        renderCalendar();
-      }
-
-      function renderDayTimeline(dStr) {
-        const parts = dStr.split("-");
-        document.getElementById("selected-day-title").innerText =
-          `Lịch Spa ngày ${parts[2]}/${parts[1]}/${parts[0]}`;
-        const dayApts = appointments
-          .filter((a) => a.time && a.time.startsWith(dStr))
-          .sort((a, b) => new Date(a.time) - new Date(b.time));
-
-        const container = document.getElementById("cal-day-timeline");
-        if (dayApts.length === 0) {
-          container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">Ngày này đang trống lịch hoàn toàn.</div>`;
-          return;
-        }
-
-        container.innerHTML = dayApts
-          .map((a) => {
-            const nextB = Math.min(a.totalSessions, a.usedSessions + 1);
-            return `
-        <div class="timeline-item">
-          <div class="tl-time">${formatTimeOnly(a.time)}</div>
-          <div class="tl-info">
-            <div style="font-weight:700; font-size:14px;">${escapeText(a.name)} (${escapeText(a.phone)})</div>
-            <div style="color:var(--primary-dark); font-weight:600; margin-top:2px;">${escapeText(a.service)} (Buổi ${nextB}/${a.totalSessions})</div>
-            <div style="color:var(--muted);">${escapeText(a.address)}</div>
-          </div>
-        </div>
-      `;
-          })
-          .join("");
-      }
-
-      /* REVENUE LOGIC */
-      function renderRevenue() {
-        const selM = document.getElementById("rev-month-select").value;
-        const list = appointments.filter(
-          (a) => (a.saleMonth || a.time.slice(0, 7)) === selM,
-        );
-
-        let total = 0,
-          paid = 0,
-          unpaid = 0;
-        list.forEach((a) => {
-          total += Number(a.price || 0);
-          paid += Number(a.deposit || 0);
-          unpaid += Math.max(0, Number(a.price || 0) - Number(a.deposit || 0));
-        });
-
-        document.getElementById("stat-count").innerText = list.length + " gói";
-        document.getElementById("stat-total").innerText = formatMoney(total);
-        document.getElementById("stat-paid").innerText = formatMoney(paid);
-        document.getElementById("stat-unpaid").innerText = formatMoney(unpaid);
-
-        const monthGroups = {};
-        appointments.forEach((a) => {
-          if (!a.time) return;
-          const m = a.saleMonth || a.time.slice(0, 7);
-          if (!monthGroups[m])
-            monthGroups[m] = { count: 0, total: 0, unpaid: 0 };
-          monthGroups[m].count++;
-          monthGroups[m].total += Number(a.price || 0);
-          monthGroups[m].unpaid += Math.max(
-            0,
-            Number(a.price || 0) - Number(a.deposit || 0),
-          );
-        });
-
-        const sortedM = Object.keys(monthGroups).sort().reverse();
-        document.getElementById("yearly-breakdown").innerHTML = sortedM
-          .map(
-            (m) => `
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px;">
-        <div>
-          <strong>Tháng ${m.split("-")[1]}/${m.split("-")[0]}</strong>
-          <div style="font-size:12px; color:var(--muted);">${monthGroups[m].count} gói dịch vụ</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-weight:700; color:var(--primary);">${formatMoney(monthGroups[m].total)}</div>
-          <div style="font-size:12px; color:${monthGroups[m].unpaid > 0 ? "var(--danger)" : "var(--success)"};">
-            ${monthGroups[m].unpaid > 0 ? "Còn nợ: " + formatMoney(monthGroups[m].unpaid) : "Đã thu đủ"}
-          </div>
-        </div>
-      </div>
-    `,
-          )
-          .join("");
-      }
-
-      /* MESSAGE TEMPLATES */
-      function openMsgModal(id) {
-        activeMsgAptId = id;
-        switchMsgTemplate("course");
-        openModal("modal-msg");
-      }
-
-      function switchMsgTemplate(type) {
-        const a = appointments.find((x) => x.id === activeMsgAptId);
-        if (!a) return;
-
-        document
-          .getElementById("mtab-course")
-          .classList.toggle("active", type === "course");
-        document
-          .getElementById("mtab-confirm")
-          .classList.toggle("active", type === "confirm");
-
-        const totalS = Number(a.totalSessions || 1);
-        const usedS = Number(a.usedSessions || 0);
-        const remainS = Math.max(0, totalS - usedS);
-        const remainMoney = Math.max(0, a.price - a.deposit);
-
-        let msg = "";
-        if (type === "course") {
-          msg = `Chào ${a.name}, ${spaName} gửi bạn cập nhật tiến độ liệu trình chăm sóc của mình nhé:
-`;
-          msg += `Dịch vụ: ${a.service}
-`;
-          msg += `✅ Đã thực hiện: ${usedS}/${totalS} buổi
-`;
-          msg += `✨ Số buổi còn lại: ${remainS} buổi
-`;
-          if (remainS > 0 && a.time) {
-            msg += `⏰ Lịch hẹn buổi tiếp theo: ${formatDateTime(a.time)}
-`;
-          }
-          if (remainMoney > 0) {
-            msg += `💰 Tiền gói còn lại: ${formatMoney(remainMoney)}
-`;
-          }
-          msg += `Cảm ơn ${a.name} đã luôn tin tưởng và đồng hành cùng ${spaName}!`;
-        } else {
-          const nextSessionNum = Math.min(totalS, usedS + 1);
-          msg = `Chào ${a.name}, ${spaName} xin nhắc lịch hẹn chăm sóc của bạn:
-`;
-          msg += `⏰ Thời gian: ${formatDateTime(a.time)}
-`;
-          msg += `Dịch vụ: ${a.service} (Buổi thứ ${nextSessionNum}/${totalS})
-`;
-          msg += `📍 Địa điểm: ${a.address}
-`;
-          if (remainMoney > 0) {
-            msg += `💰 Số tiền gói còn lại: ${formatMoney(remainMoney)}
-`;
-            if (bankInfo)
-              msg += `🏦 STK chuyển khoản: ${bankInfo}
-`;
-          }
-          msg += `Bạn xác nhận giúp Spa để bên mình chuẩn bị phòng và kỹ thuật viên chu đáo nhất nhé!`;
-        }
-
-        document.getElementById("msg-preview").value = msg;
-      }
-
-      function copyMessage() {
-        const el = document.getElementById("msg-preview");
-        el.select();
-        document.execCommand("copy");
-        alert(
-          "Đã sao chép tin nhắn! Bạn chỉ cần mở Zalo và dán gửi cho khách.",
-        );
-        closeModal("modal-msg");
-      }
-
-      /* SETTINGS */
-      function renderServiceSettings() {
-        const container = document.getElementById("service-settings-list");
-        container.innerHTML = services
-          .map(
-            (s, idx) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
-        <span><b>${escapeText(s.name)}</b> (${s.sessions} buổi) — ${formatMoney(s.price)}</span>
-        <button class="btn btn-sm btn-del" onclick="removeService(${idx})">Xóa</button>
-      </div>
-    `,
-          )
-          .join("");
-      }
-
-      async function addService() {
-        const name = document.getElementById("new-srv-name").value.trim();
-        const sessions = Math.max(
-          1,
-          Number(document.getElementById("new-srv-sessions").value || 1),
-        );
-        const price = Number(
-          document.getElementById("new-srv-price").value || 0,
-        );
-        if (!name || !price) {
-          alert("Nhập đủ tên gói và giá tiền!");
-          return;
-        }
-        services.push({ name, sessions, price });
-        if (!(await saveAll())) return;
-        renderServiceSettings();
-        renderQuickServices();
-        document.getElementById("new-srv-name").value = "";
-        document.getElementById("new-srv-sessions").value = "";
-        document.getElementById("new-srv-price").value = "";
-      }
-
-      async function removeService(idx) {
-        services.splice(idx, 1);
-        if (!(await saveAll())) return;
-        renderServiceSettings();
-        renderQuickServices();
-      }
-
-      async function saveSpaInfo() {
-        spaName = document.getElementById("spa-name").value.trim() || "Spa";
-        bankInfo = document.getElementById("bank-info").value.trim();
-        if (!(await saveAll())) return;
-      }
-
-      function exportData() {
-        const payload = JSON.stringify({
-          appointments,
-          services,
-          bankInfo,
-          spaName,
-        });
-        navigator.clipboard
-          .writeText(payload)
-          .then(() => {
-            alert("Đã sao chép bản sao lưu. Hãy cất ở nơi riêng tư.");
-          })
-          .catch(() => {
-            prompt("Copy đoạn mã bên dưới để lưu lại:", payload);
-          });
-      }
-
-      async function importData() {
-        try {
-          const raw = document.getElementById("import-text").value.trim();
-          const parsed = JSON.parse(raw);
-          if (
-            !Array.isArray(parsed.appointments) ||
-            !Array.isArray(parsed.services)
-          )
-            throw Error();
-          if (!confirm("Thay toàn bộ dữ liệu hiện tại bằng bản sao lưu này?"))
-            return;
-          appointments = parsed.appointments.map((a) => ({
-            ...a,
-            history: a.history || [],
-            saleMonth: a.saleMonth || String(a.time).slice(0, 7),
-          }));
-          services = parsed.services;
-          spaName = parsed.spaName || "Dung Spa";
-          bankInfo = parsed.bankInfo || "";
-          if (!(await saveAll())) return;
-          renderQuickServices();
-          closeModal("modal-import");
-          alert("Khôi phục dữ liệu thành công!");
-          switchTab("list");
-        } catch (e) {
-          alert("Mã sao lưu không hợp lệ, vui lòng kiểm tra lại!");
-        }
-      }
-
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
-
-      start();
-    </script>
+    <script src="/stock.js"></script>
+    <script src="/calendar.js"></script>
+    <script src="/spa.js"></script>
   </body>
 </html>
