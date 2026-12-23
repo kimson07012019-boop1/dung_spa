@@ -95,7 +95,9 @@ async function saveAll() {
     version = result.rev;
   } catch (err) {
     restore(structuredClone(snapshot));
-    alert(err.message || "Chưa lưu được. Kiểm tra mạng rồi tải lại trang.");
+    await appNotice(
+      err.message || "Chưa lưu được. Kiểm tra mạng rồi tải lại trang.",
+    );
     return false;
   } finally {
     saving = false;
@@ -166,6 +168,6 @@ async function logout() {
     await request("logout");
     location.reload();
   } catch (e) {
-    alert("Chưa đăng xuất được. Vui lòng thử lại.");
+    await appNotice("Chưa đăng xuất được. Vui lòng thử lại.");
   }
 }

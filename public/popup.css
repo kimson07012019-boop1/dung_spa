@@ -1,0 +1,84 @@
+#app-popup {
+  width: min(410px, calc(100vw - 32px));
+  padding: 28px 24px 22px;
+  max-height: 90dvh;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  text-align: center;
+  box-shadow: 0 22px 80px #17102d42;
+  background: linear-gradient(175deg, var(--hover), var(--surface) 48%);
+}
+#app-popup::backdrop {
+  background: #18113369;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#popup-symbol {
+  width: 62px;
+  height: 62px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  background: var(--tint);
+  color: var(--accent);
+}
+#popup-symbol svg {
+  width: 30px;
+  height: 30px;
+}
+#app-popup.destructive #popup-symbol {
+  background: color-mix(in srgb, #ff647f 13%, var(--surface));
+  color: var(--danger);
+}
+#popup-title {
+  font-size: 1.3rem;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+#popup-message {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 10px 0 24px;
+  white-space: pre-line;
+}
+.popup-actions {
+  display: flex;
+  gap: 10px;
+}
+.popup-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 6px;
+  min-height: 47px;
+  font-size: 0.92rem;
+  border-radius: 16px;
+  font-weight: 750;
+}
+#popup-cancel {
+  background: var(--fill);
+  color: var(--ink);
+}
+#popup-cancel:hover {
+  background: var(--track);
+}
+#app-popup.destructive #popup-accept {
+  background: #c72d48;
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 12px #bd1c351a;
+}
+#app-popup button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 365px) {
+  #app-popup {
+    padding: 22px 16px 16px;
+  }
+  .popup-actions button {
+    font-size: 0.84rem;
+  }
+}

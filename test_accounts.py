@@ -31,7 +31,7 @@ with sync_playwright() as p:
     for tab in [owner,staff,other]:
         tab.set_default_timeout(8000)
         tab.on("pageerror",lambda error:errors.append(str(error)))
-    owner.on("dialog",lambda d:d.accept())
+    owner.on("dialog",lambda d:(errors.append(d.type),d.dismiss()))
     login(owner,url)
     login(other,url)
     owner.click("#nav-set")
@@ -86,13 +86,16 @@ with sync_playwright() as p:
     assert post(other,"login",dict(email=email,password=new)).status==401
     assert post(other,"login",dict(email=email,password=reset)).json()["user"]["temporary"]
     row.locator(".toggle-staff").click()
+    owner.click("#popup-accept")
     expect(row).to_contain_text("Đã khóa")
     assert post(other,"read").status==401
     assert post(other,"login",dict(email=email,password=reset)).status==401
     row.locator(".toggle-staff").click()
+    owner.click("#popup-accept")
     expect(row).to_contain_text("Chờ đổi mật khẩu")
     assert post(other,"login",dict(email=email,password=reset)).ok
     row.locator(".toggle-staff").click()
+    owner.click("#popup-accept")
     expect(row).to_contain_text("Đã khóa")
     # Test the owner change only with a development secret we can restore.
     if 8<=len(secret)<=128:

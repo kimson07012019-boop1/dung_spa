@@ -378,16 +378,19 @@ const stockUI = (() => {
     );
     by("stock-edit").onclick = () => edit(p);
     by("stock-count").onclick = () => adjust(p, "count");
-    by("stock-delete").onclick = () => {
-      const confirm = dialog(
-        "Xóa mỹ phẩm?",
-        "<div>Toàn bộ lịch sử và số lượng tồn của <strong>" +
-          escapeText(p.name) +
-          "</strong> sẽ bị xóa.</div>",
-        "Xóa mỹ phẩm",
-        () => persist(inventory.filter((v) => v.id !== p.id)),
-      );
-      confirm.querySelector("button[type=submit]").classList.add("stk-danger");
+    by("stock-delete").onclick = async (event) => {
+      const detail = event.currentTarget.closest("dialog");
+      if (
+        !(await appConfirm(
+          "Xóa mỹ phẩm?",
+          "Toàn bộ lịch sử và số lượng tồn của “" + p.name + "” sẽ bị xóa.",
+          "Xóa mỹ phẩm",
+          "trash",
+          true,
+        ))
+      )
+        return;
+      if (await persist(inventory.filter((v) => v.id !== p.id))) detail.close();
     };
   }
   function adjust(p, mode) {

@@ -37,6 +37,7 @@ let inventory = [],
   currentTab = "cal",
   previousTab = "cal";
 const glyph = {
+  info: "M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.5",
   ...studioIcons,
   lock: "M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M12 14v3",
   home: "M2 11 11 3q1-1 2 0l9 8M4 10v10q0 1 1 1h5v-7h4v7h5q1 0 1-1V10",
@@ -322,11 +323,11 @@ async function saveAppointment() {
     .filter(Boolean)
     .join(" · ");
   const duration = readDuration(by("inp-time"));
-  if (!duration) return alert("Chọn giờ kết thúc sau giờ bắt đầu.");
+  if (!duration) return appNotice("Chọn giờ kết thúc sau giờ bắt đầu.");
   let paid = +by("inp-deposit").value;
   if (!name || !phone || !basket.length)
-    return alert("Nhập tên, số điện thoại và chọn dịch vụ.");
-  if (paid > basketTotal()) return alert("Tiền đã thu vượt tổng giá trị.");
+    return appNotice("Nhập tên, số điện thoại và chọn dịch vụ.");
+  if (paid > basketTotal()) return appNotice("Tiền đã thu vượt tổng giá trị.");
   const existing = appointments.find((a) => a.id === by("edit-id").value);
   const rows = [];
   for (const item of basket) {
@@ -338,9 +339,9 @@ async function saveAppointment() {
       totalSessions < 1 ||
       usedSessions > totalSessions
     )
-      return alert("Kiểm tra tên, giá và số buổi của từng dịch vụ.");
+      return appNotice("Kiểm tra tên, giá và số buổi của từng dịch vụ.");
     if (existing?.visits?.some((v) => v.session > usedSessions))
-      return alert("Số buổi không thể nhỏ hơn lịch sử đã xác nhận.");
+      return appNotice("Số buổi không thể nhỏ hơn lịch sử đã xác nhận.");
     const deposit = Math.min(price, paid);
     paid -= deposit;
     rows.push({
@@ -479,15 +480,12 @@ async function completeOneSession(id) {
   if (!a || !pending(a)) return;
   const session = a.usedSessions + 1;
   if (
-    !confirm(
-      "Xác nhận " +
-        a.name +
-        " đã hoàn thành buổi " +
-        session +
-        "/" +
-        a.totalSessions +
-        "?",
-    )
+    !(await appConfirm(
+      "Hoàn thành buổi " + session + "/" + a.totalSessions + "?",
+      a.name + " · " + a.service,
+      "Hoàn thành",
+      "lotus",
+    ))
   )
     return;
   const updates = await chooseStockUsage();
@@ -499,7 +497,7 @@ async function completeOneSession(id) {
       a.time.slice(0, 10),
     );
   } catch (e) {
-    return alert(e.message);
+    return appNotice(e.message);
   }
   a.usedSessions = session;
   a.visits ??= [];
@@ -530,14 +528,19 @@ async function saveNextAppointmentTime() {
   const a = appointments.find((x) => x.id === by("next-apt-id").value),
     time = by("next-apt-time").value;
   if (!a || !time || time <= a.time.slice(0, 16))
-    return alert("Chọn giờ hẹn sau buổi vừa hoàn thành.");
+    return appNotice("Chọn giờ hẹn sau buổi vừa hoàn thành.");
   const duration = readDuration(by("next-apt-time"));
-  if (!duration) return alert("Chọn giờ kết thúc sau giờ bắt đầu.");
+  if (!duration) return appNotice("Chọn giờ kết thúc sau giờ bắt đầu.");
   if (
     appointments.some(
       (x) => x.id !== a.id && pending(x) && overlaps(x, time, duration),
     ) &&
-    !confirm("Trùng thời gian với lịch khác. Vẫn đặt?")
+    !(await appConfirm(
+      "Trùng giờ hẹn",
+      "Buổi này trùng thời gian với một lịch khác. Bạn vẫn muốn đặt lịch?",
+      "Vẫn đặt lịch",
+      "clock",
+    ))
   )
     return;
   a.saleMonth ||= a.time.slice(0, 7);
@@ -553,13 +556,18 @@ async function markPaidFull(id) {
   const a = appointments.find((x) => x.id === id);
   if (
     !a ||
-    !confirm(
-      "Đã nhận thêm " +
+    !(await appConfirm(
+      "Xác nhận thu đủ tiền",
+      "Bạn đã nhận thêm " +
         formatMoney(a.price - a.deposit) +
         " từ " +
         a.name +
+        " cho gói " +
+        a.service +
         "?",
-    )
+      "Đã nhận tiền",
+      "coins",
+    ))
   )
     return;
   a.deposit = a.price;
@@ -568,10 +576,19 @@ async function markPaidFull(id) {
   openAppointment(id);
 }
 async function deleteAppointment(id) {
+  const a = appointments.find((x) => x.id === id);
   if (
-    !confirm(
-      "Xóa hồ sơ, lịch hẹn và doanh thu của gói này? Mỹ phẩm đã dùng sẽ không được hoàn kho.",
-    )
+    !a ||
+    !(await appConfirm(
+      "Xóa hồ sơ liệu trình?",
+      a.name +
+        " · " +
+        a.service +
+        "\n\nLịch hẹn và doanh thu của gói này sẽ bị xóa. Mỹ phẩm đã dùng sẽ không được hoàn kho.",
+      "Xóa hồ sơ",
+      "trash",
+      true,
+    ))
   )
     return;
   appointments = appointments.filter((x) => x.id !== id);
@@ -692,7 +709,7 @@ async function copyMessage() {
     notify("Đã sao chép tin nhắn");
   } catch {
     by("msg-preview").select();
-    alert("Hãy chọn Sao chép để lưu nội dung.");
+    appNotice("Hãy chọn Sao chép để lưu nội dung.");
   }
 }
 let serviceIndex = -1;
@@ -721,7 +738,7 @@ async function saveService() {
     sessions: +by("new-srv-sessions").value,
     price: +by("new-srv-price").value,
   };
-  if (!entry.name) return alert("Nhập tên gói dịch vụ.");
+  if (!entry.name) return appNotice("Nhập tên gói dịch vụ.");
   services[serviceIndex < 0 ? services.length : serviceIndex] = entry;
   if (await saveAll()) {
     closeModal("srv");
@@ -730,9 +747,15 @@ async function saveService() {
 }
 async function removeService(i) {
   if (
-    !confirm(
-      "Xóa gói dịch vụ khỏi danh sách chọn nhanh? Lịch đã đặt được giữ nguyên.",
-    )
+    !(await appConfirm(
+      "Xóa gói dịch vụ?",
+      "Gói “" +
+        services[i].name +
+        "” sẽ bị gỡ khỏi danh sách chọn nhanh. Các lịch đã đặt vẫn được giữ nguyên.",
+      "Xóa gói",
+      "trash",
+      true,
+    ))
   )
     return;
   services.splice(i, 1);
@@ -758,7 +781,7 @@ async function exportData(download) {
       await navigator.clipboard.writeText(json);
       notify("Đã sao chép bản sao lưu");
     } catch {
-      alert("Không thể sao chép. Vui lòng chọn Tải bản sao.");
+      appNotice("Không thể sao chép. Vui lòng chọn Tải bản sao.");
     }
   }
 }
@@ -767,7 +790,7 @@ async function loadBackup(input) {
   if (input.files[0].size > 950000) {
     input.value = "";
     by("import-text").value = "";
-    return alert("Tệp vượt giới hạn dung lượng.");
+    return appNotice("Tệp vượt giới hạn dung lượng.");
   }
   by("import-text").value = await input.files[0].text();
 }
@@ -789,15 +812,19 @@ async function importData() {
       inventory: parsed.inventory === undefined ? inventory : parsed.inventory,
     };
     if (
-      !confirm(
+      !(await appConfirm(
+        "Khôi phục dữ liệu?",
         parsed.inventory === undefined
           ? "Bản cũ không có kho mỹ phẩm. Giữ kho hiện tại và thay thế lịch, dịch vụ cùng thông tin spa?"
           : "Thay toàn bộ dữ liệu gồm cả kho mỹ phẩm bằng bản sao lưu?",
-      )
+        "Khôi phục",
+        "refresh",
+        true,
+      ))
     )
       return;
   } catch {
-    alert("Bản sao lưu không hợp lệ.");
+    appNotice("Bản sao lưu không hợp lệ.");
     return;
   }
   restore(imported);

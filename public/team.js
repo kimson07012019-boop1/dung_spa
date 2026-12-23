@@ -94,7 +94,16 @@ async function loadAccounts() {
       row.querySelector(".reset-staff").onclick = () => editAccount(email);
       row.querySelector(".toggle-staff").onclick = async () => {
         if (
-          !confirm((disabled ? "Mở khóa " : "Khóa và đăng xuất ") + email + "?")
+          !(await appConfirm(
+            disabled ? "Mở khóa tài khoản?" : "Khóa tài khoản?",
+            email +
+              (disabled
+                ? " sẽ có thể đăng nhập lại."
+                : " sẽ bị đăng xuất trên mọi thiết bị và không thể đăng nhập cho đến khi được mở khóa."),
+            disabled ? "Mở khóa" : "Khóa",
+            "lock",
+            !disabled,
+          ))
         )
           return;
         row.inert = true;
@@ -103,7 +112,7 @@ async function loadAccounts() {
           await loadAccounts();
         } catch (err) {
           row.inert = false;
-          alert(err.message);
+          appNotice(err.message);
         }
       };
       list.append(row);

@@ -117,7 +117,9 @@ def check_stock(page, name):
 
     row.locator(".stk-detail").click()
     page.click("#stock-delete")
-    save(page, submit)
+    page.click("#popup-cancel")
+    page.click("#stock-delete")
+    save(page, page.locator("#popup-accept"))
     expect(row).to_have_count(0)
     page.reload()
     page.click("#nav-stock")

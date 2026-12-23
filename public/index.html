@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/team.css" />
     <link rel="stylesheet" href="/week.css" />
     <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/popup.css" />
   </head>
   <body>
     <main id="gate">
@@ -762,7 +763,26 @@
       </dialog>
       <div role="status" id="toast" hidden></div>
     </div>
+    <dialog
+      id="app-popup"
+      role="alertdialog"
+      aria-labelledby="popup-title"
+      aria-describedby="popup-message"
+    >
+      <div id="popup-symbol" aria-hidden="true"></div>
+      <h2 id="popup-title"></h2>
+      <p id="popup-message"></p>
+      <div class="popup-actions">
+        <button type="button" id="popup-cancel">Hủy</button
+        ><button
+          class="btn btn-primary"
+          type="button"
+          id="popup-accept"
+        ></button>
+      </div>
+    </dialog>
     <script src="/book.js"></script>
+    <script src="/popup.js"></script>
     <script src="/stock.js"></script>
     <script src="/week.js"></script>
     <script src="/calendar.js"></script>
