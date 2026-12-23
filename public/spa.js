@@ -37,6 +37,7 @@ let inventory = [],
   currentTab = "cal",
   previousTab = "cal";
 const glyph = {
+  ...studioIcons,
   lock: "M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M12 14v3",
   home: "M2 11 11 3q1-1 2 0l9 8M4 10v10q0 1 1 1h5v-7h4v7h5q1 0 1-1V10",
   arrow: "M3 12h17m-6-6 6 6-6 6",
@@ -113,7 +114,7 @@ function switchTab(tab) {
   by("nav-add").hidden = !["list", "cal"].includes(tab);
   by("cancel-add").hidden = tab !== "add";
   by("new-stock").hidden = tab !== "stock";
-  by("reminders").hidden = tab === "add";
+  by("desk").classList.toggle("booking-mode", tab === "add");
   document
     .querySelectorAll(".tab-content")
     .forEach((e) => e.classList.toggle("active", e.id === "tab-" + tab));
@@ -199,16 +200,6 @@ function checkUrgentReminders() {
       )
       .join("") || '<p class="hint">Không có lịch hẹn trong 8 giờ tới.</p>';
 }
-function renderQuickServices() {
-  by("quick-services").innerHTML =
-    services
-      .map(
-        (s, i) =>
-          `<button type="button" class="chip" onclick="selectQuickService(${i})"><span>${escapeText(s.name)}<small>${s.sessions} buổi · ${formatMoney(s.price)}</small></span>${icon("plus")}</button>`,
-      )
-      .join("") ||
-    '<button type="button" class="link" onclick="switchTab(\'set\')">Thêm gói dịch vụ</button>';
-}
 function populateMonthFilters() {
   const months = new Set();
   const curM = toLocalDateStr(new Date()).slice(0, 7);
@@ -279,27 +270,11 @@ function checkTimeConflict() {
       close.map((a) => a.name + " (" + formatDateTime(a.time) + ")").join(", ")
     : "";
 }
-function selectQuickService(idx) {
-  const s = services[idx];
-  by("inp-service").value = s.name;
-  by("inp-total-sessions").value = s.sessions;
-  by("inp-price").value = s.price;
-  if (!by("edit-id").value) by("inp-used-sessions").value = 0;
-  calcRemain();
-  document
-    .querySelectorAll("#quick-services button")
-    .forEach((el, i) => el.classList.toggle("picked", idx === i));
-}
-function calcRemain() {
-  by("calc-remain-text").textContent = formatMoney(
-    Math.max(0, +by("inp-price").value - Number(by("inp-deposit").value)),
-  );
-}
 function resetForm() {
   by("booking").reset();
   by("edit-id").value = "";
   by("conflict-warning").hidden = true;
-  by("save-booking").textContent = "Lưu lịch hẹn";
+  resetBasket();
   renderQuickServices();
   const customers = new Map(appointments.map((a) => [a.name, a.phone]));
   by("people").innerHTML = Array.from(
@@ -321,64 +296,71 @@ function editAppointment(id) {
   switchTab("add");
   by("heading").textContent = "Chỉnh sửa lịch hẹn";
   by("edit-id").value = a.id;
-  by("save-booking").textContent = "Lưu thay đổi";
-  for (const key of [
-    "name",
-    "phone",
-    "time",
-    "service",
-    "address",
-    "price",
-    "deposit",
-  ])
+  for (const key of ["name", "phone", "time", "deposit"])
     by("inp-" + key).value = a[key];
-  by("inp-total-sessions").value = a.totalSessions;
-  by("inp-used-sessions").value = a.usedSessions;
-  calcRemain();
+  const venue = Array.from(by("venue").options).find(
+    (o) => a.address === o.value || a.address.startsWith(o.value + " · "),
+  );
+  if (venue) by("venue").value = venue.value;
+  by("inp-address").value = venue
+    ? a.address.slice(venue.value.length + 3)
+    : a.address === "Tại Spa"
+      ? ""
+      : a.address;
+  resetBasket(a);
   checkTimeConflict();
 }
 async function saveAppointment() {
-  const get = (id) => by("inp-" + id).value.trim();
-  const time = get("time"),
-    name = get("name"),
-    phone = get("phone"),
-    service = get("service"),
-    price = +get("price"),
-    deposit = +get("deposit"),
-    totalSessions = +get("total-sessions"),
-    usedSessions = +get("used-sessions"),
-    address = get("address") || "Tại Spa";
-  if (!name || !phone || !service)
-    return alert("Nhập tên khách, số điện thoại và dịch vụ.");
-  if (usedSessions > totalSessions)
-    return alert("Số buổi đã làm vượt số buổi của gói.");
-  if (deposit > price) return alert("Tiền đã thu vượt giá gói.");
-  const id = by("edit-id").value;
-  const existing = appointments.find((a) => a.id === id);
-  if (existing?.visits?.some((v) => v.session > usedSessions))
-    return alert("Số buổi không thể nhỏ hơn lịch sử đã xác nhận.");
-  const data = {
-    name,
-    phone,
-    service,
-    price,
-    deposit,
-    totalSessions,
-    usedSessions,
-    time,
-    address,
-  };
+  const time = by("inp-time").value,
+    name = by("inp-name").value.trim(),
+    phone = by("inp-phone").value.trim();
+  const address = [by("venue").value, by("inp-address").value.trim()]
+    .filter(Boolean)
+    .join(" · ");
+  let paid = +by("inp-deposit").value;
+  if (!name || !phone || !basket.length)
+    return alert("Nhập tên, số điện thoại và chọn dịch vụ.");
+  if (paid > basketTotal()) return alert("Tiền đã thu vượt tổng giá trị.");
+  const existing = appointments.find((a) => a.id === by("edit-id").value);
+  const rows = [];
+  for (const item of basket) {
+    const { price, sessions: totalSessions, used: usedSessions } = item;
+    const service = item.name.trim();
+    if (
+      !service ||
+      price < 1 ||
+      totalSessions < 1 ||
+      usedSessions > totalSessions
+    )
+      return alert("Kiểm tra tên, giá và số buổi của từng dịch vụ.");
+    if (existing?.visits?.some((v) => v.session > usedSessions))
+      return alert("Số buổi không thể nhỏ hơn lịch sử đã xác nhận.");
+    const deposit = Math.min(price, paid);
+    paid -= deposit;
+    rows.push({
+      name,
+      phone,
+      time,
+      address,
+      price,
+      totalSessions,
+      usedSessions,
+      service,
+      deposit,
+    });
+  }
   if (existing) {
     existing.saleMonth ||= existing.time.slice(0, 7);
-    Object.assign(existing, data);
+    Object.assign(existing, rows[0]);
   } else
-    appointments.push({
-      ...data,
-      id: crypto.randomUUID(),
-      saleMonth: time.slice(0, 7),
-      history: [],
-      visits: [],
-    });
+    for (const data of rows)
+      appointments.push({
+        ...data,
+        id: crypto.randomUUID(),
+        saleMonth: time.slice(0, 7),
+        history: [],
+        visits: [],
+      });
   if (!(await saveAll())) return;
   selectedDateStr = time.slice(0, 10);
   calDate = new Date(selectedDateStr + "T12:00");

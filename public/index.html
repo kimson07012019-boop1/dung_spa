@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/home.css" />
     <link rel="stylesheet" href="/team.css" />
     <link rel="stylesheet" href="/week.css" />
+    <link rel="stylesheet" href="/studio.css" />
   </head>
   <body>
     <main id="gate">
@@ -78,20 +79,6 @@
           </button>
         </form>
         <div role="alert" id="error"></div>
-        <a href="/moc"
-          >Đăng nhập bằng mã Mộc
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="m6 4 4 4-4 4" /></svg
-        ></a>
       </div>
     </main>
     <div id="desk" hidden>
@@ -137,6 +124,14 @@
       <div class="work">
         <main class="container">
           <header class="heading">
+            <button
+              id="cancel-add"
+              aria-label="Quay lại"
+              hidden
+              onclick="switchTab(previousTab)"
+            >
+              <i data-i="arrow"></i>
+            </button>
             <div>
               <small id="today"></small>
               <h1 id="heading">Tổng quan</h1>
@@ -192,14 +187,6 @@
                 hidden
               >
                 <i data-i="plus"></i>Thêm mỹ phẩm
-              </button>
-              <button
-                hidden
-                class="btn"
-                id="cancel-add"
-                onclick="switchTab(previousTab)"
-              >
-                Hủy
               </button>
             </div>
           </header>
@@ -327,124 +314,110 @@
           <section id="tab-add" class="tab-content">
             <form
               id="booking"
-              class="split"
               onsubmit="
                 event.preventDefault();
                 saveAppointment();
               "
             >
               <input type="hidden" id="edit-id" />
-              <div class="stack">
-                <div class="card">
-                  <h2><i data-i="users"></i>Thông tin khách</h2>
-                  <div class="pair">
-                    <label
-                      >Họ và tên<input
-                        required
-                        maxlength="160"
-                        autocomplete="off"
-                        id="inp-name"
-                        placeholder="Tên khách hàng"
-                        list="people"
-                    /></label>
-                    <datalist id="people"></datalist>
-                    <label
-                      >Số điện thoại<input
-                        required
-                        maxlength="40"
-                        id="inp-phone"
-                        type="tel"
-                        placeholder="Nhập số liên hệ"
-                    /></label>
-                  </div>
-                  <label
-                    >Ngày và giờ hẹn<input
+              <section class="card client">
+                <h2><i data-i="users"></i>Thông tin khách hàng</h2>
+                <label
+                  >Họ và tên <em>*</em
+                  ><span class="field"
+                    ><i data-i="person"></i
+                    ><input
                       required
-                      id="inp-time"
-                      type="datetime-local"
-                      oninput="checkTimeConflict()"
-                  /></label>
-                  <button
-                    type="button"
-                    class="link pick-time"
-                    onclick="chooseTime('inp-time')"
-                  >
-                    <i data-i="calendar"></i> Chọn trên lịch tuần
-                  </button>
-                  <div id="conflict-warning" class="conflict-box"></div>
-                  <label
-                    >Địa điểm / Ghi chú<textarea
-                      rows="2"
-                      id="inp-address"
-                      maxlength="1000"
-                      placeholder="Tại spa"
-                    ></textarea>
-                  </label>
-                </div>
-                <div class="card">
-                  <h2><i data-i="layers"></i>Liệu trình</h2>
-                  <label
-                    >Dịch vụ<input
+                      maxlength="160"
+                      autocomplete="off"
+                      id="inp-name"
+                      placeholder="Nhập tên khách hàng"
+                      list="people" /></span
+                ></label>
+                <datalist id="people"></datalist>
+                <label
+                  >Số điện thoại <em>*</em
+                  ><span class="field"
+                    ><i data-i="phone"></i
+                    ><input
                       required
-                      id="inp-service"
-                      maxlength="180"
-                      placeholder="Chọn nhanh hoặc nhập tên dịch vụ"
-                  /></label>
-                  <div class="pair even">
-                    <label
-                      >Tổng số buổi<input
-                        id="inp-total-sessions"
-                        required
-                        type="number"
-                        min="1"
-                        max="10000"
-                        value="1"
-                    /></label>
-                    <label
-                      >Đã thực hiện<input
-                        type="number"
-                        id="inp-used-sessions"
-                        min="0"
-                        max="10000"
-                        value="0"
-                    /></label>
-                  </div>
+                      maxlength="40"
+                      id="inp-phone"
+                      type="tel"
+                      placeholder="Nhập số điện thoại" /></span
+                ></label>
+                <h3><i data-i="calendar"></i>Ngày và giờ hẹn</h3>
+                <input
+                  aria-label="Ngày và giờ hẹn"
+                  required
+                  id="inp-time"
+                  type="datetime-local"
+                  oninput="checkTimeConflict()"
+                />
+                <button
+                  type="button"
+                  class="link pick-time"
+                  onclick="chooseTime('inp-time')"
+                >
+                  <i data-i="clock"></i> Chọn trên lịch tuần
+                </button>
+                <div id="conflict-warning" class="conflict-box"></div>
+                <h3><i data-i="pin"></i>Địa điểm và ghi chú</h3>
+                <select aria-label="Địa điểm" id="venue">
+                  <option>Tại spa</option>
+                  <option>Tại nhà khách</option>
+                  <option>Địa điểm khác</option>
+                </select>
+                <textarea
+                  aria-label="Ghi chú"
+                  rows="3"
+                  id="inp-address"
+                  maxlength="960"
+                  placeholder="Địa chỉ hoặc ghi chú (nếu có)"
+                ></textarea>
+              </section>
+              <section class="card catalog">
+                <h2><i data-i="lotus"></i>Dịch vụ &amp; liệu trình</h2>
+                <div id="categories">
+                  <button type="button">Tất cả</button
+                  ><button type="button">Dịch vụ lẻ</button
+                  ><button type="button">Liệu trình</button>
                 </div>
-              </div>
-              <div class="stack">
-                <div class="card">
-                  <h2>Chọn nhanh dịch vụ</h2>
-                  <div id="quick-services"></div>
+                <div id="quick-services"></div>
+                <button type="button" class="link" id="custom">
+                  <i data-i="plus"></i>Dịch vụ khác
+                </button>
+              </section>
+              <button
+                id="jump-summary"
+                type="button"
+                onclick="by('chosen').scrollIntoView({ block: 'center' })"
+              ></button>
+              <section class="card summary">
+                <h2><i data-i="bag"></i><span id="chosen"></span></h2>
+                <div id="basket"></div>
+                <p id="allocation" hidden>
+                  Tiền đã thu được chia theo thứ tự chọn, đến khi đủ giá từng
+                  gói.
+                </p>
+                <div class="sumline">
+                  Tổng giá trị <strong id="amount"></strong>
                 </div>
-                <div class="card">
-                  <h2>Thanh toán</h2>
-                  <div class="pair even">
-                    <label
-                      >Giá gói (đ)<input
-                        id="inp-price"
-                        type="number"
-                        placeholder="0"
-                        min="1"
-                        required
-                        oninput="calcRemain()"
-                    /></label>
-                    <label
-                      >Đã thu (đ)<input
-                        id="inp-deposit"
-                        type="number"
-                        value="0"
-                        min="0"
-                        oninput="calcRemain()"
-                    /></label>
-                  </div>
-                  <div class="balance">
-                    Còn lại <b id="calc-remain-text">0 đ</b>
-                  </div>
-                  <button class="btn btn-primary full" id="save-booking">
-                    Lưu lịch hẹn
-                  </button>
+                <label
+                  >Đã thu (đ)<input
+                    id="inp-deposit"
+                    type="number"
+                    value="0"
+                    min="0"
+                    oninput="calcRemain()"
+                /></label>
+                <div class="balance">
+                  Còn lại <b id="calc-remain-text">0 đ</b>
                 </div>
-              </div>
+                <button class="btn btn-primary full" id="save-booking">
+                  <i data-i="calendar"></i><span>Xác nhận đặt lịch</span>
+                </button>
+              </section>
             </form>
           </section>
           <section id="tab-rev" class="tab-content">
@@ -458,12 +431,12 @@
             </div>
             <div class="totals" id="sales-metrics"></div>
             <div class="card">
-              <h2>Giá trị gói theo tháng</h2>
+              <h2><i data-i="chart"></i>Giá trị gói theo tháng</h2>
               <div class="legend"><span>Đã thu</span><span>Còn nợ</span></div>
               <div id="yearly-breakdown"></div>
             </div>
             <div class="card">
-              <h2>Khoản cần thu</h2>
+              <h2><i data-i="coins"></i>Khoản cần thu</h2>
               <div id="debt-list"></div>
             </div>
           </section>
@@ -778,6 +751,7 @@
     <script src="/calendar.js"></script>
     <script src="/home.js"></script>
     <script src="/team.js"></script>
+    <script src="/booking.js"></script>
     <script src="/spa.js"></script>
     <script src="/sheets.js"></script>
   </body>
